@@ -19,7 +19,7 @@ export async function initSidebar() {
 
 // ── COA / DLD: academic/<course>/unit<N>/<topic>.html ─────────────────────
 async function resolveCoaDld() {
-  const m = location.pathname.match(/academic\/(coa|dld)\/unit(\d+)\/([^\/]*)$/);
+  const m = location.pathname.match(/academic\/(coa|dld|paiml)\/unit(\d+)\/([^\/]*)$/);
   if (!m) return null;
   const [, course, unitNum, page] = m;
   const currentFile = page.replace(/\.html$/, '');

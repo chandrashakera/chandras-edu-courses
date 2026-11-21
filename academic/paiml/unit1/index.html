@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Unit 1: AI and Search Strategies — PAIML | CHANDRAS EDU</title>
+  <meta name="description" content="PAIML Unit 1: what AI is and the Turing test, foundations and subareas of AI, and intelligent agents and environments. Free notes, diagrams and quizzes.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/paiml/unit1/">
+  <link rel="stylesheet" href="../../../css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Unit 1: AI and Search Strategies — PAIML | CHANDRAS EDU">
+  <meta property="og:description" content="PAIML Unit 1: what AI is and the Turing test, foundations and subareas of AI, and intelligent agents and environments. Free notes, diagrams and quizzes.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/paiml/unit1/">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/paiml-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Principles of AI and Machine Learning — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unit 1: AI and Search Strategies — PAIML | CHANDRAS EDU">
+  <meta name="twitter:description" content="PAIML Unit 1: what AI is and the Turing test, foundations and subareas of AI, and intelligent agents and environments. Free notes, diagrams and quizzes.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/paiml-v7.png">
+
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"PAIML","item":"https://chandrashaker.com/courses/academic/paiml/"},{"@type":"ListItem","position":3,"name":"Unit 1"}]}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+
+<div class="page" role="main">
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Principles of AI and Machine Learning</a><span class="sep">/</span>
+    <span class="cur">Unit 1</span>
+  </nav>
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
+    <div>
+      <span class="badge badge-blue" style="margin-bottom:.5rem;display:inline-block">Unit 1</span>
+      <h1 style="font-size:1.5rem;font-weight:800;color:var(--text)">AI and Search Strategies</h1>
+      <p style="color:var(--text-2);font-size:.88rem;margin-top:.3rem">3 topics available · more coming soon</p>
+    </div>
+    <div id="unit-progress" style="min-width:180px;display:none">
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Your progress</span><span id="pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="pfill" style="width:0%"></div></div>
+      </div>
+      <div style="font-size:.78rem;color:var(--text-3);margin-top:.3rem" id="plabel">0 / 3 topics complete</div>
+    </div>
+  </div>
+
+  <p style="color:var(--text-2);font-size:.9rem;margin-bottom:1.25rem">This unit starts with the question “what is AI?” and builds the idea of a rational agent — a system that senses its environment and chooses the best action. Later topics in this unit show how such agents solve problems by searching, first without and then with extra knowledge about the goal.</p>
+
+  <div class="section-head" id="ai-intro">🤖 Introduction to AI</div>
+  <div id="tg-ai-intro"></div>
+
+  <!-- Unit slides, after the last topic group (js/slides-card.js; shown only for units listed in js/curriculum/paiml-slides.js) -->
+  <div id="slides" data-course="paiml"></div>
+
+  <div id="login-nudge" style="display:none;margin-top:1.5rem;background:#e8f0fe;border:1px solid #bbdefb;border-left:3px solid var(--primary);border-radius:var(--radius-lg);padding:1rem;text-align:center;font-size:.9rem;color:var(--primary)">
+    <a href="../../../login.html" style="font-weight:700">Login</a> to track your progress and save quiz scores across all topics.
+  </div>
+</div>
+
+<footer id="main-footer"></footer>
+
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { onAuth, getAllProgress } from '../../../js/firebase-config.js';
+  import { GROUPS } from '../../../js/curriculum/paiml-unit1.js';
+  import { renderSlidesCard } from '../../../js/slides-card.js';
+  initNav(3);
+  renderSlidesCard(document.getElementById('slides'), 1, Object.values(GROUPS).flat().filter(t => !t.supplementary).length);
+
+  const COURSE_ID = 'paiml';
+  const ALL_IDS = Object.values(GROUPS).flat().map(t => t.id);
+
+  function renderGroup(containerId, topics, prog = {}) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = `<div class="topic-list">` + topics.map((t, i) => {
+      const p = prog[t.id], done = p?.completed;
+      return `<a href="${t.href}" class="topic-card">
+        <div class="topic-num ${done ? 'done' : ''}">${done ? '✓' : i+1}</div>
+        <div class="topic-info">
+          <div class="topic-title">${t.title}</div>
+          <div class="topic-desc">${t.desc}</div>
+          <div class="topic-meta">
+            <span>⏱ ${t.time}</span>
+            ${done ? `<span class="score">Quiz: ${p.percent}%</span>` : ''}
+          </div>
+        </div>
+        <div class="topic-arrow">→</div>
+      </a>`;
+    }).join('') + `</div>`;
+  }
+
+  function updateProgress(prog) {
+    const active = Object.values(GROUPS).flat().filter(t => t.status === 'active');
+    const done   = active.filter(t => prog[t.id]?.completed).length;
+    const pct    = active.length ? Math.round((done / active.length) * 100) : 0;
+    document.getElementById('unit-progress').style.display = 'block';
+    document.getElementById('pct').textContent    = pct + '%';
+    document.getElementById('pfill').style.width  = pct + '%';
+    document.getElementById('pfill').className    = 'progress-fill' + (pct === 100 ? ' done' : '');
+    document.getElementById('plabel').textContent = `${done} / ${active.length} topics complete`;
+  }
+
+  onAuth(async user => {
+    if (user) {
+      const prog = await getAllProgress(user.uid, COURSE_ID, ALL_IDS);
+      Object.entries(GROUPS).forEach(([id, topics]) => renderGroup(id, topics, prog));
+      updateProgress(prog);
+    } else {
+      Object.entries(GROUPS).forEach(([id, topics]) => renderGroup(id, topics));
+      document.getElementById('login-nudge').style.display = 'block';
+    }
+    if (location.hash) {
+      setTimeout(() => {
+        const el = document.querySelector(location.hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 300);
+    }
+  });
+</script>
+</body>
+</html>

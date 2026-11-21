@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Intelligent Agents and Environments — PAIML | CHANDRAS EDU</title>
+  <meta name="description" content="Agents, percepts and actions, rationality, PEAS and environment properties, with diagrams of the five agent types: reflex, model-based, goal, utility, learning.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/paiml/unit1/intelligent-agents-environments">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Intelligent Agents and Environments — PAIML | CHANDRAS EDU">
+  <meta property="og:description" content="Agents, percepts and actions, rationality, PEAS and environment properties, with diagrams of the five agent types: reflex, model-based, goal, utility, learning.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/paiml/unit1/intelligent-agents-environments">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/paiml-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Principles of AI and Machine Learning — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Intelligent Agents and Environments — PAIML | CHANDRAS EDU">
+  <meta name="twitter:description" content="Agents, percepts and actions, rationality, PEAS and environment properties, with diagrams of the five agent types: reflex, model-based, goal, utility, learning.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/paiml-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"PAIML","item":"https://chandrashaker.com/courses/academic/paiml/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/paiml/unit1/"},{"@type":"ListItem","position":4,"name":"Intelligent Agents and Environments"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Intelligent Agents and Environments","description":"Agents, percepts and actions, rationality, PEAS and environment properties, with diagrams of the five agent types: reflex, model-based, goal, utility, learning.","url":"https://chandrashaker.com/courses/academic/paiml/unit1/intelligent-agents-environments","image":"https://chandrashaker.com/courses/images/og/paiml-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Principles of AI and Machine Learning"},"isPartOf":{"@type":"Course","name":"Principles of AI and Machine Learning","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.in"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.in"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Principles of AI and Machine Learning</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Introduction to AI</span><span class="sep">/</span>
+    <span class="cur">Intelligent Agents and Environments</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">PAIML › Unit 1: AI and Search Strategies › Topic 3</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Intelligent Agents and Environments</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 15 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<section id="intro">
+<p>The previous topics described AI as the study of <strong>rational agents</strong>. This topic makes that idea precise: what an agent is, what makes it rational, how to describe the task environment it works in, and the five basic designs used to build agents.</p>
+</section>
+
+<div class="box box-tip">
+<p><strong>In simple terms:</strong> An agent senses its surroundings and acts on them. A good (rational) agent picks the action expected to score best on a stated measure of success, using what it has sensed and what it already knows. Agent designs range from simple “if this, then that” rules to agents that plan, weigh outcomes and learn.</p>
+</div>
+
+<section id="agents">
+<h2>Agents and environments</h2>
+<p>An <strong>agent</strong> is anything that perceives its <strong>environment</strong> through <strong>sensors</strong> and acts on it through <strong>actuators</strong>. A human uses eyes and ears as sensors and hands and voice as actuators; a robot uses cameras and motors; a software agent receives files and network packets and acts by writing files or sending packets.</p>
+<figure class="fig">
+<div style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="An agent interacts with its environment: percepts arrive through sensors, an unknown agent program (?) decides, and actions go out through actuators." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>An agent interacts with its environment: percepts arrive through sensors, an unknown agent program (?) decides, and actions go out through actuators.</title><defs><marker id="m_aeak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_aesk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_aeao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m_aeso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="8" y="8" width="320" height="234" rx="16" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/><rect x="344" y="8" width="48" height="234" rx="16" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="368" y="125.0" font-size="15" fill="#1F2937" text-anchor="middle" transform="rotate(90 368 125.0)" dy="5">Environment</text><text x="22" y="32" text-anchor="start" font-size="15" font-weight="600" fill="#1F2937">Agent</text><text x="170" y="44" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Sensors</text><path d="M344,40 L200,40" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_aeak)"/><text x="284" y="30" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Percepts</text><rect x="135.0" y="90.0" width="70" height="70" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="170.0" y="136" text-anchor="middle" font-size="30" fill="#1F2937">?</text><path d="M170,50 L170,90.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_aeak)"/><path d="M170,160.0 L170,200" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_aeak)"/><text x="170" y="216" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Actuators</text><path d="M203,212 L344,212" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_aeak)"/><text x="284" y="202" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Actions</text></svg></div>
+<figcaption>Agents interact with environments through sensors and actuators. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.1.</figcaption>
+</figure>
+
+<ul>
+<li>A <strong>percept</strong> is the agent’s input at one instant; the <strong>percept sequence</strong> is the complete history of everything it has perceived.</li>
+<li>The <strong>agent function</strong> maps every percept sequence to an action: <em>f</em> : <em>P</em><sup>*</sup> → <em>A</em>. It is an abstract, external description of behaviour.</li>
+<li>The <strong>agent program</strong> is the concrete implementation of the agent function, running on the agent’s physical <strong>architecture</strong>.</li>
+</ul>
+<p><strong>The vacuum-cleaner world.</strong> A tiny example world has two squares, A and B. The vacuum agent perceives which square it is in and whether there is dirt there; it can move Left, move Right, Suck, or do nothing.</p>
+<figure class="fig">
+<div style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" role="img" aria-label="Vacuum-cleaner world with two squares, A and B. The vacuum agent is in square A; both squares contain dirt." style="width:100%;height:auto;max-width:360px;display:block;margin:0 auto;min-width:360px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Vacuum-cleaner world with two squares, A and B. The vacuum agent is in square A; both squares contain dirt.</title><defs><marker id="m_vwak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_vwsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_vwao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m_vwso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="20" y="14" width="160" height="140" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/><text x="34" y="36" text-anchor="start" font-size="15" font-weight="600" fill="#1F2937">A</text><ellipse cx="82" cy="122" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="96" cy="116" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="108" cy="124" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="90" cy="132" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="104" cy="134" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="118" cy="120" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="72" cy="128" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><rect x="180" y="14" width="160" height="140" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/><text x="194" y="36" text-anchor="start" font-size="15" font-weight="600" fill="#1F2937">B</text><ellipse cx="242" cy="122" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="256" cy="116" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="268" cy="124" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="250" cy="132" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="264" cy="134" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="278" cy="120" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><ellipse cx="232" cy="128" rx="6" ry="4" fill="#9CA3AF" stroke="#6B7280" stroke-width="1"/><rect x="122" y="44" width="30" height="44" rx="15" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><circle cx="130" cy="94" r="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><circle cx="146" cy="94" r="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><path d="M124,70 L76,88" stroke="#1565C0" stroke-width="3" fill="none"/><path d="M50,96 L90,96 L80,86 L64,86 Z" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/></svg></div>
+<figcaption>A vacuum-cleaner world with just two locations. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.2.</figcaption>
+</figure>
+
+<p>One simple agent function: <em>if the current square is dirty, suck; otherwise move to the other square.</em> Part of its table is shown below.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Percept sequence</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>[A, Clean]</td><td>Right</td></tr>
+<tr><td>[A, Dirty]</td><td>Suck</td></tr>
+<tr><td>[B, Clean]</td><td>Left</td></tr>
+<tr><td>[B, Dirty]</td><td>Suck</td></tr>
+<tr><td>[A, Clean], [A, Clean]</td><td>Right</td></tr>
+<tr><td>[A, Clean], [A, Dirty]</td><td>Suck</td></tr>
+<tr><td>[A, Clean], [A, Clean], [A, Clean]</td><td>Right</td></tr>
+<tr><td>[A, Clean], [A, Clean], [A, Dirty]</td><td>Suck</td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Partial tabulation of a simple agent function for the vacuum-cleaner world. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.3.</p>
+
+<p>The same behaviour is produced by a three-line agent program:</p>
+<pre><code>function REFLEX-VACUUM-AGENT([location, status]) returns an action
+  if status = Dirty then return Suck
+  else if location = A then return Right
+  else if location = B then return Left</code></pre>
+</section>
+
+<section id="rationality">
+<h2>Rationality</h2>
+<p>An agent’s behaviour is judged by a <strong>performance measure</strong> applied to the sequence of environment states its actions cause. A good rule is to design the measure around what you want in the environment (for example, a clean floor), not around how you think the agent should behave.</p>
+<p>What is rational at any given time depends on four things:</p>
+<ol>
+<li>The performance measure that defines success.</li>
+<li>The agent’s prior knowledge of the environment.</li>
+<li>The actions the agent can perform.</li>
+<li>The agent’s percept sequence to date.</li>
+</ol>
+<div class="box box-eg">
+<p><strong>Definition — rational agent:</strong> for each possible percept sequence, a rational agent selects an action that is expected to maximise its performance measure, given the evidence of the percept sequence and whatever built-in knowledge it has.</p>
+</div>
+<ul>
+<li><strong>Rationality is not omniscience.</strong> An omniscient agent knows the actual outcome of its actions; a rational agent maximises <em>expected</em> performance with what it knows. Rationality does include <strong>information gathering</strong> — doing actions, such as looking both ways before crossing, to improve future percepts.</li>
+<li><strong>Learning</strong> lets an agent improve on its built-in knowledge from experience.</li>
+<li><strong>Autonomy:</strong> an agent that relies only on its designer’s prior knowledge, not on its own percepts, lacks autonomy. A rational agent should learn what it can to make up for partial or incorrect prior knowledge.</li>
+</ul>
+</section>
+
+<section id="peas">
+<h2>Specifying the task environment: PEAS</h2>
+<p>The first step in designing an agent is to describe its <strong>task environment</strong> as fully as possible using <strong>PEAS</strong>: Performance measure, Environment, Actuators, Sensors.</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Agent type</th><th>Performance measure</th><th>Environment</th><th>Actuators</th><th>Sensors</th></tr></thead>
+<tbody>
+<tr><td>Taxi driver</td><td>Safe, fast, legal, comfortable trip, maximise profits</td><td>Roads, other traffic, pedestrians, customers</td><td>Steering, accelerator, brake, signal, horn, display</td><td>Cameras, sonar, speedometer, GPS, odometer, accelerometer, engine sensors, keyboard</td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption">PEAS description of the task environment for an automated taxi. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.4.</p>
+
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Agent type</th><th>Performance measure</th><th>Environment</th><th>Actuators</th><th>Sensors</th></tr></thead>
+<tbody>
+<tr><td>Medical diagnosis system</td><td>Healthy patient, reduced costs</td><td>Patient, hospital, staff</td><td>Display of questions, tests, diagnoses, treatments, referrals</td><td>Keyboard entry of symptoms, findings, patient’s answers</td></tr>
+<tr><td>Part-picking robot</td><td>Percentage of parts in correct bins</td><td>Conveyor belt with parts; bins</td><td>Jointed arm and hand</td><td>Camera, joint angle sensors</td></tr>
+<tr><td>Interactive English tutor</td><td>Student’s score on test</td><td>Set of students, testing agency</td><td>Display of exercises, suggestions, corrections</td><td>Keyboard entry</td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Examples of agent types and their PEAS descriptions. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.5.</p>
+
+</section>
+
+<section id="environment-properties">
+<h2>Properties of task environments</h2>
+<p>Task environments are classified along a small number of dimensions. The classification decides which agent design is appropriate.</p>
+<ul>
+<li><strong>Fully vs partially observable:</strong> do the sensors give the complete relevant state at each moment?</li>
+<li><strong>Single-agent vs multiagent:</strong> are other agents present (competitive or cooperative)?</li>
+<li><strong>Deterministic vs stochastic:</strong> is the next state completely fixed by the current state and the action?</li>
+<li><strong>Episodic vs sequential:</strong> is each decision independent, or can the current action affect future ones?</li>
+<li><strong>Static vs dynamic:</strong> can the environment change while the agent is deciding? It is <em>semidynamic</em> if only the performance score changes with time.</li>
+<li><strong>Discrete vs continuous:</strong> are states, time, percepts and actions discrete or continuous?</li>
+<li><strong>Known vs unknown:</strong> does the agent (or designer) know the “laws” of the environment — the outcomes of actions? This describes the agent’s knowledge rather than the environment itself, so it is not a column in the table.</li>
+</ul>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Task environment</th><th>Observable</th><th>Agents</th><th>Deterministic</th><th>Episodic</th><th>Static</th><th>Discrete</th></tr></thead>
+<tbody>
+<tr><td>Crossword puzzle</td><td>Fully</td><td>Single</td><td>Deterministic</td><td>Sequential</td><td>Static</td><td>Discrete</td></tr>
+<tr><td>Chess with a clock</td><td>Fully</td><td>Multi</td><td>Deterministic</td><td>Sequential</td><td>Semi</td><td>Discrete</td></tr>
+<tr><td>Taxi driving</td><td>Partially</td><td>Multi</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td></tr>
+<tr><td>Medical diagnosis</td><td>Partially</td><td>Single</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td></tr>
+<tr><td>Image analysis</td><td>Fully</td><td>Single</td><td>Deterministic</td><td>Episodic</td><td>Semi</td><td>Continuous</td></tr>
+<tr><td>Part-picking robot</td><td>Partially</td><td>Single</td><td>Stochastic</td><td>Episodic</td><td>Dynamic</td><td>Continuous</td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Selected examples of task environments and their characteristics. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.6.</p>
+
+<p>The hardest case is partially observable, multiagent, stochastic, sequential, dynamic, continuous and unknown — taxi driving is close to it.</p>
+</section>
+
+<section id="agent-types">
+<h2>Five types of agent</h2>
+<p>In the diagrams, rectangles show the agent’s current internal state of decision making, and rounded ovals show background information used in the process.</p>
+
+<h3>Simple reflex agent</h3>
+<figure class="fig">
+<div style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" role="img" aria-label="Simple reflex agent: sensors feed “What the world is like now”; condition-action rules and that state choose “What action I should do now”, which drives the actuators." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Simple reflex agent: sensors feed “What the world is like now”; condition-action rules and that state choose “What action I should do now”, which drives the actuators.</title><defs><marker id="m_srak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_srsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_srao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m_srso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="8" y="8" width="320" height="274" rx="16" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/><rect x="344" y="8" width="48" height="274" rx="16" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="368" y="145.0" font-size="15" fill="#1F2937" text-anchor="middle" transform="rotate(90 368 145.0)" dy="5">Environment</text><text x="22" y="32" text-anchor="start" font-size="15" font-weight="600" fill="#1F2937">Agent</text><text x="252" y="44" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Sensors</text><path d="M344,40 L282,40" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_srak)"/><rect x="186.0" y="77.0" width="132" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="252.0" y="92.7" text-anchor="middle" font-size="12" fill="#1F2937">What the world</text><text x="252.0" y="107.7" text-anchor="middle" font-size="12" fill="#1F2937">is like now</text><rect x="186.0" y="185.0" width="132" height="38" rx="3" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="252.0" y="200.7" text-anchor="middle" font-size="12" fill="#1F2937">What action I</text><text x="252.0" y="215.7" text-anchor="middle" font-size="12" fill="#1F2937">should do now</text><rect x="16.0" y="191.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="208.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Condition-action rules</text><path d="M252,50 L252,77.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_srak)"/><path d="M252,115.0 L252,185.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_srak)"/><path d="M160.0,204 L186.0,204" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_srak)"/><path d="M252,223.0 L252,250" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_srak)"/><text x="252" y="266" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Actuators</text><path d="M285,262 L344,262" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_srak)"/></svg></div>
+<figcaption>Schematic diagram of a simple reflex agent. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.9.</figcaption>
+</figure>
+
+<p>Chooses the action from the <strong>current percept only</strong>, using <strong>condition–action rules</strong> such as “if car-in-front-is-braking then initiate-braking”. It is simple and fast, but it works only if the correct decision can be made from the current percept — that is, only in a fully observable environment. The vacuum agent above is a simple reflex agent.</p>
+
+<h3>Model-based reflex agent</h3>
+<figure class="fig">
+<div style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 322" role="img" aria-label="Model-based reflex agent: the internal state, knowledge of how the world evolves and what the agent’s actions do combine with sensor input to give “What the world is like now”, which updates the state; condition-action rules then choose the action sent to the actuators." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Model-based reflex agent: the internal state, knowledge of how the world evolves and what the agent’s actions do combine with sensor input to give “What the world is like now”, which updates the state; condition-action rules then choose the action sent to the actuators.</title><defs><marker id="m_mbak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_mbsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_mbao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m_mbso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="8" y="8" width="320" height="306" rx="16" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/><rect x="344" y="8" width="48" height="306" rx="16" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="368" y="161.0" font-size="15" fill="#1F2937" text-anchor="middle" transform="rotate(90 368 161.0)" dy="5">Environment</text><text x="22" y="300" text-anchor="start" font-size="15" font-weight="600" fill="#1F2937">Agent</text><text x="252" y="44" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Sensors</text><path d="M344,40 L282,40" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_mbak)"/><rect x="186.0" y="81.0" width="132" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="252.0" y="96.7" text-anchor="middle" font-size="12" fill="#1F2937">What the world</text><text x="252.0" y="111.7" text-anchor="middle" font-size="12" fill="#1F2937">is like now</text><path d="M252,50 L252,81.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_mbak)"/><rect x="16.0" y="61.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="78.0" text-anchor="middle" font-size="11.5" fill="#1F2937">State</text><rect x="16.0" y="95.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="112.0" text-anchor="middle" font-size="11.5" fill="#1F2937">How the world evolves</text><rect x="16.0" y="135.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="152.0" text-anchor="middle" font-size="11.5" fill="#1F2937">What my actions do</text><path d="M202.0,81.0 C202.0,22 88,22 88,61.0" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m_mbak)"/><path d="M160.0,74 L186.0,88" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_mbak)"/><path d="M160.0,108 L186.0,100" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_mbak)"/><path d="M160.0,148 L186.0,112" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_mbak)"/><rect x="186.0" y="207.0" width="132" height="38" rx="3" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="252.0" y="222.7" text-anchor="middle" font-size="12" fill="#1F2937">What action I</text><text x="252.0" y="237.7" text-anchor="middle" font-size="12" fill="#1F2937">should do now</text><rect x="16.0" y="213.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="230.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Condition-action rules</text><path d="M252,119.0 L252,207.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_mbak)"/><path d="M160.0,226 L186.0,226" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_mbak)"/><path d="M252,245.0 L252,276" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_mbak)"/><text x="252" y="292" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Actuators</text><path d="M285,288 L344,288" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_mbak)"/></svg></div>
+<figcaption>A model-based reflex agent. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.11.</figcaption>
+</figure>
+
+<p>Keeps an <strong>internal state</strong> that tracks the parts of the world it cannot see now. To update the state it uses a <strong>model</strong> of the world: how the world evolves on its own, and what the agent’s own actions do. It then applies condition–action rules to its best guess of the current state. This handles partial observability.</p>
+
+<h3>Goal-based agent</h3>
+<figure class="fig">
+<div style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 344" role="img" aria-label="Model-based, goal-based agent: as in the model-based agent it tracks “What the world is like now”, predicts “What it will be like if I do action A” from how the world evolves and what its actions do, and compares that with its goals to choose the action." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Model-based, goal-based agent: as in the model-based agent it tracks “What the world is like now”, predicts “What it will be like if I do action A” from how the world evolves and what its actions do, and compares that with its goals to choose the action.</title><defs><marker id="m_gbak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_gbsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_gbao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m_gbso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="8" y="8" width="320" height="328" rx="16" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/><rect x="344" y="8" width="48" height="328" rx="16" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="368" y="172.0" font-size="15" fill="#1F2937" text-anchor="middle" transform="rotate(90 368 172.0)" dy="5">Environment</text><text x="22" y="322" text-anchor="start" font-size="15" font-weight="600" fill="#1F2937">Agent</text><text x="252" y="44" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Sensors</text><path d="M344,40 L282,40" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><rect x="186.0" y="81.0" width="132" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="252.0" y="96.7" text-anchor="middle" font-size="12" fill="#1F2937">What the world</text><text x="252.0" y="111.7" text-anchor="middle" font-size="12" fill="#1F2937">is like now</text><path d="M252,50 L252,81.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><rect x="16.0" y="61.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="78.0" text-anchor="middle" font-size="11.5" fill="#1F2937">State</text><rect x="16.0" y="95.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="112.0" text-anchor="middle" font-size="11.5" fill="#1F2937">How the world evolves</text><rect x="16.0" y="135.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="152.0" text-anchor="middle" font-size="11.5" fill="#1F2937">What my actions do</text><path d="M202.0,81.0 C202.0,22 88,22 88,61.0" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m_gbak)"/><rect x="186.0" y="145.0" width="132" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="252.0" y="160.7" text-anchor="middle" font-size="12" fill="#1F2937">What it will be like</text><text x="205" y="175.7" text-anchor="start" font-size="12" fill="#1F2937">if I do action <tspan font-style="italic">A</tspan></text><path d="M252,119.0 L252,145.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><path d="M160.0,74 L186.0,88" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><path d="M160.0,108 L186.0,100" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><path d="M160.0,108 L186.0,156" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><path d="M160.0,148 L186.0,112" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><path d="M160.0,148 L186.0,172" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><rect x="186.0" y="229.0" width="132" height="38" rx="3" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="252.0" y="244.7" text-anchor="middle" font-size="12" fill="#1F2937">What action I</text><text x="252.0" y="259.7" text-anchor="middle" font-size="12" fill="#1F2937">should do now</text><rect x="16.0" y="235.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="252.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Goals</text><path d="M252,183.0 L252,229.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><path d="M160.0,248 L186.0,248" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><path d="M252,267.0 L252,298" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/><text x="252" y="314" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Actuators</text><path d="M285,310 L344,310" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_gbak)"/></svg></div>
+<figcaption>A model-based, goal-based agent. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.13.</figcaption>
+</figure>
+
+<p>Adds <strong>goal</strong> information describing desirable situations. It uses its model to predict “what will happen if I do action <em>A</em>” and chooses actions that lead towards the goal. Search and planning — the rest of this unit — find such action sequences. Goal-based agents are more flexible: change the goal, and the behaviour changes without rewriting rules.</p>
+
+<h3>Utility-based agent</h3>
+<figure class="fig">
+<div style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 384" role="img" aria-label="Model-based, utility-based agent: it predicts “What it will be like if I do action A”, uses a utility function to judge “How happy I will be in such a state”, and chooses the action with the best expected utility." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Model-based, utility-based agent: it predicts “What it will be like if I do action A”, uses a utility function to judge “How happy I will be in such a state”, and chooses the action with the best expected utility.</title><defs><marker id="m_ubak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_ubsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_ubao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m_ubso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="8" y="8" width="320" height="368" rx="16" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/><rect x="344" y="8" width="48" height="368" rx="16" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="368" y="192.0" font-size="15" fill="#1F2937" text-anchor="middle" transform="rotate(90 368 192.0)" dy="5">Environment</text><text x="22" y="362" text-anchor="start" font-size="15" font-weight="600" fill="#1F2937">Agent</text><text x="252" y="44" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Sensors</text><path d="M344,40 L282,40" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><rect x="186.0" y="81.0" width="132" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="252.0" y="96.7" text-anchor="middle" font-size="12" fill="#1F2937">What the world</text><text x="252.0" y="111.7" text-anchor="middle" font-size="12" fill="#1F2937">is like now</text><path d="M252,50 L252,81.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><rect x="16.0" y="61.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="78.0" text-anchor="middle" font-size="11.5" fill="#1F2937">State</text><rect x="16.0" y="95.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="112.0" text-anchor="middle" font-size="11.5" fill="#1F2937">How the world evolves</text><rect x="16.0" y="135.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="152.0" text-anchor="middle" font-size="11.5" fill="#1F2937">What my actions do</text><path d="M202.0,81.0 C202.0,22 88,22 88,61.0" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m_ubak)"/><rect x="186.0" y="145.0" width="132" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="252.0" y="160.7" text-anchor="middle" font-size="12" fill="#1F2937">What it will be like</text><text x="205" y="175.7" text-anchor="start" font-size="12" fill="#1F2937">if I do action <tspan font-style="italic">A</tspan></text><path d="M252,119.0 L252,145.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><path d="M160.0,74 L186.0,88" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><path d="M160.0,108 L186.0,100" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><path d="M160.0,108 L186.0,156" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><path d="M160.0,148 L186.0,112" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><path d="M160.0,148 L186.0,172" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><rect x="186.0" y="207.0" width="132" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="252.0" y="222.7" text-anchor="middle" font-size="12" fill="#1F2937">How happy I will be</text><text x="252.0" y="237.7" text-anchor="middle" font-size="12" fill="#1F2937">in such a state</text><rect x="16.0" y="213.0" width="144" height="26" rx="13.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="230.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Utility</text><rect x="186.0" y="269.0" width="132" height="38" rx="3" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="252.0" y="284.7" text-anchor="middle" font-size="12" fill="#1F2937">What action I</text><text x="252.0" y="299.7" text-anchor="middle" font-size="12" fill="#1F2937">should do now</text><path d="M252,183.0 L252,207.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><path d="M160.0,226 L186.0,226" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><path d="M252,245.0 L252,269.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><path d="M252,307.0 L252,338" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/><text x="252" y="354" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Actuators</text><path d="M285,350 L344,350" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_ubak)"/></svg></div>
+<figcaption>A model-based, utility-based agent. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.14.</figcaption>
+</figure>
+
+<p>Goals only say “happy” or “unhappy”. A <strong>utility function</strong> scores how desirable each state is, so the agent can trade off conflicting goals (speed versus safety) and handle uncertainty. A rational utility-based agent chooses the action that maximises <strong>expected utility</strong> — the utility of each possible outcome weighted by its probability.</p>
+
+<h3>Learning agent</h3>
+<figure class="fig">
+<div style="overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 384" role="img" aria-label="General learning agent: the critic compares sensor input with a performance standard and gives feedback to the learning element; the learning element makes changes to the performance element, receives knowledge from it, and sets learning goals for the problem generator, which suggests exploratory actions to the performance element; the performance element drives the actuators." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>General learning agent: the critic compares sensor input with a performance standard and gives feedback to the learning element; the learning element makes changes to the performance element, receives knowledge from it, and sets learning goals for the problem generator, which suggests exploratory actions to the performance element; the performance element drives the actuators.</title><defs><marker id="m_laak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_lask" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m_laao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m_laso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="8" y="40" width="320" height="336" rx="16" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/><rect x="344" y="40" width="48" height="336" rx="16" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="368" y="208.0" font-size="15" fill="#1F2937" text-anchor="middle" transform="rotate(90 368 208.0)" dy="5">Environment</text><text x="22" y="362" text-anchor="start" font-size="15" font-weight="600" fill="#1F2937">Agent</text><text x="74" y="20" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Performance standard</text><rect x="24.0" y="77.0" width="100" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="74.0" y="100.2" text-anchor="middle" font-size="12" fill="#1F2937">Critic</text><path d="M74,26 L74,77.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/><text x="262" y="100" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Sensors</text><path d="M344,96 L292,96" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/><path d="M232,96 L124.0,96" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/><rect x="24.0" y="177.0" width="100" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="74.0" y="192.7" text-anchor="middle" font-size="12" fill="#1F2937">Learning</text><text x="74.0" y="207.7" text-anchor="middle" font-size="12" fill="#1F2937">element</text><rect x="212.0" y="177.0" width="100" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="262.0" y="192.7" text-anchor="middle" font-size="12" fill="#1F2937">Performance</text><text x="262.0" y="207.7" text-anchor="middle" font-size="12" fill="#1F2937">element</text><path d="M262,106 L262,177.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/><path d="M74,115.0 L74,177.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/><text x="66" y="150" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">feedback</text><path d="M124.0,186 L212.0,186" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/><text x="168.0" y="180" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">changes</text><path d="M212.0,206 L124.0,206" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/><text x="168.0" y="222" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">knowledge</text><rect x="24.0" y="271.0" width="100" height="38" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="74.0" y="286.7" text-anchor="middle" font-size="12" fill="#1F2937">Problem</text><text x="74.0" y="301.7" text-anchor="middle" font-size="12" fill="#1F2937">generator</text><path d="M74,215.0 L74,271.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/><text x="66" y="240" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">learning</text><text x="66" y="255" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">goals</text><path d="M124.0,290 L238,215.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/><path d="M262,215.0 L262,338" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/><text x="262" y="354" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Actuators</text><path d="M295,350 L344,350" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m_laak)"/></svg></div>
+<figcaption>A general learning agent. Adapted from S. Russell and P. Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Fig. 2.15.</figcaption>
+</figure>
+
+<p>Any of the four designs above can be turned into a learning agent with four parts. The <strong>performance element</strong> selects actions (it is the whole agent from the earlier designs). The <strong>critic</strong> compares behaviour with a fixed <strong>performance standard</strong> and gives feedback. The <strong>learning element</strong> uses this feedback to improve the performance element. The <strong>problem generator</strong> suggests exploratory actions that lead to new, informative experiences.</p>
+</section>
+
+<section id="comparison">
+<h2>Comparing the five agent types</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Agent type</th><th>Decides using</th><th>Keeps internal state?</th><th>Strength</th><th>Limitation</th></tr></thead>
+<tbody>
+<tr><td>Simple reflex</td><td>Current percept + condition–action rules</td><td>No</td><td>Very simple and fast</td><td>Fails when the environment is partially observable</td></tr>
+<tr><td>Model-based reflex</td><td>Internal state (via a world model) + rules</td><td>Yes</td><td>Copes with partial observability</td><td>Still fixed rules; no notion of goals</td></tr>
+<tr><td>Goal-based</td><td>State + model predictions + goals</td><td>Yes</td><td>Flexible; behaviour changes with the goal</td><td>Goals give only success or failure, no degrees</td></tr>
+<tr><td>Utility-based</td><td>State + predictions + utility function</td><td>Yes</td><td>Trades off conflicting goals; handles uncertainty</td><td>Needs a utility function and more computation</td></tr>
+<tr><td>Learning</td><td>Any of the above, improved by critic feedback</td><td>Depends on the base design</td><td>Improves with experience; works in unknown environments</td><td>Needs a performance standard and time to learn</td></tr>
+</tbody>
+</table>
+</div>
+
+</section>
+
+<section id="summary">
+<h2>Summary</h2>
+<ul>
+<li>An agent perceives through sensors and acts through actuators; the agent function maps percept sequences to actions, and the agent program implements it.</li>
+<li>Rationality depends on the performance measure, prior knowledge, available actions and the percept sequence; it maximises expected, not actual, performance.</li>
+<li>PEAS specifies a task environment; environments are classified as observable, multiagent, deterministic, episodic, static, discrete and known (or their opposites).</li>
+<li>Agent designs: simple reflex, model-based reflex, goal-based, utility-based; any of them can become a learning agent.</li>
+</ul>
+</section>
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="foundations-subareas-of-ai.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Foundations and Subareas of AI</div>
+    </a>
+    <a href="index.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Back to Unit 1 Overview</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'paiml';
+  const TOPIC_ID  = 'intelligent-agents-environments';
+  const LABELS    = ['A','B','C','D'];
+  const QUIZ = [
+    { q:"For a robot that sorts letters by postcode, which item is part of the Sensors in its PEAS description?", options:["Percentage of letters sorted correctly","Camera that reads the address","Conveyor belt carrying letters","Arm that drops letters into bins"], answer:1, explanation:"The camera is a sensor. Accuracy is the performance measure, the conveyor is the environment and the arm is an actuator." },
+    { q:"How is a game of chess played with a clock classified?", options:["Fully observable, multiagent, deterministic, sequential, semidynamic, discrete","Partially observable, single-agent, stochastic, episodic, static, discrete","Fully observable, single-agent, deterministic, episodic, dynamic, continuous","Partially observable, multiagent, stochastic, sequential, dynamic, continuous"], answer:0, explanation:"The board is fully visible, there is an opponent, moves have fixed results, each move affects later ones, the clock makes it semidynamic, and states are discrete." },
+    { q:"An agent predicts the result of each possible action and chooses the one with the highest expected desirability score. What type of agent is it?", options:["Simple reflex agent","Model-based reflex agent","Goal-based agent","Utility-based agent"], answer:3, explanation:"Scoring outcomes and maximising expected utility is what a utility-based agent does." },
+    { q:"What is the difference between the agent function and the agent program?", options:["They are two names for the same thing","The agent function is an abstract mapping from percept sequences to actions; the agent program is its concrete implementation","The agent program maps percepts to actions; the agent function runs on hardware","The agent function is used only by learning agents"], answer:1, explanation:"The function is the mathematical description; the program implements it on the agent’s architecture." },
+    { q:"Which of the following does NOT determine what is rational for an agent at a given time?", options:["The performance measure","The agent’s prior knowledge of the environment","The actual future outcome of its actions","The agent’s percept sequence to date"], answer:2, explanation:"Rationality maximises expected performance from what the agent knows; it does not require knowing actual outcomes (that would be omniscience)." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>
