@@ -15,7 +15,7 @@ export const GROUPS = {
   'part-2': [
     { id:'emails-circulars-meetings', title:'Emails, Circulars and Meetings', desc:'Draft emails, circulars and meeting minutes with AI, using your college’s own format.', time:'27 min', href:'emails-circulars-meetings.html', status:'active' },
     { id:'excel-sheets-with-ai', title:'Excel and Google Sheets with AI', desc:'Use AI to write formulas, clean data and build simple reports in Excel or Sheets.', time:'28 min', href:'excel-sheets-with-ai.html', status:'active' },
-    { id:'documents-and-presentations', title:'Documents and Presentations', desc:'Draft reports and letters, and turn an outline into slides with AI tools.', time:'20 min', status:'coming' },
+    { id:'documents-and-presentations', title:'Documents and Presentations', desc:'Draft reports and letters, and turn an outline into slides with AI tools.', time:'29 min', href:'documents-and-presentations.html', status:'active' },
   ],
   'part-3': [
     { id:'lesson-plans-learning-material', title:'Lesson Plans and Learning Material', desc:'Build lesson plans, explanations and learning material faster with AI.', time:'20 min', status:'coming' },
