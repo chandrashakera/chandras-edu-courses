@@ -29,7 +29,7 @@ export const GROUPS = {
     { id:'lab-manuals-safety-stock-scripts', title:'Lab Manuals, Safety Rules, Stock Registers and Simple Scripts', desc:'Prepare lab manual pages, safety rules, stock registers and simple scripts with AI.', time:'20 min', status:'coming' },
   ],
   'part-6': [
-    { id:'privacy-facts-honest-use', title:'Privacy, Checking Facts and Honest Use', desc:'Safe and honest AI use: protecting personal data, checking facts and avoiding over-reliance.', time:'20 min', status:'coming' },
+    { id:'privacy-facts-honest-use', title:'Privacy, Checking Facts and Honest Use', desc:'Safe and honest AI use: protecting personal data, checking facts and avoiding over-reliance.', time:'29 min', href:'privacy-facts-honest-use.html', status:'active' },
   ],
 };
 

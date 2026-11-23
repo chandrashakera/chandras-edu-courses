@@ -926,7 +926,7 @@
   </url>
   <url>
     <loc>https://chandrashaker.com/courses/professional/ai-tools/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -944,19 +944,19 @@
   </url>
   <url>
     <loc>https://chandrashaker.com/courses/professional/ai-tools/modules/picking-the-right-ai-tool</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://chandrashaker.com/courses/professional/ai-tools/modules/your-prompt-collection</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://chandrashaker.com/courses/professional/ai-tools/modules/emails-circulars-meetings</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -968,7 +968,13 @@
   </url>
   <url>
     <loc>https://chandrashaker.com/courses/professional/ai-tools/modules/documents-and-presentations</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://chandrashaker.com/courses/professional/ai-tools/modules/privacy-facts-honest-use</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
