@@ -1,11 +1,12 @@
 # Cloudflare Pages _redirects
-# Ensures clean URLs work
-
+# Targets are the final clean (extensionless) URLs so each redirect is a
+# single hop. Directory URLs without a trailing slash (e.g. /academic/coa)
+# are redirected to the slash form by Pages itself - no rule needed.
 
 # Slug renames — keep old bookmarked/shared links resolving
-/academic/coa/unit2/adders-subtractors.html    /academic/coa/unit2/binary-adder.html    301
-/academic/coa/unit2/adders-subtractors         /academic/coa/unit2/binary-adder.html    301
+/academic/coa/unit2/adders-subtractors.html    /academic/coa/unit2/binary-adder    301
+/academic/coa/unit2/adders-subtractors         /academic/coa/unit2/binary-adder    301
 
 # Removed topic (not in the syllabus): RISC
-/academic/coa/unit4/risc.html    /academic/coa/unit4/risc-vs-cisc.html    301
-/academic/coa/unit4/risc         /academic/coa/unit4/risc-vs-cisc.html    301
+/academic/coa/unit4/risc.html    /academic/coa/unit4/risc-vs-cisc    301
+/academic/coa/unit4/risc         /academic/coa/unit4/risc-vs-cisc    301
