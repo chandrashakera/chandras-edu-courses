@@ -1,5 +1,5 @@
 # CHANDRAS EDU — Course Platform
-## courses.chandrashaker.in
+## chandrashaker.com/courses/
 
 Pure HTML + Firebase + Cloudflare Pages. No build step needed.
 
