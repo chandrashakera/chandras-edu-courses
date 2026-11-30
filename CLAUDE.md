@@ -4,3 +4,4 @@
 - Step 2 / commit reports: one line with the hash, then only deviations, problems or decisions. Format: "Pushed <hash>. Deviations: … / none. Decisions needed: … / none." Don't list what was added, the checks passed, character counts or line numbers unless asked.
 - Verification: run the checks the handoff specifies; report only failures.
 - Ask before going beyond the handoff; don't propose optional extras unless they fix a real problem.
+- Downloadable files (slides, templates, worksheets) are noindex by design via _headers: X-Robots-Tag: noindex. Currently /downloads/* and /professional/ai-tools/assets/*. Search traffic should land on the HTML lesson pages, not the files. Don't remove it. Any new folder of downloadable files needs the same _headers rule.

@@ -47,3 +47,10 @@
   Content-Disposition: attachment
   Cache-Control: public, max-age=3600
   X-Robots-Tag: noindex
+
+# AI Tools course templates and worksheets (.docx/.xlsx): same treatment as /downloads/ -
+# save as attachments, cache for an hour, keep out of search results
+/professional/ai-tools/assets/*
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: noindex
