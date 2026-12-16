@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Connection-Oriented vs Connectionless Service | CHANDRAS EDU</title>
+  <meta name="description" content="Connection-oriented and connectionless service, the six service types with examples, service primitives in a client–server exchange, and services vs protocols.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ccn/unit1/connection-oriented-connectionless-services">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Connection-Oriented vs Connectionless Service | CHANDRAS EDU">
+  <meta property="og:description" content="Connection-oriented and connectionless service, the six service types with examples, service primitives in a client–server exchange, and services vs protocols.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ccn/unit1/connection-oriented-connectionless-services">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Computer Communications and Networks — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Connection-Oriented vs Connectionless Service | CHANDRAS EDU">
+  <meta name="twitter:description" content="Connection-oriented and connectionless service, the six service types with examples, service primitives in a client–server exchange, and services vs protocols.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"CCN","item":"https://chandrashaker.com/courses/academic/ccn/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ccn/unit1/"},{"@type":"ListItem","position":4,"name":"Connection-Oriented vs Connectionless Service"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Connection-Oriented vs Connectionless Service, Primitives","description":"Connection-oriented and connectionless service, the six service types with examples, service primitives in a client–server exchange, and services vs protocols.","url":"https://chandrashaker.com/courses/academic/ccn/unit1/connection-oriented-connectionless-services","image":"https://chandrashaker.com/courses/images/og/ccn-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Computer Communications and Networks"},"isPartOf":{"@type":"Course","name":"Computer Communications and Networks","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Computer Communications and Networks</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Network Software</span><span class="sep">/</span>
+    <span class="cur">Connection-Oriented vs Connectionless Service</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">CCN › Unit 1: Introduction and Physical Layer › Topic 5</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Connection-Oriented vs Connectionless Service, Primitives</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 14 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>A layer offers its services to the layer above in one of two basic styles: <strong>connection-oriented</strong>, modelled on a telephone call, or <strong>connectionless</strong>, modelled on the postal system. This page compares the two, lists six common types of service, shows how a simple service is used through <strong>primitives</strong>, and separates the idea of a <em>service</em> from the idea of a <em>protocol</em>.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>Connection-oriented service is like a phone call: set up the call, talk, hang up — and the words arrive in order. Connectionless service is like posting letters: each one carries the full address and travels on its own. A service is <em>what</em> a layer offers to the layer above (a set of operations called primitives); a protocol is <em>how</em> the layer does it, by exchanging packets with its peer.</p>
+</div>
+
+<h2>Connection-Oriented Service</h2>
+<p>Connection-oriented service is modelled on the <strong>telephone system</strong>. To talk to someone you pick up the phone, dial, talk and hang up. In the same way, the user of a connection-oriented service</p>
+<ol>
+  <li><strong>establishes</strong> a connection,</li>
+  <li><strong>uses</strong> it to send data, and</li>
+  <li><strong>releases</strong> it when finished.</li>
+</ol>
+<p>A connection behaves like a <strong>tube</strong>: the sender pushes bits in at one end and the receiver takes them out at the other. In most cases the <strong>order is kept</strong>, so bits arrive in the order they were sent. When a connection is set up, the sender, the receiver and the network may <strong>negotiate</strong> parameters such as the maximum message size or the quality of service; one side proposes, and the other accepts, rejects or makes a counter-proposal. A connection with reserved resources, such as a fixed bandwidth, is called a <strong>circuit</strong> — a name left over from telephone circuits.</p>
+
+<h3>Message stream or byte stream</h3>
+<p>A reliable connection can come in two variants.</p>
+<ul>
+  <li><strong>Reliable message stream:</strong> message boundaries are kept. If the sender sends two 1,024-byte messages, they arrive as two separate 1,024-byte messages, never as one 2,048-byte message. Example: sending the pages of a book to a printer, where each page must stay a separate unit.</li>
+  <li><strong>Reliable byte stream:</strong> the connection is just a flow of bytes with no boundaries. If 2,048 bytes arrive, the receiver cannot tell whether they were sent as one 2,048-byte message, two 1,024-byte messages or 2,048 single bytes — and does not care. Example: downloading a film.</li>
+</ul>
+
+<h2>Connectionless Service</h2>
+<p>Connectionless service is modelled on the <strong>postal system</strong>. Each message — like a letter — carries the full destination address, and each is routed through the intermediate nodes independently of all the others. A message sent in this way is often called a <strong>packet</strong> at the network layer.</p>
+<p>Intermediate nodes can handle messages in two ways. In <strong>store-and-forward switching</strong>, a node receives the whole message before sending it on. In <strong>cut-through switching</strong>, a node starts sending the message onward before it has received all of it. Normally, when two messages go to the same destination, the first one sent arrives first — but it is possible for the first one to be delayed so that the second arrives before it.</p>
+<p>Connectionless services also differ in reliability:</p>
+<ul>
+  <li><strong>Unreliable datagram:</strong> no acknowledgement. Like a telegram, the sender gets no confirmation. Despite being unreliable, it is widely used; the Internet's basic packet delivery works this way.</li>
+  <li><strong>Acknowledged datagram:</strong> no connection is set up, but each message is acknowledged — like a registered letter with a return receipt. Example: text messages on a mobile phone.</li>
+  <li><strong>Request–reply:</strong> the sender transmits one datagram holding a request, and the reply holds the answer. This is how the client–server model is usually built, for example when a phone app asks a map server for the map of its current location.</li>
+</ul>
+
+<h2>Six Types of Service</h2>
+<p>A service is <strong>reliable</strong> if it never loses data; usually the receiver acknowledges each message so the sender knows it arrived. The acknowledgements cost extra packets and add delay, which is sometimes worth it and sometimes not.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Style</th><th>Service</th><th>Example application</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="3">Connection-oriented</td><td>Reliable message stream</td><td>Sending pages of a document, one page at a time</td></tr>
+    <tr><td>Reliable byte stream</td><td>Downloading a film or a software package</td></tr>
+    <tr><td>Unreliable connection</td><td>Voice over IP call</td></tr>
+    <tr><td rowspan="3">Connectionless</td><td>Unreliable datagram</td><td>Bulk advertising (junk) e-mail</td></tr>
+    <tr><td>Acknowledged datagram</td><td>Text messaging</td></tr>
+    <tr><td>Request–reply</td><td>Database query, such as checking exam results</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:.8rem;color:var(--text-2)">Six types of service, with some new examples. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-16.</p>
+
+<h3>Why would anyone choose unreliable service?</h3>
+<ol>
+  <li><strong>Reliable service may not be available</strong> in a given layer. Ethernet, for example, does not provide reliable communication; damaged packets are recovered by higher layers. Many reliable services are in fact built on top of an unreliable datagram service.</li>
+  <li><strong>The delays of a reliable service may be unacceptable.</strong> In a live voice call, a short burst of noise from a lost packet is better than waiting for a retransmission, which would make the speech pause. Real-time multimedia therefore often prefers unreliable but timely delivery.</li>
+</ol>
+
+<h2>Service Primitives</h2>
+<p>A service is formally described by a set of <strong>primitives</strong> — operations that a user process can call to use the service. Primitives tell the service to do something, or report on something a peer has done. When the protocol stack is in the operating system, as it often is, the primitives are normally <strong>system calls</strong>, which pass control to the operating system so that it can send the necessary packets.</p>
+<p>A minimal set of primitives for a reliable byte-stream service is shown below. They are a simplified version of the socket interface that programmers use.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Primitive</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>LISTEN</td><td>Block (wait) for an incoming connection</td></tr>
+    <tr><td>CONNECT</td><td>Establish a connection with a waiting peer</td></tr>
+    <tr><td>ACCEPT</td><td>Accept an incoming connection from a peer</td></tr>
+    <tr><td>RECEIVE</td><td>Block (wait) for an incoming message</td></tr>
+    <tr><td>SEND</td><td>Send a message to the peer</td></tr>
+    <tr><td>DISCONNECT</td><td>Terminate a connection</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:.8rem;color:var(--text-2)">Six service primitives for a simple connection-oriented service. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-17.</p>
+
+<h3>A client–server exchange, step by step</h3>
+<p>Suppose a student's app (the client) asks a college server for the timetable. Assume the network uses acknowledged datagrams, so no packet is lost. Each numbered packet below crosses the network once.</p>
+<div class="box box-eg">
+<pre>Server: LISTEN       blocks, waiting for a connection
+Client: CONNECT  →  (1) connect request        client blocks
+Server: ACCEPT   →  (2) accept response        client released
+Server: RECEIVE      blocks, waiting for a request
+Client: SEND     →  (3) request for data
+Client: RECEIVE      blocks, waiting for the reply
+Server: SEND     →  (4) reply                  client released
+Client: DISCONNECT → (5) disconnect            client blocks
+Server: DISCONNECT → (6) disconnect            connection released</pre>
+</div>
+<p>Six packets are needed. LISTEN and RECEIVE send nothing: they only make the caller wait. The server calls RECEIVE right after ACCEPT so that it is ready before the client's request arrives. At the end, the client's DISCONNECT sends packet 5; the server answers with its own DISCONNECT, which both acknowledges the client and releases the connection (packet 6).</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 440" role="img" aria-label="Timeline of a client-server exchange using six packets. The server calls LISTEN. The client calls CONNECT and packet 1, a connect request, goes to the server. The server calls ACCEPT and packet 2, the accept response, returns. The server calls RECEIVE. The client calls SEND and packet 3, the request for data, goes out, then calls RECEIVE. The server calls SEND and packet 4, the reply, returns. The client calls DISCONNECT and sends packet 5; the server calls DISCONNECT and sends packet 6." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Timeline of a client-server exchange using six packets. The server calls LISTEN. The client calls CONNECT and packet 1, a connect request, goes to the server. The server calls ACCEPT and packet 2, the accept response, returns. The server calls RECEIVE. The client calls SEND and packet 3, the request for data, goes out, then calls RECEIVE. The server calls SEND and packet 4, the reply, returns. The client calls DISCONNECT and sends packet 5; the server calls DISCONNECT and sends packet 6.</title><defs><marker id="mp5aak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp5ask" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp5aao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp5aso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="100" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Client</text><text x="280" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Server</text><path d="M100,30 L100,425" stroke="#6B7280" stroke-width="1.4" fill="none"/><path d="M280,30 L280,425" stroke="#6B7280" stroke-width="1.4" fill="none"/><text x="288" y="52" text-anchor="start" font-size="11.5" font-weight="600" fill="#2E7D32">LISTEN</text><text x="92" y="84" text-anchor="end" font-size="11.5" font-weight="600" fill="#2E7D32">CONNECT</text><path d="M100,80 L280,108" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp5aak)"/><text x="190" y="79" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">(1) Connect request</text><path d="M280,130 L100,158" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp5aak)"/><text x="190" y="129" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">(2) Accept response</text><path d="M100,200 L280,228" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp5aak)"/><text x="190" y="199" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">(3) Request for data</text><path d="M280,260 L100,288" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp5aak)"/><text x="190" y="259" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">(4) Reply</text><path d="M100,330 L280,358" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp5aak)"/><text x="190" y="329" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">(5) Disconnect</text><path d="M280,380 L100,408" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp5aak)"/><text x="190" y="379" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">(6) Disconnect</text><text x="288" y="134" text-anchor="start" font-size="11.5" font-weight="600" fill="#2E7D32">ACCEPT</text><text x="288" y="164" text-anchor="start" font-size="11.5" font-weight="600" fill="#2E7D32">RECEIVE</text><text x="92" y="204" text-anchor="end" font-size="11.5" font-weight="600" fill="#2E7D32">SEND</text><text x="92" y="236" text-anchor="end" font-size="11.5" font-weight="600" fill="#2E7D32">RECEIVE</text><text x="288" y="264" text-anchor="start" font-size="11.5" font-weight="600" fill="#2E7D32">SEND</text><text x="92" y="334" text-anchor="end" font-size="11.5" font-weight="600" fill="#2E7D32">DISCONNECT</text><text x="288" y="384" text-anchor="start" font-size="11.5" font-weight="600" fill="#2E7D32">DISCONNECT</text><text x="190" y="438" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">Time runs downward</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">A simple client–server exchange using the six primitives: six packets in all. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-18.</p>
+</div>
+
+<p>A natural question: if a <em>request–reply</em> connectionless service needs only <strong>two</strong> packets — request and reply — why use six? In a perfect network two would do. But real messages may be too big for one packet, packets get lost, and a lost request or reply could cause the work to be done twice or not at all. A connection lets the two sides keep the order of many packets and recover from such problems.</p>
+
+<h2>Services Versus Protocols</h2>
+<p>The two words are different and should not be confused.</p>
+<ul>
+  <li>A <strong>service</strong> is the set of primitives (operations) that a layer provides to the layer <em>above</em> it. It says <em>what</em> the layer can do for its users, not <em>how</em>. A service relates to the <strong>interface</strong> between two layers: the lower layer is the service provider and the upper layer is the service user.</li>
+  <li>A <strong>protocol</strong> is a set of rules that governs the format and meaning of the packets exchanged by the peer entities <em>within</em> a layer. Peers use protocols to carry out the service.</li>
+</ul>
+<p>So the service and the protocol are separate. A layer may change its protocol freely as long as the service it offers the layer above stays the same. Programmers will recognise the pattern: a service is like an abstract data type or the methods of an object, which say what operations exist; the protocol is like the hidden implementation.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 220" role="img" aria-label="Service and protocol. On each machine, layer k offers a service to layer k plus 1 above it, across the interface. Between the two machines, the layer k entities talk to each other using a protocol, shown by a dashed double arrow." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Service and protocol. On each machine, layer k offers a service to layer k plus 1 above it, across the interface. Between the two machines, the layer k entities talk to each other using a protocol, shown by a dashed double arrow.</title><defs><marker id="mp5bak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp5bsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp5bao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp5bso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="85.0" y="22" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Layer k + 1</text><text x="295.0" y="22" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Layer k + 1</text><rect x="40" y="92" width="90" height="34" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="85.0" y="113.4" text-anchor="middle" font-size="12.5" fill="#1F2937">Layer k</text><rect x="250" y="92" width="90" height="34" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="295.0" y="113.4" text-anchor="middle" font-size="12.5" fill="#1F2937">Layer k</text><path d="M85.0,92 L85.0,32" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp5bak)"/><path d="M85.0,126 L85.0,186" fill="none" stroke="#1F2937" stroke-width="1.6"/><text x="85.0" y="204" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Layer k − 1</text><path d="M295.0,92 L295.0,32" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp5bak)"/><path d="M295.0,126 L295.0,186" fill="none" stroke="#1F2937" stroke-width="1.6"/><text x="295.0" y="204" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Layer k − 1</text><path d="M130,109 L250,109" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp5bao)" marker-start="url(#mp5bso)"/><text x="190" y="101" text-anchor="middle" font-size="12" font-weight="normal" fill="#E07A00">Protocol</text><text x="93.0" y="62" text-anchor="start" font-size="11" font-weight="normal" fill="#1F2937">Service provided</text><text x="93.0" y="76" text-anchor="start" font-size="11" font-weight="normal" fill="#1F2937">by layer k</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">A service is offered across the interface to the layer above; a protocol is used between peers. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-19.</p>
+</div>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>Connection-oriented: establish, use, release; order is usually kept. Connectionless: each message carries the full address.</li>
+    <li>Six service types: reliable message stream, reliable byte stream, unreliable connection; unreliable datagram, acknowledged datagram, request–reply.</li>
+    <li>Unreliable service is chosen when reliability is unavailable or its delay is unacceptable.</li>
+    <li>The simple primitive exchange uses 6 packets; a perfect connectionless request–reply would use 2.</li>
+    <li>Service = what a layer offers upward (interface); protocol = rules between peers (implementation).</li>
+  </ul>
+</div>
+
+
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="protocol-hierarchies-design-issues.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Protocol Hierarchies and Layer Design Issues</div>
+    </a>
+    <a href="osi-reference-model.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">The OSI Reference Model</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ccn';
+  const TOPIC_ID  = 'connection-oriented-connectionless-services';
+  const QUIZ = [
+    { q:"A student app sends each quiz answer to a server without first setting up a connection, and the server returns a receipt for every answer. Which service type is this?", options:["Reliable byte stream","Unreliable datagram","Acknowledged datagram","Unreliable connection"], answer:2, explanation:"No connection is set up, but each message is acknowledged: an acknowledged datagram, like a registered letter with a receipt." },
+    { q:"Why might a live video lecture stream prefer an unreliable service?", options:["Waiting for retransmissions would cause pauses; a brief glitch is less disruptive than delay","Unreliable service always uses less bandwidth than reliable service","Reliable service cannot carry audio","Voice calls never lose packets"], answer:0, explanation:"In real-time audio and video, acknowledgement and retransmission delays are worse for the viewer than a short glitch." },
+    { q:"In the simple client–server exchange, which primitive does the server call first?", options:["ACCEPT","LISTEN","CONNECT","RECEIVE"], answer:1, explanation:"The server first calls LISTEN to show it is ready and blocks until a connection request arrives; ACCEPT comes after the request." },
+    { q:"How many packets cross the network in the six-primitive client–server exchange (one request, one reply, then release)?", options:["2","4","8","6"], answer:3, explanation:"Connect request, accept response, request for data, reply, disconnect, disconnect: 6 packets." },
+    { q:"Which statement about services and protocols is correct?", options:["A service is the set of rules for packets exchanged between peers","A layer may change its protocol as long as the service it offers the layer above stays the same","A protocol and a service always change together","A service is defined between two machines, a protocol between two layers"], answer:1, explanation:"A service is what a layer offers upward through the interface; the protocol is the peers' implementation and can change freely if the service does not." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

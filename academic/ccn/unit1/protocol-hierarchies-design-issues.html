@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Protocol Hierarchies and Layer Design Issues | CHANDRAS EDU</title>
+  <meta name="description" content="Layers, protocols, peers and interfaces, how headers are added as a message moves down a protocol stack, and the design issues every layer must address.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ccn/unit1/protocol-hierarchies-design-issues">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Protocol Hierarchies and Layer Design Issues | CHANDRAS EDU">
+  <meta property="og:description" content="Layers, protocols, peers and interfaces, how headers are added as a message moves down a protocol stack, and the design issues every layer must address.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ccn/unit1/protocol-hierarchies-design-issues">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Computer Communications and Networks — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Protocol Hierarchies and Layer Design Issues | CHANDRAS EDU">
+  <meta name="twitter:description" content="Layers, protocols, peers and interfaces, how headers are added as a message moves down a protocol stack, and the design issues every layer must address.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"CCN","item":"https://chandrashaker.com/courses/academic/ccn/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ccn/unit1/"},{"@type":"ListItem","position":4,"name":"Protocol Hierarchies and Layer Design Issues"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Network Software: Protocol Hierarchies and Layer Design","description":"Layers, protocols, peers and interfaces, how headers are added as a message moves down a protocol stack, and the design issues every layer must address.","url":"https://chandrashaker.com/courses/academic/ccn/unit1/protocol-hierarchies-design-issues","image":"https://chandrashaker.com/courses/images/og/ccn-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Computer Communications and Networks"},"isPartOf":{"@type":"Course","name":"Computer Communications and Networks","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Computer Communications and Networks</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Network Software</span><span class="sep">/</span>
+    <span class="cur">Protocol Hierarchies and Layer Design Issues</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">CCN › Unit 1: Introduction and Physical Layer › Topic 4</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Network Software: Protocol Hierarchies and Layer Design</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 14 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>Early networks were designed hardware first, with the software added later. That no longer works: modern network software is carefully structured into <strong>layers</strong>. This page explains the vocabulary of layering — layers, protocols, peers, interfaces and services — shows how a message picks up headers as it moves down a stack, and lists the design problems that every layer has to solve.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>A network splits the big job of communication into layers stacked on top of each other. Each layer does one part of the job, uses the layer below and serves the layer above. Each layer also follows a set of rules, called a protocol, for "talking" to the same layer on the other machine — even though the data really travels down, across the wire, and up again.</p>
+</div>
+
+<h2>Why Layers</h2>
+<p>To reduce design complexity, most networks are organised as a <strong>stack of layers</strong>, each built on the one below it. The number of layers, their names and their jobs differ from network to network, but the idea is always the same: each layer offers certain <strong>services</strong> to the layer above while hiding how those services are carried out. In this sense each layer is a kind of virtual machine for the layer above it. Programmers know the same idea as information hiding or abstraction.</p>
+<p>The key terms are:</p>
+<ul>
+  <li><strong>Protocol:</strong> an agreement between communicating parties on how communication is to proceed. When layer <em>n</em> on one machine talks to layer <em>n</em> on another machine, the rules and conventions they use are the <strong>layer <em>n</em> protocol</strong>.</li>
+  <li><strong>Peers:</strong> the entities in the same layer on different machines. They may be software processes, hardware devices or even people. It is the peers that communicate using the protocol.</li>
+  <li><strong>Interface:</strong> the boundary between two adjacent layers on the <em>same</em> machine. It defines which operations and services the lower layer offers the upper one.</li>
+  <li><strong>Physical medium:</strong> below layer 1 is the wire, fibre or radio channel through which communication actually happens.</li>
+  <li><strong>Network architecture:</strong> the set of layers and protocols. Its specification must contain enough detail for someone to build software or hardware for each layer that obeys the right protocol.</li>
+  <li><strong>Protocol stack:</strong> the list of protocols used by one system, one protocol per layer.</li>
+</ul>
+<p>In reality, no data move directly from layer <em>n</em> on one machine to layer <em>n</em> on another. Each layer passes data and control information to the layer immediately below it, down to layer 1, then the bits cross the physical medium and travel up on the other side. The peer-to-peer conversation is <strong>virtual</strong>; only layer 1 communicates physically.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 350" role="img" aria-label="A five-layer network. Host 1 and Host 2 each have layers 1 to 5. Peer layers talk using the layer k protocol, shown by dashed arrows; adjacent layers in one host meet at an interface, shown by solid vertical arrows; only layer 1 touches the physical medium below." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>A five-layer network. Host 1 and Host 2 each have layers 1 to 5. Peer layers talk using the layer k protocol, shown by dashed arrows; adjacent layers in one host meet at an interface, shown by solid vertical arrows; only layer 1 touches the physical medium below.</title><defs><marker id="mp4aak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp4ask" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp4aao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp4aso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="149.0" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Host 1</text><text x="325.0" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Host 2</text><rect x="112" y="30" width="74" height="26" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="149.0" y="47.2" text-anchor="middle" font-size="12" fill="#1F2937">Layer 5</text><rect x="288" y="30" width="74" height="26" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="325.0" y="47.2" text-anchor="middle" font-size="12" fill="#1F2937">Layer 5</text><path d="M186,43.0 L288,43.0" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><text x="237.0" y="37.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">Layer 5 protocol</text><rect x="112" y="80" width="74" height="26" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="149.0" y="97.2" text-anchor="middle" font-size="12" fill="#1F2937">Layer 4</text><rect x="288" y="80" width="74" height="26" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="325.0" y="97.2" text-anchor="middle" font-size="12" fill="#1F2937">Layer 4</text><path d="M186,93.0 L288,93.0" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><text x="237.0" y="87.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">Layer 4 protocol</text><rect x="112" y="130" width="74" height="26" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="149.0" y="147.2" text-anchor="middle" font-size="12" fill="#1F2937">Layer 3</text><rect x="288" y="130" width="74" height="26" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="325.0" y="147.2" text-anchor="middle" font-size="12" fill="#1F2937">Layer 3</text><path d="M186,143.0 L288,143.0" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><text x="237.0" y="137.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">Layer 3 protocol</text><rect x="112" y="180" width="74" height="26" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="149.0" y="197.2" text-anchor="middle" font-size="12" fill="#1F2937">Layer 2</text><rect x="288" y="180" width="74" height="26" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="325.0" y="197.2" text-anchor="middle" font-size="12" fill="#1F2937">Layer 2</text><path d="M186,193.0 L288,193.0" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><text x="237.0" y="187.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">Layer 2 protocol</text><rect x="112" y="230" width="74" height="26" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="149.0" y="247.2" text-anchor="middle" font-size="12" fill="#1F2937">Layer 1</text><rect x="288" y="230" width="74" height="26" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="325.0" y="247.2" text-anchor="middle" font-size="12" fill="#1F2937">Layer 1</text><path d="M186,243.0 L288,243.0" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><text x="237.0" y="237.0" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">Layer 1 protocol</text><path d="M149.0,56 L149.0,80" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><path d="M325.0,56 L325.0,80" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><text x="104" y="72.0" text-anchor="end" font-size="11" font-weight="normal" fill="#1F2937">4/5 interface</text><path d="M149.0,106 L149.0,130" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><path d="M325.0,106 L325.0,130" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><text x="104" y="122.0" text-anchor="end" font-size="11" font-weight="normal" fill="#1F2937">3/4 interface</text><path d="M149.0,156 L149.0,180" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><path d="M325.0,156 L325.0,180" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><text x="104" y="172.0" text-anchor="end" font-size="11" font-weight="normal" fill="#1F2937">2/3 interface</text><path d="M149.0,206 L149.0,230" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><path d="M325.0,206 L325.0,230" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><text x="104" y="222.0" text-anchor="end" font-size="11" font-weight="normal" fill="#1F2937">1/2 interface</text><rect x="112" y="286" width="250" height="30" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/><text x="237.0" y="305.2" text-anchor="middle" font-size="12" fill="#1F2937">Physical medium</text><path d="M149.0,256 L149.0,286" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><path d="M325.0,256 L325.0,286" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4aak)" marker-start="url(#mp4ask)"/><text x="190" y="338" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">Dashed: virtual (peer) communication · Solid: real data flow</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Layers, protocols and interfaces in a five-layer network. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-13.</p>
+</div>
+
+<h3>Why clean interfaces matter</h3>
+<p>When designers decide how many layers to use and what each should do, a key goal is to define <strong>clean interfaces</strong>. That means each layer performs a specific, well-understood set of functions, and as little information as possible has to pass between layers. A clean interface also makes it easy to replace one layer's implementation with a completely different one. For example, a copper link can be swapped for a fibre link: the new layer only has to offer exactly the same services to the layer above as the old one did. Different computers can run different implementations of the same protocol, written by different companies, and still talk to one another.</p>
+
+<h2>An Everyday Analogy: An Online Order</h2>
+<p>Think of an online shop in Hyderabad selling a book to a customer in Pune. Three "layers" take part at each end.</p>
+<ul>
+  <li><strong>Layer 3 — seller and buyer.</strong> They agree on the order: which book, the price, the delivery address. Their protocol is about the <em>order</em>. Neither cares how the parcel will travel.</li>
+  <li><strong>Layer 2 — packing desks.</strong> At the shop, a packing desk puts the book in a box, adds a label and an invoice. At the customer's end, a receiving desk (or the customer, wearing that hat) checks the label and invoice and opens the box. Their protocol is about <em>packing rules</em>: box size, label format, where the invoice goes.</li>
+  <li><strong>Layer 1 — courier offices.</strong> They pick up, track and deliver the parcel using vans and flights. Their protocol is about <em>courier rules</em>: pickup times, tracking numbers, delivery attempts.</li>
+</ul>
+<p>Each layer agrees rules only with its own peer. The seller never talks to the courier van driver; the packing desk does not care what book is inside. The parcel itself moves only <em>down</em> at the shop (seller → packing → courier), across by van and flight, and <em>up</em> at the other end. And any layer can change without disturbing the others: the shop could switch to a different courier company, and the seller and buyer would not notice.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 334" role="img" aria-label="Layered analogy. Layer 3: a seller and a buyer agree on an order. Layer 2: a packing desk at each end follows agreed packing and labelling rules. Layer 1: courier offices at each end hand the parcel to the courier network that carries it. Each layer talks to its peer through its own rules but passes the actual parcel only to the layer below or above." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Layered analogy. Layer 3: a seller and a buyer agree on an order. Layer 2: a packing desk at each end follows agreed packing and labelling rules. Layer 1: courier offices at each end hand the parcel to the courier network that carries it. Each layer talks to its peer through its own rules but passes the actual parcel only to the layer below or above.</title><defs><marker id="mp4bak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp4bsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp4bao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp4bso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="80.0" y="20" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Hyderabad shop</text><text x="300.0" y="20" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Customer in Pune</text><rect x="20" y="34" width="120" height="44" rx="6" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="80.0" y="60.2" text-anchor="middle" font-size="12" fill="#1F2937">Seller</text><rect x="240" y="34" width="120" height="44" rx="6" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="300.0" y="60.2" text-anchor="middle" font-size="12" fill="#1F2937">Buyer</text><path d="M140,56.0 L240,56.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp4bao)" marker-start="url(#mp4bso)"/><text x="190" y="98" text-anchor="middle" font-size="11" font-weight="normal" fill="#E07A00">Order rules: item, price, address</text><rect x="20" y="134" width="120" height="44" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="80.0" y="160.2" text-anchor="middle" font-size="12" fill="#1F2937">Packing desk</text><rect x="240" y="134" width="120" height="44" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="300.0" y="160.2" text-anchor="middle" font-size="12" fill="#1F2937">Receiving desk</text><path d="M140,156.0 L240,156.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp4bao)" marker-start="url(#mp4bso)"/><text x="190" y="198" text-anchor="middle" font-size="11" font-weight="normal" fill="#E07A00">Packing rules: box, label, invoice</text><rect x="20" y="234" width="120" height="44" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="80.0" y="260.2" text-anchor="middle" font-size="12" fill="#1F2937">Courier office</text><rect x="240" y="234" width="120" height="44" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="300.0" y="260.2" text-anchor="middle" font-size="12" fill="#1F2937">Courier office</text><path d="M140,256.0 L240,256.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp4bao)" marker-start="url(#mp4bso)"/><text x="190" y="298" text-anchor="middle" font-size="11" font-weight="normal" fill="#E07A00">Courier rules: pickup, tracking</text><path d="M80.0,78 L80.0,134" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4bak)"/><path d="M300.0,134 L300.0,78" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4bak)"/><path d="M80.0,178 L80.0,234" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4bak)"/><path d="M300.0,234 L300.0,178" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4bak)"/><path d="M80.0,278 L80.0,306 L300.0,306 L300.0,278" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4bak)"/><text x="190" y="324" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">Courier vans and flights carry the parcel</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">An online order as three layers: peers follow their own rules, but the parcel moves only down, across and up.</p>
+</div>
+
+<h2>How Information Flows Through the Layers</h2>
+<p>Take a five-layer network and follow a message from the source machine to the destination machine.</p>
+<ol>
+  <li>An application process at layer 5 produces a message, <strong>M</strong>, and passes it to layer 4.</li>
+  <li>Layer 4 puts a <strong>header</strong>, H<sub>4</sub>, in front of the message. The header holds control information — for example, a sequence number so that layer 4 on the destination can deliver messages in the right order even if the lower layers do not keep the order. Headers can also hold sizes, times and other control fields.</li>
+  <li>Layer 3 usually has a limit on how big a unit it can carry, while layer 4 may have none. So layer 3 breaks the incoming message into smaller units, called <strong>packets</strong> — here M<sub>1</sub> and M<sub>2</sub> — and puts its own header H<sub>3</sub> in front of each. Note that H<sub>4</sub> travels as part of M<sub>1</sub>: to layer 3 it is just data. Layer 3 also decides which outgoing line to use.</li>
+  <li>Layer 2 adds a header H<sub>2</sub> and also a <strong>trailer</strong> T<sub>2</sub> to each piece, then gives the result to layer 1 for physical transmission.</li>
+  <li>At the destination the message moves upward, layer by layer. Each layer strips off <em>its own</em> header and passes the rest up. No header for a layer below <em>n</em> is ever passed up to layer <em>n</em>.</li>
+</ol>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 330" role="img" aria-label="Source side of a five-layer stack. Layer 5 hands message M to layer 4, which adds header H4. Layer 3 splits the result into two pieces, M1 and M2, and adds header H3 to each. Layer 2 adds header H2 and trailer T2 to each piece. Layer 1 sends the bits onto the physical medium." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Source side of a five-layer stack. Layer 5 hands message M to layer 4, which adds header H4. Layer 3 splits the result into two pieces, M1 and M2, and adds header H3 to each. Layer 2 adds header H2 and trailer T2 to each piece. Layer 1 sends the bits onto the physical medium.</title><defs><marker id="mp4cak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp4csk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp4cao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp4cso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="12" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">5</text><text x="12" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">4</text><text x="12" y="166" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">3</text><text x="12" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">2</text><text x="12" y="296" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">1</text><text x="12" y="18" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">Layer</text><rect x="118" y="30" width="22" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="129.0" y="46.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">M</text><rect x="107" y="90" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="118.0" y="106.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">H₄</text><rect x="129" y="90" width="22" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="140.0" y="106.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">M</text><rect x="40" y="150" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="51.0" y="166.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">H₃</text><rect x="62" y="150" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="73.0" y="166.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">H₄</text><rect x="84" y="150" width="22" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="95.0" y="166.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">M₁</text><rect x="190" y="150" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="201.0" y="166.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">H₃</text><rect x="212" y="150" width="22" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="223.0" y="166.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">M₂</text><rect x="29" y="210" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="40.0" y="226.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">H₂</text><rect x="51" y="210" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="62.0" y="226.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">H₃</text><rect x="73" y="210" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="84.0" y="226.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">H₄</text><rect x="95" y="210" width="22" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="106.0" y="226.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">M₁</text><rect x="117" y="210" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="128.0" y="226.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">T₂</text><rect x="168" y="210" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="179.0" y="226.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">H₂</text><rect x="190" y="210" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="201.0" y="226.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">H₃</text><rect x="212" y="210" width="22" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="223.0" y="226.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">M₂</text><rect x="234" y="210" width="22" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="245.0" y="226.5" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">T₂</text><path d="M129,54 L129,90" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4cak)"/><path d="M129,114 L73,150" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4cak)"/><path d="M140,114 L212,150" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4cak)"/><path d="M73,174 L84,210" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4cak)"/><path d="M212,174 L212,210" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4cak)"/><rect x="20" y="280" width="250" height="24" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.4"/><text x="145" y="296" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Layer 1 → physical medium (bits)</text><path d="M84,234 L84,280" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4cak)"/><path d="M212,234 L212,280" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp4cak)"/><text x="278" y="99" text-anchor="start" font-size="11" font-weight="normal" fill="#E07A00">Adds header</text><text x="278" y="113" text-anchor="start" font-size="11" font-weight="normal" fill="#E07A00">H₄</text><text x="278" y="159" text-anchor="start" font-size="11" font-weight="normal" fill="#E07A00">Splits into M₁, M₂;</text><text x="278" y="173" text-anchor="start" font-size="11" font-weight="normal" fill="#E07A00">adds H₃ to each</text><text x="278" y="219" text-anchor="start" font-size="11" font-weight="normal" fill="#E07A00">Adds header H₂</text><text x="278" y="233" text-anchor="start" font-size="11" font-weight="normal" fill="#E07A00">and trailer T₂</text><text x="190" y="322" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">The destination removes the headers in reverse order</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">How headers are added on the way down at the source. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-15 (source side shown).</p>
+</div>
+
+<p>The important point is the difference between <strong>virtual</strong> and <strong>actual</strong> communication. Layer 4 on the source "talks" to layer 4 on the destination by adding H<sub>4</sub>, and layer 4 on the destination reads it — as if it had come straight across. In fact it went down three layers, across the medium and up three layers. This peer-to-peer abstraction is what makes network design manageable: one huge problem becomes several smaller ones, one per layer. Although this topic is called network <em>software</em>, the lower layers are often built in hardware or firmware.</p>
+
+<h3>Header overhead</h3>
+<p>Every header and trailer uses capacity that could carry user data. The share of the transmitted bits that is useful data is the <strong>efficiency</strong>:</p>
+<div class="box box-eg">
+<pre>efficiency = data bytes / (data bytes + header and trailer bytes)</pre>
+  <p><strong>Example.</strong> A 1,000-byte message passes down a stack in which four layers each add a 20-byte header.</p>
+<pre>headers   = 4 × 20 = 80 bytes
+sent      = 1,000 + 80 = 1,080 bytes
+efficiency = 1,000 / 1,080 = 0.926  →  92.6 %
+overhead   = 80 / 1,080   = 0.074  →   7.4 %</pre>
+  <p>For a short 100-byte message with the same headers, efficiency falls to 100 / 180 = 55.6 %. Headers cost the most when messages are small.</p>
+</div>
+
+<h2>Design Issues for the Layers</h2>
+<p>Some problems come up in layer after layer. They fall into four groups.</p>
+
+<h3>1. Reliability</h3>
+<p>A network must work correctly even though it is built from parts that are not perfectly reliable — bits can be flipped by electrical noise, weak wireless signals or faulty hardware.</p>
+<ul>
+  <li><strong>Error detection</strong> uses codes that reveal when received information is wrong, so it can be sent again until it arrives correctly.</li>
+  <li><strong>Error correction</strong> uses stronger codes that let the receiver recover the correct message from the damaged bits.</li>
+  <li><strong>Routing</strong> finds a working path when some links or routers are broken. If the line through one city fails, packets should go another way — automatically.</li>
+</ul>
+
+<h3>2. Evolution</h3>
+<p>Networks grow, and new designs must connect to old ones. Layering itself is the main tool for coping with change. Other issues:</p>
+<ul>
+  <li><strong>Addressing</strong> (at low layers) and <strong>naming</strong> (at high layers): every layer needs a way to identify the sender and receiver of a message.</li>
+  <li><strong>Internetworking:</strong> different networks have different limits. Some do not keep messages in order, so messages are numbered; some carry only small messages, so large ones are broken up, sent and put back together.</li>
+  <li><strong>Scalability:</strong> designs that keep working well as the network becomes very large.</li>
+</ul>
+
+<h3>3. Resource allocation</h3>
+<p>A network shares its resources, such as line capacity, among many hosts.</p>
+<ul>
+  <li><strong>Statistical multiplexing:</strong> sharing capacity according to each host's short-term demand, instead of giving each host a fixed share it may not use.</li>
+  <li><strong>Flow control:</strong> stopping a fast sender from swamping a slow receiver, usually with feedback from the receiver.</li>
+  <li><strong>Congestion control:</strong> when too many computers send too much and the network itself is overloaded, each computer cuts its demand.</li>
+  <li><strong>Quality of service (QoS):</strong> mechanisms that balance applications needing timely, real-time delivery (live video) against applications needing high throughput (large downloads).</li>
+</ul>
+
+<h3>4. Security</h3>
+<ul>
+  <li><strong>Confidentiality</strong> protects against eavesdropping.</li>
+  <li><strong>Authentication</strong> stops someone pretending to be someone else — for example, telling a fake banking site from the real one.</li>
+  <li><strong>Integrity</strong> stops secret changes to a message, such as turning "pay ₹100" into "pay ₹10,000".</li>
+</ul>
+<p>These security mechanisms are built on cryptography.</p>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>A protocol is between peers on different machines; an interface is between adjacent layers on the same machine.</li>
+    <li>Peer communication is virtual; real data go down, across the medium and up.</li>
+    <li>Each layer adds its own header (layer 2 also adds a trailer); the receiver removes them in reverse order.</li>
+    <li>Efficiency = data / (data + overhead); small messages suffer most.</li>
+    <li>Design issues: reliability, evolution, resource allocation and security.</li>
+  </ul>
+</div>
+
+
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="network-hardware-man-wan-internetworks.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Network Hardware: MAN, WAN and Internetworks</div>
+    </a>
+    <a href="connection-oriented-connectionless-services.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Connection-Oriented vs Connectionless Service</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ccn';
+  const TOPIC_ID  = 'protocol-hierarchies-design-issues';
+  const QUIZ = [
+    { q:"What is the difference between a protocol and an interface?", options:["They are two names for the same thing","A protocol is used only in hardware; an interface only in software","A protocol is the set of rules between peer layers on different machines; an interface is the boundary between adjacent layers on the same machine","An interface connects two machines; a protocol connects two layers on one machine"], answer:2, explanation:"Peers on different machines follow a protocol; adjacent layers on one machine meet at an interface." },
+    { q:"Layer 3 on host A 'talks' to layer 3 on host B. How does the data actually travel?", options:["Directly from layer 3 to layer 3 across a special link","Down through the lower layers, across the physical medium, and up to layer 3 on host B","Up to layer 5 and then across","Through a separate cable reserved for layer 3"], answer:1, explanation:"Peer communication is virtual. Only layer 1 touches the physical medium; data go down, across and up." },
+    { q:"In the five-layer information-flow example, which layer adds both a header and a trailer?", options:["Layer 2","Layer 3","Layer 4","Layer 5"], answer:0, explanation:"Layer 4 adds H₄, layer 3 adds H₃ to each packet, and layer 2 adds header H₂ and trailer T₂." },
+    { q:"A 500-byte message passes down a stack in which five layers each add a 20-byte header. What is the efficiency?", options:["80.0 %","95.2 %","83.3 %","90.0 %"], answer:2, explanation:"Headers = 5 × 20 = 100 bytes; efficiency = 500 / 600 = 0.833, i.e. 83.3 %." },
+    { q:"Which design issue is about stopping a fast sender from swamping a slow receiver?", options:["Routing","Flow control","Addressing","Authentication"], answer:1, explanation:"Flow control, usually using feedback from the receiver, keeps a fast sender from overwhelming a slow receiver." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

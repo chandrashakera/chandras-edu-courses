@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Network Hardware: PAN, LAN and Topologies | CHANDRAS EDU</title>
+  <meta name="description" content="Point-to-point and broadcast links, networks classified by scale, mesh, star, bus and ring topologies, Bluetooth PANs, and wireless and wired LANs.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ccn/unit1/network-hardware-pan-lan">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Network Hardware: PAN, LAN and Topologies | CHANDRAS EDU">
+  <meta property="og:description" content="Point-to-point and broadcast links, networks classified by scale, mesh, star, bus and ring topologies, Bluetooth PANs, and wireless and wired LANs.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ccn/unit1/network-hardware-pan-lan">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Computer Communications and Networks — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Network Hardware: PAN, LAN and Topologies | CHANDRAS EDU">
+  <meta name="twitter:description" content="Point-to-point and broadcast links, networks classified by scale, mesh, star, bus and ring topologies, Bluetooth PANs, and wireless and wired LANs.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"CCN","item":"https://chandrashaker.com/courses/academic/ccn/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ccn/unit1/"},{"@type":"ListItem","position":4,"name":"Network Hardware: PAN and LAN"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Network Hardware: Transmission Technology, PAN and LAN","description":"Point-to-point and broadcast links, networks classified by scale, mesh, star, bus and ring topologies, Bluetooth PANs, and wireless and wired LANs.","url":"https://chandrashaker.com/courses/academic/ccn/unit1/network-hardware-pan-lan","image":"https://chandrashaker.com/courses/images/og/ccn-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Computer Communications and Networks"},"isPartOf":{"@type":"Course","name":"Computer Communications and Networks","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Computer Communications and Networks</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Uses and Network Hardware</span><span class="sep">/</span>
+    <span class="cur">Network Hardware: PAN and LAN</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">CCN › Unit 1: Introduction and Physical Layer › Topic 2</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Network Hardware: Transmission Technology, PAN and LAN</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 13 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>There is no single way to classify every network, but two properties matter most: the <strong>transmission technology</strong> (how data moves over the links) and the <strong>scale</strong> (how far apart the computers are). This page covers both, then looks at how devices can be wired together (topologies) and at the two smallest kinds of network: personal area networks and local area networks.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>A link either joins exactly two machines (point-to-point) or is shared by many (broadcast). Networks are also named by size: a PAN covers one person's devices, a LAN covers a home, office or campus. Inside a LAN, devices can be arranged as a mesh, star, bus or ring, and each layout has its own costs and weak points.</p>
+</div>
+
+<h2>Two Ways to Classify Networks</h2>
+<h3>By transmission technology</h3>
+<ul>
+  <li><strong>Point-to-point links</strong> join one pair of machines. To get from source to destination, a short message — called a <strong>packet</strong> — may have to pass through several intermediate machines, so finding a good route is important. Point-to-point transmission with exactly one sender and one receiver is also called <strong>unicasting</strong>.</li>
+  <li><strong>Broadcast links</strong> are shared by all machines on the network. A packet sent by one machine is received by all of them. An <strong>address field</strong> inside the packet names the intended receiver; each machine checks the address and ignores packets meant for someone else. A wireless network is the everyday example: every device within range hears every transmission.</li>
+</ul>
+<p>Broadcast systems usually allow a special address that means "everyone": a packet with this address is processed by every machine, which is called <strong>broadcasting</strong>. Some also support <strong>multicasting</strong>, in which a packet goes to a chosen <em>group</em> of machines.</p>
+
+<p>As a rough rule, smaller networks, confined to one place, tend to use broadcast links, while larger networks spread over a city or a country usually use point-to-point links. A home Wi-Fi network is broadcast; the long-distance fibre between two cities is point-to-point.</p>
+
+<h3>By scale</h3>
+<p>The distance between the communicating processors is a good guide to the technology a network uses. The table orders networks from the smallest to the largest.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Distance between processors</th><th>Processors located in the same</th><th>Kind of network</th></tr></thead>
+  <tbody>
+    <tr><td>1 m</td><td>Square metre</td><td>Personal area network (PAN)</td></tr>
+    <tr><td>10 m</td><td>Room</td><td rowspan="3">Local area network (LAN)</td></tr>
+    <tr><td>100 m</td><td>Building</td></tr>
+    <tr><td>1 km</td><td>Campus</td></tr>
+    <tr><td>10 km</td><td>City</td><td>Metropolitan area network (MAN)</td></tr>
+    <tr><td>100 km</td><td>Country</td><td rowspan="2">Wide area network (WAN)</td></tr>
+    <tr><td>1,000 km</td><td>Continent</td></tr>
+    <tr><td>10,000 km</td><td>Planet</td><td>The Internet (network of networks)</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:.8rem;color:var(--text-2)">Classification of interconnected processors by scale. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-6.</p>
+<p>Joining two or more networks, as at the last row, gives an <strong>internetwork</strong>; the next topic covers MANs, WANs and internetworks.</p>
+
+<h2>Link Configurations and Topologies</h2>
+<p>Before the network types, it helps to see how devices can be connected. A <strong>link</strong> is the path that carries data from one device to another. There are two ways to attach devices to a link:</p>
+<ul>
+  <li><strong>Point-to-point:</strong> a dedicated link between exactly two devices; its whole capacity belongs to that pair.</li>
+  <li><strong>Multipoint (multidrop):</strong> more than two devices share one link, either by taking turns or by using the capacity at the same time.</li>
+</ul>
+<p>The <strong>topology</strong> is the geometric layout of all the links and devices (also called <em>stations</em> or <em>nodes</em>). There are four basic physical topologies.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 400" role="img" aria-label="Four physical topologies. Mesh: five stations, each linked to every other, ten links. Star: four stations, each linked only to a central hub. Bus: four stations attached by drop lines to one shared cable ending in terminators. Ring: four stations, each linked to its two neighbours in a closed loop." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Four physical topologies. Mesh: five stations, each linked to every other, ten links. Star: four stations, each linked only to a central hub. Bus: four stations attached by drop lines to one shared cable ending in terminators. Ring: four stations, each linked to its two neighbours in a closed loop.</title><defs><marker id="mp2cak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp2csk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp2cao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp2cso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="95" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Mesh</text><path d="M108.0,51.4 L137.2,72.7" stroke="#1565C0" stroke-width="1.3" fill="none"/><path d="M98.3,52.0 L125.8,136.9" stroke="#1565C0" stroke-width="1.3" fill="none"/><path d="M91.7,52.0 L64.2,136.9" stroke="#1565C0" stroke-width="1.3" fill="none"/><path d="M82.0,51.4 L52.8,72.7" stroke="#1565C0" stroke-width="1.3" fill="none"/><path d="M146.9,92.1 L132.4,136.9" stroke="#1565C0" stroke-width="1.3" fill="none"/><path d="M137.2,91.5 L73.9,137.5" stroke="#1565C0" stroke-width="1.3" fill="none"/><path d="M137.2,82.1 L52.8,82.1" stroke="#1565C0" stroke-width="1.3" fill="none"/><path d="M116.1,146.9 L73.9,146.9" stroke="#1565C0" stroke-width="1.3" fill="none"/><path d="M116.1,137.5 L52.8,91.5" stroke="#1565C0" stroke-width="1.3" fill="none"/><path d="M57.6,136.9 L43.1,92.1" stroke="#1565C0" stroke-width="1.3" fill="none"/><rect x="82.0" y="32.0" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="137.2" y="72.1" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="116.1" y="136.9" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="47.9" y="136.9" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="26.799999999999997" y="72.1" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="95" y="186" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">10 links for 5 stations</text><text x="285" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Star</text><rect x="263" y="87" width="44" height="26" rx="4" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="285" y="104" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Hub</text><path d="M270.8,87.0 L235.9,55.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><rect x="212" y="35" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><path d="M299.2,87.0 L334.1,55.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><rect x="332" y="35" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><path d="M270.8,113.0 L235.9,145.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><rect x="212" y="145" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><path d="M299.2,113.0 L334.1,145.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><rect x="332" y="145" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="285" y="186" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">One link per station</text><text x="95" y="220" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Bus</text><path d="M18,320 L172,320" stroke="#1F2937" stroke-width="2.2" fill="none"/><rect x="15" y="312" width="6" height="16" fill="#1F2937"/><rect x="169" y="312" width="6" height="16" fill="#1F2937"/><path d="M45,285 L45,320" stroke="#1565C0" stroke-width="1.6" fill="none"/><circle cx="45" cy="320" r="3" fill="#1565C0"/><rect x="32" y="265" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><path d="M80,350 L80,320" stroke="#1565C0" stroke-width="1.6" fill="none"/><circle cx="80" cy="320" r="3" fill="#1565C0"/><rect x="67" y="350" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><path d="M115,285 L115,320" stroke="#1565C0" stroke-width="1.6" fill="none"/><circle cx="115" cy="320" r="3" fill="#1565C0"/><rect x="102" y="265" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><path d="M150,350 L150,320" stroke="#1565C0" stroke-width="1.6" fill="none"/><circle cx="150" cy="320" r="3" fill="#1565C0"/><rect x="137" y="350" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="95" y="386" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">Drop lines on one cable</text><text x="285" y="220" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Ring</text><path d="M295.9,260.0 L334.1,295.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M334.1,315.0 L295.9,350.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M274.1,350.0 L235.9,315.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M235.9,295.0 L274.1,260.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><rect x="272" y="240" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="332" y="295" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="272" y="350" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="212" y="295" width="26" height="20" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="285" y="386" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">A closed loop of links</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">The four basic topologies: mesh, star, bus and ring.</p>
+</div>
+
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Topology</th><th>How it is wired</th><th>Advantages</th><th>Disadvantages</th></tr></thead>
+  <tbody>
+    <tr><td>Mesh</td><td>Every device has a dedicated point-to-point link to every other device</td><td>No sharing of links, so no traffic problems on a link; one failed link does not stop the rest; private links; faults are easy to find</td><td>Much cabling and many ports; expensive; hard to install and reconfigure</td></tr>
+    <tr><td>Star</td><td>Each device has one dedicated link to a central controller, the <em>hub</em></td><td>Cheaper than mesh; one port per device; a failed link affects only its own device; easy to install and to locate faults</td><td>The whole network depends on the hub; more cable than a bus or ring</td></tr>
+    <tr><td>Bus</td><td>One long cable (the backbone); each device joins it through a short <em>drop line</em> and a <em>tap</em></td><td>Easy to install; less cable than mesh or star</td><td>A break in the backbone stops all traffic; signal loss at each tap limits the number of devices; faults are hard to isolate</td></tr>
+    <tr><td>Ring</td><td>Each device links only to its two neighbours; signals travel round the ring in one direction, through a <em>repeater</em> in each device</td><td>Easy to install and reconfigure; faults are easy to isolate</td><td>Traffic flows one way; one break can disable the whole ring (a dual ring or a switch avoids this)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Counting links in a mesh and a star</h3>
+<p>In a fully connected mesh of <em>n</em> devices, each device links to the other <em>n</em> − 1 devices. Counting both ends of every link gives <em>n</em>(<em>n</em> − 1) link ends; each duplex link has two ends, so the number of links is</p>
+<div class="box box-eg">
+<pre>Mesh:  links = n(n − 1) / 2      ports per device = n − 1
+Star:  links = n                 ports per device = 1 (the hub needs n)</pre>
+</div>
+<div class="box box-eg">
+  <p><strong>Example.</strong> A lab has 12 computers.</p>
+<pre>Mesh:  links = 12 × 11 / 2 = 66    each computer needs 11 ports
+Star:  links = 12                  each computer needs 1 port</pre>
+  <p>The mesh needs 66 cables against 12 for the star. This is why full meshes are kept small, for example for the few backbone links between main offices.</p>
+</div>
+
+<h2>Personal Area Networks</h2>
+<p>A <strong>PAN (Personal Area Network)</strong> lets devices communicate over the range of one person. The common example connects a computer to its mouse, keyboard, printer or headset without cables. <strong>Bluetooth</strong> was designed for exactly this: put the devices near one another, switch them on, and they work together.</p>
+<p>In its simplest form a Bluetooth network uses a <strong>master–slave</strong> arrangement. The computer is normally the <strong>master</strong> and the peripherals are the <strong>slaves</strong>. The master decides which addresses the slaves use, when they may send, how long they may transmit and which frequencies they may use. The same idea connects a phone to wireless earbuds or to a car's audio system. A very different kind of PAN is formed when a medical device such as a hearing aid or an insulin pump talks to its remote control. Short-range technologies such as RFID on library books and smart cards can also form PANs.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" role="img" aria-label="Bluetooth personal area network: a computer acts as the master and talks over short-range radio links to three slave devices, a mouse, a keyboard and a printer." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Bluetooth personal area network: a computer acts as the master and talks over short-range radio links to three slave devices, a mouse, a keyboard and a printer.</title><defs><marker id="mp2aak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp2ask" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp2aao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp2aso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="164.0" y="22.0" width="52" height="36" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="168.0" y="26.0" width="44" height="28" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M190,58.0 L190,63.0 M181,63.0 L199,63.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><text x="250" y="36" text-anchor="start" font-size="12" font-weight="600" fill="#1F2937">Computer</text><text x="250" y="51" text-anchor="start" font-size="12" font-weight="normal" fill="#E07A00">(master)</text><rect x="24" y="128" width="92" height="40" rx="6" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="70.0" y="152.2" text-anchor="middle" font-size="12" fill="#1F2937">Mouse</text><text x="70" y="186" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">slave</text><path d="M175.6,66.0 L160.0,79.5 L138.4,82.5 L124.8,99.5 L103.2,102.5 L89.6,119.5 L70.0,126.0" stroke="#E07A00" stroke-width="1.5" fill="none"/><rect x="144" y="128" width="92" height="40" rx="6" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="190.0" y="152.2" text-anchor="middle" font-size="12" fill="#1F2937">Keyboard</text><text x="190" y="186" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">slave</text><path d="M190.0,66.0 L194.0,76.0 L186.0,86.0 L194.0,96.0 L186.0,106.0 L194.0,116.0 L190.0,126.0" stroke="#E07A00" stroke-width="1.5" fill="none"/><rect x="264" y="128" width="92" height="40" rx="6" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="310.0" y="152.2" text-anchor="middle" font-size="12" fill="#1F2937">Printer</text><text x="310" y="186" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">slave</text><path d="M204.4,66.0 L224.0,72.5 L237.6,89.5 L259.2,92.5 L272.8,109.5 L294.4,112.5 L310.0,126.0" stroke="#E07A00" stroke-width="1.5" fill="none"/></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Bluetooth PAN: the computer is the master and the peripherals are slaves. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-7.</p>
+</div>
+
+<h2>Local Area Networks</h2>
+<p>A <strong>LAN (Local Area Network)</strong> is a privately owned network that works within and near a single building such as a home, office, college block or factory. LANs connect computers and other devices so they can share resources, such as printers, and exchange information. A company's LAN is often called an <strong>enterprise network</strong>.</p>
+
+<h3>Wireless LANs</h3>
+<p>Wireless LANs are popular in homes, older buildings, canteens and anywhere cabling is difficult. Each computer has a radio and antenna. In most cases every computer talks to a box called an <strong>AP (Access Point)</strong>, wireless router or base station, which relays packets between the wireless computers and between them and the Internet. If the computers are close enough, they can also talk to one another directly in a peer-to-peer way. The standard for wireless LANs is <strong>IEEE 802.11</strong>, popularly called <strong>Wi-Fi</strong>.</p>
+
+<h3>Wired LANs and switched Ethernet</h3>
+<p>Wired LANs use copper or optical fibre. Because a LAN is limited in size, the worst-case time to send a frame is bounded and known in advance, which simplifies protocol design. Compared with wireless LANs, wired LANs are faster, have lower delay and make very few errors — it is simply easier to send signals over a wire or fibre than through the air.</p>
+<p>Most wired LANs today follow <strong>IEEE 802.3</strong>, popularly called <strong>Ethernet</strong>. In <strong>switched Ethernet</strong>, each computer has its own point-to-point link to a box called a <strong>switch</strong>. A switch has many <strong>ports</strong>, one per computer; its job is to pass each packet to the right port using the destination address in the packet. Larger LANs are built by connecting switches through their ports. One physical LAN can also be divided into separate logical LANs, called <strong>VLANs (virtual LANs)</strong>, so that, for example, the accounts and engineering departments stay apart even when their computers share a switch.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 380" role="img" aria-label="Two LANs. (a) Wireless LAN: three laptops talk over radio to an access point, which connects to the wired network. (b) Switched Ethernet: three computers each have their own cable to a port on an Ethernet switch, which connects to the rest of the network." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Two LANs. (a) Wireless LAN: three laptops talk over radio to an access point, which connects to the wired network. (b) Switched Ethernet: three computers each have their own cable to a port on an Ethernet switch, which connects to the rest of the network.</title><defs><marker id="mp2bak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp2bsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp2bao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp2bso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="10" y="18" text-anchor="start" font-size="12" font-weight="600" fill="#1F2937">(a) Wireless LAN (802.11)</text><rect x="140" y="32" width="100" height="40" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="190.0" y="56.2" text-anchor="middle" font-size="12" fill="#1F2937">Access point</text><path d="M240,52 L360,52" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp2bak)"/><text x="300" y="44" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">To wired</text><text x="300" y="68" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">network</text><rect x="57.0" y="135.0" width="46" height="30" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="61.0" y="139.0" width="38" height="22" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M80,165.0 L80,170.0 M71,170.0 L89,170.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M162.5,76.0 L151.0,88.5 L132.8,91.0 L123.5,106.8 L105.3,109.3 L96.0,125.2 L80.0,131.0" stroke="#E07A00" stroke-width="1.5" fill="none"/><rect x="167.0" y="135.0" width="46" height="30" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="171.0" y="139.0" width="38" height="22" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M190,165.0 L190,170.0 M181,170.0 L199,170.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M190.0,76.0 L194.0,85.2 L186.0,94.3 L194.0,103.5 L186.0,112.7 L194.0,121.8 L190.0,131.0" stroke="#E07A00" stroke-width="1.5" fill="none"/><rect x="277.0" y="135.0" width="46" height="30" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="281.0" y="139.0" width="38" height="22" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M300,165.0 L300,170.0 M291,170.0 L309,170.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M217.5,76.0 L233.5,81.8 L242.8,97.7 L261.0,100.2 L270.3,116.0 L288.5,118.5 L300.0,131.0" stroke="#E07A00" stroke-width="1.5" fill="none"/><text x="190" y="186" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">Computers share the radio channel</text><text x="10" y="218" text-anchor="start" font-size="12" font-weight="600" fill="#1F2937">(b) Switched Ethernet (802.3)</text><rect x="140" y="233" width="100" height="40" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="190.0" y="257.2" text-anchor="middle" font-size="12" fill="#1F2937">Ethernet switch</text><rect x="154" y="267" width="12" height="6" fill="#E07A00"/><rect x="184" y="267" width="12" height="6" fill="#E07A00"/><rect x="214" y="267" width="12" height="6" fill="#E07A00"/><path d="M240,253 L360,253" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp2bak)"/><text x="300" y="245" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">To rest of</text><text x="300" y="269" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">network</text><rect x="57.0" y="320.0" width="46" height="30" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="61.0" y="324.0" width="38" height="22" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M80,350.0 L80,355.0 M71,355.0 L89,355.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M160,273 L80,320.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><rect x="167.0" y="320.0" width="46" height="30" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="171.0" y="324.0" width="38" height="22" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M190,350.0 L190,355.0 M181,355.0 L199,355.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M190,273 L190,320.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><rect x="277.0" y="320.0" width="46" height="30" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="281.0" y="324.0" width="38" height="22" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M300,350.0 L300,355.0 M291,355.0 L309,355.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M220,273 L300,320.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><text x="190" y="373" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">Each computer has its own link to a switch port</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Two kinds of LAN: (a) a wireless LAN with an access point and (b) switched Ethernet. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-8.</p>
+</div>
+
+<p>The older form, <strong>classic Ethernet</strong>, was a bus: all computers shared one long cable and only one could send at a time. A computer sent whenever the cable was idle; if two packets collided, each sender waited a random time and tried again.</p>
+
+<h3>Sharing the channel: static and dynamic allocation</h3>
+<p>Both wireless and wired broadcast networks must decide who may use the shared channel.</p>
+<ul>
+  <li><strong>Static allocation</strong> fixes the turns in advance — for example, time is divided into slots and each machine sends only in its own slot (round robin). This wastes capacity when a machine has nothing to send in its slot.</li>
+  <li><strong>Dynamic allocation</strong> gives the channel on demand. It can be <em>centralised</em>, where one device such as a base station decides who goes next, or <em>decentralised</em>, where each machine decides for itself whether to transmit.</li>
+</ul>
+<p>The algorithms that do this belong to the medium access control sublayer, which is studied in Unit 2.</p>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>Point-to-point links join two machines; broadcast links are shared, and an address field selects the receiver.</li>
+    <li>By scale: PAN (about 1 m) → LAN (room to campus) → MAN (city) → WAN (country, continent) → the Internet.</li>
+    <li>Mesh needs <em>n</em>(<em>n</em> − 1)/2 links; star needs <em>n</em> links but depends on its hub.</li>
+    <li>Bluetooth uses one master and several slaves.</li>
+    <li>Wireless LANs use an access point (802.11); wired LANs mostly use switched Ethernet (802.3).</li>
+  </ul>
+</div>
+
+<h2>Sources and Dates</h2>
+<p>Network speeds keep rising. Recent standards, with the dates they were approved or published:</p>
+<ul>
+  <li>IEEE 802.11 Working Group, "Recent standards approvals": IEEE 802.11be-2024 (Wi-Fi 7) published on 22 July 2025 — ieee802.org/11.</li>
+  <li>IEEE P802.3df Task Force: IEEE Std 802.3df-2024 (400 Gb/s and 800 Gb/s Ethernet) approved by the IEEE-SA Standards Board on 16 February 2024 — ieee802.org/3/df.</li>
+  <li>Bluetooth SIG: Bluetooth Core Specification 6.0 released in September 2024 — bluetooth.com.</li>
+</ul>
+<p><strong>Last checked:</strong> December 2026.</p>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="uses-of-computer-networks.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Uses of Computer Networks</div>
+    </a>
+    <a href="network-hardware-man-wan-internetworks.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Network Hardware: MAN, WAN and Internetworks</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ccn';
+  const TOPIC_ID  = 'network-hardware-pan-lan';
+  const QUIZ = [
+    { q:"On a broadcast link, how does a machine know whether a received packet is meant for it?", options:["Only the intended machine can hear the packet","It checks the address field inside the packet","The sender uses a separate cable for each receiver","The packet arrives on a different frequency for each machine"], answer:1, explanation:"Every machine on a broadcast link receives the packet; an address field names the receiver, and other machines ignore it." },
+    { q:"Which list orders networks correctly from the smallest scale to the largest?", options:["LAN, PAN, MAN, WAN","PAN, MAN, LAN, WAN","PAN, LAN, MAN, WAN","LAN, MAN, PAN, WAN"], answer:2, explanation:"PAN covers about a metre, a LAN a room to a campus, a MAN a city and a WAN a country or continent." },
+    { q:"How many point-to-point links does a fully connected mesh of 9 devices need?", options:["36","72","9","81"], answer:0, explanation:"Links = n(n − 1)/2 = 9 × 8 / 2 = 36." },
+    { q:"In a star topology, what happens if the hub fails?", options:["Only one device stops working","Traffic is rerouted through the other devices","Nothing, because every device has a link to every other device","The whole network stops"], answer:3, explanation:"Every device's only link goes to the hub, so a hub failure cuts off all devices." },
+    { q:"In a simple Bluetooth PAN, which device is normally the master?", options:["The computer (system unit)","The mouse","The printer","Whichever device was switched on last"], answer:0, explanation:"The computer is normally the master; it tells the slaves (mouse, keyboard, printer) when and how they may transmit." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

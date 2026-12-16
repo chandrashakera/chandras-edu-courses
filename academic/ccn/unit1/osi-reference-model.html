@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>OSI Reference Model: The Seven Layers | CHANDRAS EDU</title>
+  <meta name="description" content="The principles behind the seven-layer OSI model, the job of each layer from physical to application, and how peer processes and encapsulation work.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ccn/unit1/osi-reference-model">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="OSI Reference Model: The Seven Layers | CHANDRAS EDU">
+  <meta property="og:description" content="The principles behind the seven-layer OSI model, the job of each layer from physical to application, and how peer processes and encapsulation work.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ccn/unit1/osi-reference-model">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Computer Communications and Networks — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OSI Reference Model: The Seven Layers | CHANDRAS EDU">
+  <meta name="twitter:description" content="The principles behind the seven-layer OSI model, the job of each layer from physical to application, and how peer processes and encapsulation work.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"CCN","item":"https://chandrashaker.com/courses/academic/ccn/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ccn/unit1/"},{"@type":"ListItem","position":4,"name":"The OSI Reference Model"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The OSI Reference Model: Seven Layers Explained","description":"The principles behind the seven-layer OSI model, the job of each layer from physical to application, and how peer processes and encapsulation work.","url":"https://chandrashaker.com/courses/academic/ccn/unit1/osi-reference-model","image":"https://chandrashaker.com/courses/images/og/ccn-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Computer Communications and Networks"},"isPartOf":{"@type":"Course","name":"Computer Communications and Networks","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Computer Communications and Networks</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Reference Models</span><span class="sep">/</span>
+    <span class="cur">The OSI Reference Model</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">CCN › Unit 1: Introduction and Physical Layer › Topic 6</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">The OSI Reference Model: Seven Layers Explained</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 14 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>Having seen layered networks in the abstract, we now look at two real network architectures. The first is the <strong>OSI reference model</strong>. Its protocols are hardly used any more, but the <em>model</em> — seven layers, each with a clear job — is still the standard way to talk about what a network does. The second, TCP/IP, is the next topic.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>The OSI model divides communication into seven layers: physical, data link, network, transport, session, presentation and application. Lower layers move bits, frames and packets across links and routers; upper layers make sure applications understand each other. As data go down the layers at the sender, each layer wraps them with its own header; the receiver unwraps them in reverse order.</p>
+</div>
+
+<h2>Where the Model Came From</h2>
+<p>The OSI model was based on a proposal from the <strong>International Organization for Standardization (ISO)</strong>, as a first step towards international standard protocols for each layer. It was revised in 1995. The name stands for <strong>Open Systems Interconnection</strong>: it deals with connecting <em>open</em> systems, meaning systems that are open for communication with other systems. Remember the difference: ISO is the organisation; OSI is the model.</p>
+<p>Strictly, the OSI model is <em>not</em> a network architecture, because it does not specify the exact services and protocols for each layer. It only says what each layer should do. ISO did produce standards for the layers, but they are published separately and are not part of the model itself.</p>
+
+<h2>Principles Used to Define the Layers</h2>
+<p>Five principles were used to arrive at seven layers:</p>
+<ol>
+  <li>A layer should be created where a <strong>different abstraction</strong> is needed.</li>
+  <li>Each layer should perform a <strong>well-defined function</strong>.</li>
+  <li>The function of each layer should be chosen with an eye to defining <strong>internationally standardised protocols</strong>.</li>
+  <li>Layer boundaries should be chosen to <strong>minimise the information flow across the interfaces</strong>.</li>
+  <li>The number of layers should be large enough that different functions are not forced into the same layer, and small enough that the architecture does not become unwieldy.</li>
+</ol>
+
+<h2>The Seven Layers</h2>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 446" role="img" aria-label="The OSI reference model. Host A and Host B each have seven layers: physical, data link, network, transport, session, presentation and application. A router between them has only the lower three layers. Layers 4 to 7 talk end to end between the hosts; layers 1 to 3 talk hop by hop, host to router and router to host, inside the communication subnet." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>The OSI reference model. Host A and Host B each have seven layers: physical, data link, network, transport, session, presentation and application. A router between them has only the lower three layers. Layers 4 to 7 talk end to end between the hosts; layers 1 to 3 talk hop by hop, host to router and router to host, inside the communication subnet.</title><defs><marker id="mp6aak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp6ask" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp6aao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp6aso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="74.0" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Host A</text><text x="306.0" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Host B</text><rect x="138" y="200" width="104" height="150" rx="10" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-dasharray="6 4"/><text x="14" y="54.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">7</text><rect x="34" y="36" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="74.0" y="54.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Application</text><rect x="266" y="36" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="306.0" y="54.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Application</text><path d="M114,50.0 L266,50.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp6aao)" marker-start="url(#mp6aso)"/><text x="14" y="100.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">6</text><rect x="34" y="82" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="74.0" y="100.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Presentation</text><rect x="266" y="82" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="306.0" y="100.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Presentation</text><path d="M114,96.0 L266,96.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp6aao)" marker-start="url(#mp6aso)"/><text x="14" y="146.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">5</text><rect x="34" y="128" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="74.0" y="146.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Session</text><rect x="266" y="128" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="306.0" y="146.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Session</text><path d="M114,142.0 L266,142.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp6aao)" marker-start="url(#mp6aso)"/><text x="14" y="192.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">4</text><rect x="34" y="174" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="74.0" y="192.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Transport</text><rect x="266" y="174" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="306.0" y="192.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Transport</text><path d="M114,188.0 L266,188.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp6aao)" marker-start="url(#mp6aso)"/><text x="14" y="238.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">3</text><rect x="34" y="220" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="74.0" y="238.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Network</text><rect x="266" y="220" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="306.0" y="238.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Network</text><rect x="150" y="220" width="80" height="28" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="190.0" y="238.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Network</text><path d="M114,234.0 L150,234.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp6aao)" marker-start="url(#mp6aso)"/><path d="M230,234.0 L266,234.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp6aao)" marker-start="url(#mp6aso)"/><text x="14" y="284.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">2</text><rect x="34" y="266" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="74.0" y="284.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Data link</text><rect x="266" y="266" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="306.0" y="284.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Data link</text><rect x="150" y="266" width="80" height="28" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="190.0" y="284.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Data link</text><path d="M114,280.0 L150,280.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp6aao)" marker-start="url(#mp6aso)"/><path d="M230,280.0 L266,280.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp6aao)" marker-start="url(#mp6aso)"/><text x="14" y="330.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">1</text><rect x="34" y="312" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="74.0" y="330.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Physical</text><rect x="266" y="312" width="80" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="306.0" y="330.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Physical</text><rect x="150" y="312" width="80" height="28" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="190.0" y="330.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Physical</text><path d="M114,326.0 L150,326.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp6aao)" marker-start="url(#mp6aso)"/><path d="M230,326.0 L266,326.0" fill="none" stroke="#E07A00" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mp6aao)" marker-start="url(#mp6aso)"/><path d="M74.0,64 L74.0,82" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M306.0,64 L306.0,82" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M74.0,110 L74.0,128" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M306.0,110 L306.0,128" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M74.0,156 L74.0,174" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M306.0,156 L306.0,174" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M74.0,202 L74.0,220" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M306.0,202 L306.0,220" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M74.0,248 L74.0,266" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M306.0,248 L306.0,266" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M190.0,248 L190.0,266" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M74.0,294 L74.0,312" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M306.0,294 L306.0,312" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><path d="M190.0,294 L190.0,312" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp6aak)" marker-start="url(#mp6ask)"/><text x="190" y="79" text-anchor="middle" font-size="11" font-weight="normal" fill="#E07A00">End-to-end (layers 4–7)</text><path d="M74.0,340 L74.0,364 L190.0,364 L190.0,340" fill="none" stroke="#1565C0" stroke-width="2"/><path d="M190.0,340 L190.0,364 L306.0,364 L306.0,340" fill="none" stroke="#1565C0" stroke-width="2"/><text x="190.0" y="308" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937"></text><text x="190.0" y="380" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Router</text><text x="190.0" y="396" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">(dashed box: communication subnet)</text><text x="190" y="438" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">Dashed arrows: peer protocols · Blue: physical links</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">The OSI reference model, with the subnet shown as one router. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-20 (one router shown instead of two).</p>
+</div>
+
+<h3>1. Physical layer</h3>
+<p>Transmits <strong>raw bits</strong> over a communication channel. The design issues are making sure that a 1 sent is received as a 1, not a 0: what voltages represent 1 and 0, how long a bit lasts, whether transmission can happen in both directions at once, how the first connection is made, and how many pins a connector has. These are mechanical, electrical and timing interfaces, together with the physical transmission medium below the layer. The rest of Unit 1 is about this layer.</p>
+
+<h3>2. Data link layer</h3>
+<p>Turns a raw transmission facility into a line that <strong>appears free of undetected errors</strong> to the network layer. The sender breaks the data into <strong>frames</strong> (typically a few hundred or a few thousand bytes) and sends them one after another. If the service is reliable, the receiver confirms each correct frame by sending back an <strong>acknowledgement frame</strong>. The layer also needs <strong>flow control</strong>, so that a fast sender does not drown a slow receiver. On broadcast networks there is one more job — controlling access to the shared channel — which is handled by a special sublayer, the <strong>medium access control (MAC)</strong> sublayer.</p>
+
+<h3>3. Network layer</h3>
+<p>Controls the operation of the <strong>subnet</strong>. Its key design issue is <strong>routing</strong>: how packets get from source to destination. Routes may be fixed in tables or worked out afresh for each conversation or even each packet. The network layer also deals with <strong>congestion</strong> when too many packets compete for the same path, and more generally with the quality of service (delay, transit time, jitter). When a packet must cross into a different kind of network — with different addressing, packet size limits or protocols — the network layer solves these problems, so that <strong>different networks can be interconnected</strong>. In broadcast networks routing is simple, so this layer is often thin or even absent there.</p>
+
+<h3>4. Transport layer</h3>
+<p>Accepts data from the layer above, splits them into smaller units if necessary, passes these to the network layer, and makes sure the pieces all arrive <strong>correctly at the other end</strong>. It does this efficiently and hides changes in the hardware from the upper layers. The transport layer also decides what type of service to give the session layer, and so the users. The most popular is an error-free point-to-point channel that delivers messages or bytes in the order they were sent; others deliver isolated messages with no ordering guarantee, or send messages to many destinations.</p>
+<p>The transport layer is a true <strong>end-to-end</strong> layer: a program on the source machine talks directly to a similar program on the destination machine, using message headers and control messages. In layers 1 to 3, by contrast, the protocols are between each machine and its <em>immediate neighbours</em> — host to router, router to router — not between the final source and destination. In the figure, layers 1–3 are <strong>chained</strong> hop by hop, while layers 4–7 are end-to-end.</p>
+
+<h3>5. Session layer</h3>
+<p>Lets users on different machines set up <strong>sessions</strong> between them. A session can offer:</p>
+<ul>
+  <li><strong>Dialogue control</strong> — keeping track of whose turn it is to transmit;</li>
+  <li><strong>Token management</strong> — stopping both sides from attempting the same critical operation at once;</li>
+  <li><strong>Synchronisation</strong> — adding checkpoints to a long transfer, so that after a crash it can resume from the last checkpoint instead of starting again.</li>
+</ul>
+
+<h3>6. Presentation layer</h3>
+<p>Lower layers move bits; the presentation layer cares about the <strong>syntax and semantics</strong> of the information. Computers may store data in different internal forms. The presentation layer lets them talk by defining abstract data structures and a standard encoding "on the wire", and it manages these structures and converts between them.</p>
+
+<h3>7. Application layer</h3>
+<p>Holds the protocols that users need directly. A widely used example is <strong>HTTP (HyperText Transfer Protocol)</strong>, the basis of the World Wide Web: when a browser wants a page, it sends the page name to the server using HTTP, and the server sends the page back. Other application protocols handle file transfer, e-mail and news.</p>
+
+<h2>Peer-to-Peer Processes and Encapsulation</h2>
+<p>At the sender, a message moves <strong>down</strong> from layer 7 to layer 1; at the receiver it moves <strong>up</strong> from layer 1 to layer 7. Within a machine, each pair of adjacent layers meets at an <strong>interface</strong>, which defines what information and services a layer must provide to the layer above. Across the machines, each layer communicates with its <strong>peer</strong> through the headers it adds.</p>
+<p>Starting at layer 7, each layer adds its header to the data unit it receives from above. At layer 2 a trailer is usually added as well. Layer 1 then turns the whole unit into a signal and sends it across the link. This wrapping is called <strong>encapsulation</strong>: the whole unit from layer <em>N</em> + 1 — header and data together — becomes the data part of the unit at layer <em>N</em>. Layer <em>N</em> does not know, or need to know, which part of it is header and which part is data. At the receiver, each layer removes its own header (and trailer) and passes the rest up: <strong>decapsulation</strong>.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" role="img" aria-label="Encapsulation at the sender. Layer 7 adds header H7 to the data. Each lower layer, from 6 down to 3, adds its own header to the whole unit it received from above. Layer 2 adds header H2 and trailer T2. Layer 1 sends the whole frame as a stream of bits." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Encapsulation at the sender. Layer 7 adds header H7 to the data. Each lower layer, from 6 down to 3, adds its own header to the whole unit it received from above. Layer 2 adds header H2 and trailer T2. Layer 1 sends the whole frame as a stream of bits.</title><defs><marker id="mp6bak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp6bsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp6bao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp6bso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="10" y="18" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">Layer</text><text x="18" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">7</text><rect x="178" y="30" width="24" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="190.0" y="46" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">H₇</text><rect x="202" y="30" width="110" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="257.0" y="46" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Data</text><text x="18" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">6</text><rect x="154" y="66" width="24" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="166.0" y="82" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">H₆</text><rect x="178" y="66" width="134" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="245.0" y="82" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">D₇</text><text x="18" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">5</text><rect x="130" y="102" width="24" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="142.0" y="118" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">H₅</text><rect x="154" y="102" width="158" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="233.0" y="118" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">D₆</text><text x="18" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">4</text><rect x="106" y="138" width="24" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="118.0" y="154" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">H₄</text><rect x="130" y="138" width="182" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="221.0" y="154" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">D₅</text><text x="18" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">3</text><rect x="82" y="174" width="24" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="94.0" y="190" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">H₃</text><rect x="106" y="174" width="206" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="209.0" y="190" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">D₄</text><text x="18" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">2</text><rect x="58" y="210" width="24" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="70.0" y="226" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">H₂</text><rect x="82" y="210" width="230" height="24" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="197.0" y="226" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">D₃</text><rect x="312" y="210" width="24" height="24" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.3"/><text x="324.0" y="226" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">T₂</text><text x="18" y="262" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">1</text><rect x="56" y="246" width="280" height="24" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.3"/><text x="197.0" y="262" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">0 1 1 0 1 0 0 1 1 1 0 1 0 0 1 0 1 1 0 …</text><text x="190" y="294" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">Each Dₖ is the whole unit received from the layer above</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Encapsulation at the sender: each layer adds its header, and layer 2 also adds a trailer. Adapted from B. A. Forouzan, <em>TCP/IP Protocol Suite</em>, 4th ed., Fig. 2.5 (sender side; headers drawn on the left).</p>
+</div>
+
+<div class="box box-eg">
+  <p><strong>Example — one web request through the stack.</strong> You type a page address into a browser on your laptop.</p>
+  <ul>
+    <li><strong>Application:</strong> the browser forms an HTTP request: "send me this page".</li>
+    <li><strong>Presentation:</strong> the request text is put into an agreed character encoding (and could be compressed or encrypted).</li>
+    <li><strong>Session:</strong> the exchange is kept as one dialogue, so the reply is matched with this request.</li>
+    <li><strong>Transport:</strong> the request is given a header that identifies the browser and server programs, and the transport layer will make sure every piece arrives in order.</li>
+    <li><strong>Network:</strong> a header with the source and destination machine addresses is added; routers use it to choose the path.</li>
+    <li><strong>Data link:</strong> a header and trailer are added to form a frame for the Wi-Fi link to the access point; the trailer carries an error check.</li>
+    <li><strong>Physical:</strong> the frame's bits are sent as radio signals.</li>
+  </ul>
+  <p>At each router, only the lower three layers are used: the frame is checked and unwrapped, the network header is read to choose the next link, and a new frame is built. At the server, the layers unwrap the request all the way up to the web server program, which sends the page back down its own stack.</p>
+</div>
+
+<h2>Layer Summary</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Layer</th><th>Main job</th><th>Unit exchanged (Tanenbaum)</th></tr></thead>
+  <tbody>
+    <tr><td>7 Application</td><td>Protocols users need directly (for example HTTP)</td><td>APDU (application protocol data unit)</td></tr>
+    <tr><td>6 Presentation</td><td>Syntax and meaning of data; common encoding</td><td>PPDU</td></tr>
+    <tr><td>5 Session</td><td>Dialogue control, token management, synchronisation</td><td>SPDU</td></tr>
+    <tr><td>4 Transport</td><td>End-to-end delivery; splits data; hides hardware changes</td><td>TPDU</td></tr>
+    <tr><td>3 Network</td><td>Routing through the subnet; congestion; joining different networks</td><td>Packet</td></tr>
+    <tr><td>2 Data link</td><td>Frames; error-free-looking line; flow control; MAC sublayer</td><td>Frame</td></tr>
+    <tr><td>1 Physical</td><td>Raw bits over the medium</td><td>Bit</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Forouzan's book uses slightly different names for some units: a <em>datagram</em> at the network layer and a <em>segment</em> (or user datagram) at the transport layer. It also groups the layers: layers 1–3 are the <strong>network support</strong> layers, layers 5–7 the <strong>user support</strong> layers, and layer 4 links the two groups.</p>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>OSI has seven layers; ISO is the organisation, OSI the model.</li>
+    <li>The model says what each layer does but not which protocols to use.</li>
+    <li>Layers 1–3 are chained hop by hop through routers; layers 4–7 are end-to-end.</li>
+    <li>Routing is the key network-layer job; framing and error control belong to the data link layer.</li>
+    <li>Encapsulation: each layer's whole unit becomes the data of the layer below.</li>
+  </ul>
+</div>
+
+
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="connection-oriented-connectionless-services.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Connection-Oriented vs Connectionless Service</div>
+    </a>
+    <a href="tcp-ip-reference-model.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">The TCP/IP Reference Model</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ccn';
+  const TOPIC_ID  = 'osi-reference-model';
+  const QUIZ = [
+    { q:"Which OSI layer is mainly responsible for deciding the route a packet takes from source to destination?", options:["Data link layer","Transport layer","Network layer","Session layer"], answer:2, explanation:"Routing packets through the subnet is the key design issue of the network layer." },
+    { q:"Which OSI layer adds checkpoints to a long transfer so it can resume after a crash?", options:["Session layer","Presentation layer","Physical layer","Application layer"], answer:0, explanation:"Synchronisation (checkpointing) is one of the session layer's services, along with dialogue control and token management." },
+    { q:"Which layers of the OSI model are end-to-end rather than chained hop by hop through routers?", options:["Layers 1 to 3","Layers 2 to 4","Only layer 7","Layers 4 to 7"], answer:3, explanation:"Layers 1–3 run between each machine and its neighbour; from the transport layer (4) upward, source and destination talk directly." },
+    { q:"Breaking data into frames and making the line appear free of undetected errors is the job of which layer?", options:["Physical layer","Data link layer","Network layer","Presentation layer"], answer:1, explanation:"The data link layer forms frames, uses acknowledgements and flow control, and presents an apparently error-free line to the network layer." },
+    { q:"During encapsulation at the sender, what happens to the unit that layer 5 passes down to layer 4?", options:["Layer 4 removes layer 5's header","Layer 4 sends it unchanged","The whole unit, including layer 5's header, becomes the data part of layer 4's unit, and layer 4 adds its own header","Layer 4 adds a trailer only"], answer:2, explanation:"Each layer treats the entire unit from the layer above as data and adds its own header; only the receiver removes headers." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

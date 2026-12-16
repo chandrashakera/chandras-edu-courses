@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Network Hardware: MAN, WAN and Internetworks | CHANDRAS EDU</title>
+  <meta name="description" content="Metropolitan area networks, how a WAN&#x27;s hosts, transmission lines and routers form a subnet, VPN and ISP-based WANs, and what makes an internetwork.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ccn/unit1/network-hardware-man-wan-internetworks">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Network Hardware: MAN, WAN and Internetworks | CHANDRAS EDU">
+  <meta property="og:description" content="Metropolitan area networks, how a WAN&#x27;s hosts, transmission lines and routers form a subnet, VPN and ISP-based WANs, and what makes an internetwork.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ccn/unit1/network-hardware-man-wan-internetworks">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Computer Communications and Networks — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Network Hardware: MAN, WAN and Internetworks | CHANDRAS EDU">
+  <meta name="twitter:description" content="Metropolitan area networks, how a WAN&#x27;s hosts, transmission lines and routers form a subnet, VPN and ISP-based WANs, and what makes an internetwork.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"CCN","item":"https://chandrashaker.com/courses/academic/ccn/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ccn/unit1/"},{"@type":"ListItem","position":4,"name":"Network Hardware: MAN, WAN and Internetworks"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Network Hardware: MAN, WAN and Internetworks","description":"Metropolitan area networks, how a WAN's hosts, transmission lines and routers form a subnet, VPN and ISP-based WANs, and what makes an internetwork.","url":"https://chandrashaker.com/courses/academic/ccn/unit1/network-hardware-man-wan-internetworks","image":"https://chandrashaker.com/courses/images/og/ccn-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Computer Communications and Networks"},"isPartOf":{"@type":"Course","name":"Computer Communications and Networks","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Computer Communications and Networks</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Uses and Network Hardware</span><span class="sep">/</span>
+    <span class="cur">Network Hardware: MAN, WAN and Internetworks</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">CCN › Unit 1: Introduction and Physical Layer › Topic 3</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Network Hardware: MAN, WAN and Internetworks</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 13 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>The previous topic covered networks that fit inside a room or a building. This one moves outwards: networks that cover a city (MANs), a country or continent (WANs), and collections of networks joined together (internetworks). Along the way it introduces three terms that are easy to mix up — <em>subnet</em>, <em>network</em> and <em>internetwork</em>.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>A MAN covers a city, such as a cable-TV network that also carries Internet. A WAN links sites in different cities; its routers and long-distance lines form the <em>subnet</em> that carries packets between the computers (hosts). When separately owned or different kinds of networks are joined by routers, the result is an internetwork — and the Internet is the biggest one.</p>
+</div>
+
+<h2>Metropolitan Area Networks</h2>
+<p>A <strong>MAN (Metropolitan Area Network)</strong> covers a city. The best-known MANs are <strong>cable television networks</strong>. They began as community antenna systems: one large antenna on a hill received TV signals and piped them by cable to houses in areas with poor reception. For years these systems carried television only. When the Internet became popular, cable operators realised that they could use unused parts of the cable's spectrum to offer two-way Internet service. At that point the cable TV system became a metropolitan area network.</p>
+<p>In such a system, both TV signals from the antenna and data from the Internet are fed into a central <strong>head end</strong>. From there, cables run out to <strong>junction boxes</strong>, and each junction box feeds a street cable that serves a row of houses.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 290" role="img" aria-label="Metropolitan area network based on cable TV: TV signals from an antenna and data from the Internet enter the head end, which sends them along cables to junction boxes; each junction box feeds a street cable that serves a row of houses." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Metropolitan area network based on cable TV: TV signals from an antenna and data from the Internet enter the head end, which sends them along cables to junction boxes; each junction box feeds a street cable that serves a row of houses.</title><defs><marker id="mp3aak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp3ask" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp3aao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp3aso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="12" y="20" width="82" height="34" rx="6" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.6"/><text x="53.0" y="41.2" text-anchor="middle" font-size="12" fill="#1F2937">Antenna</text><rect x="12" y="232" width="82" height="34" rx="6" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.6"/><text x="53.0" y="253.2" text-anchor="middle" font-size="12" fill="#1F2937">Internet</text><rect x="12" y="124" width="82" height="40" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="53.0" y="148.4" text-anchor="middle" font-size="12.5" fill="#1F2937">Head end</text><path d="M53,54 L53,124" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp3aak)"/><path d="M53,232 L53,164" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp3aak)" marker-start="url(#mp3ask)"/><path d="M94,144 L140,144 L140,50 L150,50" fill="none" stroke="#1565C0" stroke-width="1.6"/><rect x="150" y="43" width="14" height="14" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><path d="M164,50 L372,50" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M200,40 L200,50" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M189,40 L189,26 L200,16 L211,26 L211,40 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M255,40 L255,50" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M244,40 L244,26 L255,16 L266,26 L266,40 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M310,40 L310,50" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M299,40 L299,26 L310,16 L321,26 L321,40 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M355,40 L355,50" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M344,40 L344,26 L355,16 L366,26 L366,40 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M94,144 L150,144" fill="none" stroke="#1565C0" stroke-width="1.6"/><rect x="150" y="137" width="14" height="14" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><path d="M164,144 L372,144" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M200,134 L200,144" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M189,134 L189,120 L200,110 L211,120 L211,134 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M255,134 L255,144" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M244,134 L244,120 L255,110 L266,120 L266,134 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M310,134 L310,144" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M299,134 L299,120 L310,110 L321,120 L321,134 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M355,134 L355,144" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M344,134 L344,120 L355,110 L366,120 L366,134 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M94,144 L140,144 L140,238 L150,238" fill="none" stroke="#1565C0" stroke-width="1.6"/><rect x="150" y="231" width="14" height="14" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><path d="M164,238 L372,238" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M200,228 L200,238" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M189,228 L189,214 L200,204 L211,214 L211,228 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M255,228 L255,238" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M244,228 L244,214 L255,204 L266,214 L266,228 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M310,228 L310,238" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M299,228 L299,214 L310,204 L321,214 L321,228 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><path d="M355,228 L355,238" stroke="#1565C0" stroke-width="1.2" fill="none"/><path d="M344,228 L344,214 L355,204 L366,214 L366,228 Z" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/><text x="157" y="74" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">Junction box</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">A metropolitan area network based on cable TV. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-9.</p>
+</div>
+
+<p>Cable TV is not the only MAN. High-speed wireless Internet access over a city was standardised as <strong>IEEE 802.16</strong>, popularly called <strong>WiMAX</strong>. The IEEE 802.16 working group that wrote these standards stopped active work in 2018. Cable networks, meanwhile, keep getting faster: the current cable specification, DOCSIS 4.0, allows up to 10 Gbps towards the home.</p>
+
+<h2>Wide Area Networks</h2>
+<p>A <strong>WAN (Wide Area Network)</strong> spans a large area, often a country or a continent. Think of a company with branch offices in Hyderabad, Bengaluru and Chennai. Each office has computers that run user programs; these are called <strong>hosts</strong>. Everything else that connects the hosts is the <strong>communication subnet</strong>, or just <strong>subnet</strong>. The job of the subnet is to carry messages from host to host, as the telephone system carries voices from speaker to listener.</p>
+<p>In most WANs the subnet has two kinds of component:</p>
+<ul>
+  <li><strong>Transmission lines</strong> move bits between machines. They may be copper wire, optical fibre or radio links. Most companies do not own long-distance lines, so they lease them from a telecommunications company.</li>
+  <li><strong>Switching elements</strong>, or <strong>switches</strong>, are specialised computers that join two or more transmission lines. When data arrive on an incoming line, the switching element chooses an outgoing line to send them on. Today these are almost always called <strong>routers</strong>.</li>
+</ul>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 330" role="img" aria-label="Wide area network joining three branch offices. At each office, hosts connect to a router. The routers in Hyderabad, Bengaluru and Chennai are joined by transmission lines; the routers and lines together form the subnet, shown by a dashed outline." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Wide area network joining three branch offices. At each office, hosts connect to a router. The routers in Hyderabad, Bengaluru and Chennai are joined by transmission lines; the routers and lines together form the subnet, shown by a dashed outline.</title><defs><marker id="mp3bak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp3bsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp3bao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp3bso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><ellipse cx="220" cy="160" rx="112" ry="112" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M161.6,90.8 L288.4,154.2" stroke="#1F2937" stroke-width="1.6" fill="none"/><path d="M288.4,165.8 L161.6,229.2" stroke="#1F2937" stroke-width="1.6" fill="none"/><path d="M150.0,98.0 L150.0,222.0" stroke="#1F2937" stroke-width="1.6" fill="none"/><circle cx="150" cy="85" r="13" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><path d="M142.85,81.7825 L157.15,81.7825 M154.15,78.7825 L157.15,81.7825 L154.15,84.7825 M157.15,88.2175 L142.85,88.2175 M145.85,85.2175 L142.85,88.2175 L145.85,91.2175" stroke="#E07A00" stroke-width="1.3" fill="none"/><circle cx="300" cy="160" r="13" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><path d="M292.85,156.7825 L307.15,156.7825 M304.15,153.7825 L307.15,156.7825 L304.15,159.7825 M307.15,163.2175 L292.85,163.2175 M295.85,160.2175 L292.85,163.2175 L295.85,166.2175" stroke="#E07A00" stroke-width="1.3" fill="none"/><circle cx="150" cy="235" r="13" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><path d="M142.85,231.7825 L157.15,231.7825 M154.15,228.7825 L157.15,231.7825 L154.15,234.7825 M157.15,238.2175 L142.85,238.2175 M145.85,235.2175 L142.85,238.2175 L145.85,241.2175" stroke="#E07A00" stroke-width="1.3" fill="none"/><text x="220" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">Subnet</text><text x="207" y="157" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Transmission</text><text x="207" y="171" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">lines</text><text x="150" y="266" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#E07A00">Router</text><rect x="23.0" y="38.0" width="34" height="24" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="27.0" y="42.0" width="26" height="16" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M40,62.0 L40,67.0 M31,67.0 L49,67.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M57.0,50 L137.8,80.4" stroke="#1565C0" stroke-width="1.3" fill="none"/><rect x="23.0" y="108.0" width="34" height="24" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="27.0" y="112.0" width="26" height="16" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M40,132.0 L40,137.0 M31,137.0 L49,137.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M57.0,120 L137.8,89.6" stroke="#1565C0" stroke-width="1.3" fill="none"/><text x="40" y="155" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Hyderabad</text><rect x="23.0" y="188.0" width="34" height="24" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="27.0" y="192.0" width="26" height="16" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M40,212.0 L40,217.0 M31,217.0 L49,217.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M57.0,200 L137.8,230.4" stroke="#1565C0" stroke-width="1.3" fill="none"/><rect x="23.0" y="258.0" width="34" height="24" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="27.0" y="262.0" width="26" height="16" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M40,282.0 L40,287.0 M31,287.0 L49,287.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M57.0,270 L137.8,239.6" stroke="#1565C0" stroke-width="1.3" fill="none"/><text x="40" y="305" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Bengaluru</text><rect x="335.0" y="103.0" width="34" height="24" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="339.0" y="107.0" width="26" height="16" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M352,127.0 L352,132.0 M343,132.0 L361,132.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M335.0,115 L308.0,149.7" stroke="#1565C0" stroke-width="1.3" fill="none"/><rect x="335.0" y="188.0" width="34" height="24" rx="3" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><rect x="339.0" y="192.0" width="26" height="16" rx="1" fill="#FFFFFF" stroke="#1565C0" stroke-width="0.8"/><path d="M352,212.0 L352,217.0 M343,217.0 L361,217.0" stroke="#1565C0" stroke-width="1.6" fill="none"/><path d="M335.0,200 L308.6,169.8" stroke="#1565C0" stroke-width="1.3" fill="none"/><text x="344" y="235" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Chennai</text><text x="40" y="322" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">Hosts at each office</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">A WAN joining three branch offices; the routers and transmission lines form the subnet. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-10 (city names changed).</p>
+</div>
+
+<div class="box box-eg">
+  <p><strong>Note on terms.</strong> In this unit, <strong>subnet</strong> means the routers and transmission lines of a WAN. In Unit 3 you will meet <strong>subnetting</strong>, which means dividing a block of IP addresses into smaller blocks. The words look alike but the ideas are different.</p>
+</div>
+
+<h3>How a WAN differs from a large LAN</h3>
+<ul>
+  <li><strong>Different owners.</strong> The hosts usually belong to the users (for example, the company's employees), while the subnet is run by an IT department or by a network provider. Separating the communication part (the subnet) from the application part (the hosts) makes the whole design simpler.</li>
+  <li><strong>Mixed technologies.</strong> Routers often join different kinds of network: switched Ethernet inside each office and long-distance optical links between cities. A WAN built this way is in fact an internetwork.</li>
+  <li><strong>What is attached.</strong> The subnet may connect single computers or whole LANs; to the subnet it makes no difference.</li>
+</ul>
+
+<h3>Store-and-forward, routing and forwarding</h3>
+<p>Most WANs contain many transmission lines, each joining a pair of routers. Two routers that do not share a line can still exchange packets, but only indirectly, through other routers. Each router receives a whole packet, stores it, and then sends it on along the chosen outgoing line. This is called <strong>store-and-forward</strong> (or <em>packet-switched</em>) operation.</p>
+<p>Two different decisions are involved, and they have different names:</p>
+<ul>
+  <li><strong>Routing</strong> decides <em>which path</em> through the network a packet should take, from source to destination. The method used is the <strong>routing algorithm</strong>.</li>
+  <li><strong>Forwarding</strong> is what each router does with each arriving packet: it decides <em>which outgoing line</em> to send it on next. The method used is the <strong>forwarding algorithm</strong>.</li>
+</ul>
+<div class="box box-eg">
+  <p><strong>Example — a packet's journey.</strong> A host in the Hyderabad office sends a file to a host in Chennai. Normally the Hyderabad router forwards each packet straight onto the Hyderabad–Chennai line. Suppose that line fails. The routing algorithm in the routers learns of the failure and chooses a new path, Hyderabad → Bengaluru → Chennai. Now the Bengaluru router receives each whole packet, stores it, and forwards it on the Bengaluru–Chennai line. The hosts notice only a small extra delay; the subnet hid the failure from them.</p>
+  <p>Notice the two separate jobs: <em>routing</em> picked the new path once, while <em>forwarding</em> happens again for every single packet at every router on the way.</p>
+</div>
+<p>Both are studied in detail in Unit 3. Some WANs are wireless: satellite networks, which are naturally broadcast, and cellular telephone networks, whose base stations cover kilometres rather than the tens of metres of a wireless LAN.</p>
+
+<h2>Two Other Ways to Build a WAN</h2>
+<p>Instead of leasing its own transmission lines, the company has two other choices.</p>
+<ul>
+  <li><strong>A VPN (Virtual Private Network)</strong> connects the office routers through the public Internet. The links between offices are <em>virtual</em> links that use the Internet's capacity. This is flexible — adding a fourth office needs only an Internet connection there — but the company has little control over the links, so the performance depends on its Internet service.</li>
+  <li><strong>An ISP network.</strong> A separate company, the <strong>network service provider</strong>, runs the subnet, and the offices are its customers. When the provider also connects its customers to the rest of the Internet, it is called an <strong>ISP (Internet Service Provider)</strong> and its subnet is an <strong>ISP network</strong>.</li>
+</ul>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 440" role="img" aria-label="Two ways to build the same WAN. (a) VPN: the three office routers are joined by virtual links that run across the public Internet. (b) ISP network: the office routers sit on the edge of a network run by an Internet service provider, joined by the provider's own transmission lines; each office is a customer network." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Two ways to build the same WAN. (a) VPN: the three office routers are joined by virtual links that run across the public Internet. (b) ISP network: the office routers sit on the edge of a network run by an Internet service provider, joined by the provider's own transmission lines; each office is a customer network.</title><defs><marker id="mp3cak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp3csk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp3cao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp3cso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="10" y="18" text-anchor="start" font-size="12" font-weight="600" fill="#1F2937">(a) WAN using a VPN</text><ellipse cx="190" cy="110" rx="165" ry="78" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/><text x="190" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">Internet</text><path d="M87.0,114.1 L273.0,100.9" stroke="#1565C0" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><path d="M281.2,111.4 L268.8,148.6" stroke="#1565C0" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><path d="M86.7,117.8 L253.3,157.2" stroke="#1565C0" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><circle cx="75" cy="115" r="12" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><path d="M68.4,112.03 L81.6,112.03 M78.6,109.03 L81.6,112.03 L78.6,115.03 M81.6,117.97 L68.4,117.97 M71.4,114.97 L68.4,117.97 L71.4,120.97" stroke="#E07A00" stroke-width="1.3" fill="none"/><circle cx="285" cy="100" r="12" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><path d="M278.4,97.03 L291.6,97.03 M288.6,94.03 L291.6,97.03 L288.6,100.03 M291.6,102.97 L278.4,102.97 M281.4,99.97 L278.4,102.97 L281.4,105.97" stroke="#E07A00" stroke-width="1.3" fill="none"/><circle cx="265" cy="160" r="12" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><path d="M258.4,157.03 L271.6,157.03 M268.6,154.03 L271.6,157.03 L268.6,160.03 M271.6,162.97 L258.4,162.97 M261.4,159.97 L258.4,162.97 L261.4,165.97" stroke="#E07A00" stroke-width="1.3" fill="none"/><text x="175" y="80" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1565C0">Virtual links</text><text x="175" y="94" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1565C0">over the Internet</text><text x="75" y="140" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Office A</text><text x="285" y="80" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Office B</text><text x="253" y="178" text-anchor="end" font-size="11.5" font-weight="normal" fill="#1F2937">Office C</text><text x="10" y="238" text-anchor="start" font-size="12" font-weight="600" fill="#1F2937">(b) WAN using an ISP network</text><ellipse cx="190" cy="340" rx="130" ry="70" fill="#E5E7EB" stroke="#6B7280" stroke-width="1.6"/><text x="190" y="293" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">ISP network</text><path d="M86.9,348.1 L283.1,316.9" stroke="#1F2937" stroke-width="1.6" fill="none"/><path d="M291.2,326.4 L273.8,378.6" stroke="#1F2937" stroke-width="1.6" fill="none"/><path d="M86.8,352.4 L258.2,387.6" stroke="#1F2937" stroke-width="1.6" fill="none"/><circle cx="75" cy="350" r="12" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><path d="M68.4,347.03 L81.6,347.03 M78.6,344.03 L81.6,347.03 L78.6,350.03 M81.6,352.97 L68.4,352.97 M71.4,349.97 L68.4,352.97 L71.4,355.97" stroke="#E07A00" stroke-width="1.3" fill="none"/><circle cx="295" cy="315" r="12" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><path d="M288.4,312.03 L301.6,312.03 M298.6,309.03 L301.6,312.03 L298.6,315.03 M301.6,317.97 L288.4,317.97 M291.4,314.97 L288.4,317.97 L291.4,320.97" stroke="#E07A00" stroke-width="1.3" fill="none"/><circle cx="270" cy="390" r="12" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><path d="M263.4,387.03 L276.6,387.03 M273.6,384.03 L276.6,387.03 L273.6,390.03 M276.6,392.97 L263.4,392.97 M266.4,389.97 L263.4,392.97 L266.4,395.97" stroke="#E07A00" stroke-width="1.3" fill="none"/><text x="212" y="357" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Transmission lines</text><ellipse cx="32" cy="395" rx="28" ry="16" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="32" y="399" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">Customer</text><path d="M66.7,358.7 L45.4,381.0" stroke="#2E7D32" stroke-width="1.3" fill="none"/><ellipse cx="350" cy="277" rx="28" ry="16" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="350" y="281" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">Customer</text><path d="M304.9,308.2 L332.2,289.3" stroke="#2E7D32" stroke-width="1.3" fill="none"/><ellipse cx="320" cy="423" rx="28" ry="16" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="320" y="427" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">Customer</text><path d="M280.0,396.6 L301.7,410.9" stroke="#2E7D32" stroke-width="1.3" fill="none"/></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">The same three offices joined (a) by a VPN over the Internet and (b) through an ISP network. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Figs. 1-11 and 1-12.</p>
+</div>
+
+<div class="box box-eg">
+  <p><strong>Example — a college with two campuses.</strong> A college has one campus in Hyderabad and another in Warangal. Both campuses already buy Internet access.</p>
+  <ul>
+    <li><strong>VPN:</strong> each campus router is set up to send campus-to-campus traffic, encrypted, across the Internet. Cost is low and setup is quick, but during exam-result days, when Internet traffic is heavy, file transfers between campuses may slow down.</li>
+    <li><strong>ISP service:</strong> the college pays a provider for a dedicated link of known capacity between the campuses. It costs more each month, but the capacity is clear and the provider is responsible for keeping it running.</li>
+  </ul>
+  <p>The trade-off is the usual one for virtualisation: flexibility and low cost against control over the underlying resources.</p>
+</div>
+
+<h2>Internetworks</h2>
+<p>Many networks exist, often with different hardware and software, and people on one network want to reach people on another. Joining different, often incompatible, networks gives an <strong>internetwork</strong>, or <strong>internet</strong> with a small "i". The worldwide <strong>Internet</strong>, with a capital "I", is one particular internet; it uses ISP networks to connect enterprise networks, home networks and many others.</p>
+<p>Two rules of thumb help to recognise an internetwork:</p>
+<ol>
+  <li>If <strong>different organisations</strong> paid for and maintain different parts, it is an internetwork rather than one network.</li>
+  <li>If the <strong>underlying technology differs</strong> between parts — broadcast in one, point-to-point in another, or wired in one and wireless in another — it is probably an internetwork.</li>
+</ol>
+<p>A machine that connects two or more networks and does the necessary hardware and software translation is called a <strong>gateway</strong>. Gateways are named after the layer at which they work. Too low a layer cannot join different kinds of network; too high a layer works only for particular applications. The layer in the middle, the <strong>network layer</strong>, is "just right", and a <strong>router</strong> is a gateway that switches packets at the network layer. So a quick way to spot an internet is to look for routers.</p>
+
+<h3>Subnet, network and internetwork</h3>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Term</th><th>Meaning</th><th>Telephone-system analogy</th></tr></thead>
+  <tbody>
+    <tr><td>Subnet</td><td>The routers and communication lines owned by the network operator</td><td>Telephone exchanges and the lines between them</td></tr>
+    <tr><td>Network</td><td>A subnet plus its hosts: computers interconnected by a single technology</td><td>Exchanges and lines together with the telephones</td></tr>
+    <tr><td>Internetwork</td><td>Two or more distinct networks joined by routers (gateways)</td><td>Two telephone companies' systems joined so their customers can call one another</td></tr>
+  </tbody>
+</table>
+</div>
+<p>In everyday speech "network" is used loosely: an ISP's subnet is called the "ISP network", and a WAN that is really an internetwork is still called a network. In this course, when the difference matters, <em>network</em> keeps its strict meaning — computers interconnected by a single technology.</p>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>A MAN covers a city; cable-TV networks are the classic example.</li>
+    <li>A WAN = hosts + subnet; the subnet = transmission lines + routers.</li>
+    <li>Routing chooses the path; forwarding chooses the next line at each router.</li>
+    <li>A WAN can also be built as a VPN over the Internet or by buying service from an ISP network.</li>
+    <li>An internetwork joins distinct networks with routers; the Internet is the largest internet.</li>
+  </ul>
+</div>
+
+<h2>Sources and Dates</h2>
+<ul>
+  <li>IEEE 802.16 Working Group home page: the group ceased activity and entered hibernation on 9 March 2018 (the page now lists the group as disbanded) — ieee802.org/16.</li>
+  <li>CableLabs, "DOCSIS 4.0 Technology": up to 10 Gbps downstream and 6 Gbps upstream over cable (hybrid fibre–coax) networks — cablelabs.com.</li>
+</ul>
+<p><strong>Last checked:</strong> December 2026.</p>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="network-hardware-pan-lan.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Network Hardware: PAN and LAN</div>
+    </a>
+    <a href="protocol-hierarchies-design-issues.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Protocol Hierarchies and Layer Design Issues</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ccn';
+  const TOPIC_ID  = 'network-hardware-man-wan-internetworks';
+  const QUIZ = [
+    { q:"In a WAN, which two components make up the communication subnet?", options:["Hosts and user programs","Transmission lines and switching elements (routers)","Access points and laptops","Hosts and transmission lines"], answer:1, explanation:"The subnet is the transmission lines plus the switching elements (routers); the hosts are not part of it." },
+    { q:"A router receives a packet and decides which outgoing line to send it on next. What is this step called?", options:["Forwarding","Routing","Multicasting","Broadcasting"], answer:0, explanation:"Forwarding is the per-packet choice of the next line at each router; routing decides the path through the network as a whole." },
+    { q:"A company joins its offices through virtual links over the public Internet instead of leasing lines. What is the main disadvantage?", options:["It is very hard to add a new office","It needs a separate cable to every office","The company has little control over the capacity of the links","It cannot carry data, only voice"], answer:2, explanation:"A VPN reuses Internet capacity, which is flexible and cheap, but the company does not control the underlying links, so performance can vary." },
+    { q:"What is the difference between 'an internet' and 'the Internet'?", options:["There is no difference","'The Internet' means any two connected LANs","'An internet' is a single LAN","'An internet' is any collection of interconnected networks; 'the Internet' is one specific worldwide internet"], answer:3, explanation:"Lower-case internet is the general term for interconnected networks; the capitalised Internet is the particular worldwide one." },
+    { q:"Telephone exchanges and the lines between them, without the telephones, correspond to which term?", options:["Subnet","Network","Internetwork","Host"], answer:0, explanation:"The operator's switching equipment and lines form the subnet; adding the telephones (hosts) gives the network." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

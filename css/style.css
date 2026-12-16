@@ -137,10 +137,11 @@ a:hover { text-decoration: underline; color: var(--primary-dk); }
 .courses-grid-fill { grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); } /* auto-fill (not auto-fit) reserves track width even when unoccupied, so a single card here sizes to one track — matching a COA/DLD card exactly — instead of stretching to fill the whole row */
 .course-card.professional:hover { border-color: var(--accent); }
 /* ── HOME: ACADEMIC + PROFESSIONAL COLUMNS ───────────────────────
-   Stacked below 720px (unchanged). From 720px: two columns. With subgrid, the columns share row
-   tracks (heading, intro, then one track per card row), so intros share a height and paired cards
-   share top and bottom lines; each card only grows by the height difference to its partner.
-   Card rows per column: 2 below 1312px (one card wide), 1 from 1312px (two cards wide).
+   Stacked below 720px (unchanged). From 720px: two columns. With subgrid, the columns share three
+   row tracks (heading, intro, card grid), so headings and intros line up. Each column's card grid
+   is its own auto-fill grid (cards at least 280px wide, as many per row as fit, any number of
+   cards): rows are only as tall as their tallest card, so cards in one row match height and a
+   column with fewer cards is not stretched to the height of the other (align-content: start).
    Without subgrid the intro gets a two-line minimum and cards stretch within their row. */
 .home-cols { display: grid; grid-template-columns: 1fr; gap: 2rem; }
 .home-col { display: flex; flex-direction: column; }
@@ -148,19 +149,11 @@ a:hover { text-decoration: underline; color: var(--primary-dk); }
 @media (min-width: 720px) {
   .home-cols { grid-template-columns: 1fr 1fr; }
 }
-@media (min-width: 1312px) {
-  .home-col .courses-grid { grid-template-columns: 1fr 1fr; }
-}
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 720px) {
-    .home-cols { grid-template-rows: auto auto auto auto; }
-    .home-col { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
-    .home-col .courses-grid { grid-template-columns: 1fr; grid-row: span 2; grid-template-rows: subgrid; align-items: stretch; align-content: stretch; }
-  }
-  @media (min-width: 1312px) {
     .home-cols { grid-template-rows: auto auto auto; }
-    .home-col { grid-row: span 3; }
-    .home-col .courses-grid { grid-template-columns: 1fr 1fr; grid-row: span 1; grid-template-rows: auto; grid-auto-rows: 1fr; }
+    .home-col { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+    .home-col .courses-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); grid-row: auto; grid-template-rows: none; grid-auto-rows: auto; align-items: stretch; align-content: start; }
   }
 }
 @supports not (grid-template-rows: subgrid) {

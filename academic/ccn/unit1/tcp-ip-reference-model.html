@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>TCP/IP Reference Model and OSI Comparison | CHANDRAS EDU</title>
+  <meta name="description" content="The link, internet, transport and application layers of TCP/IP, the main protocols at each layer, the five-layer hybrid model, and a comparison with OSI.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ccn/unit1/tcp-ip-reference-model">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="TCP/IP Reference Model and OSI Comparison | CHANDRAS EDU">
+  <meta property="og:description" content="The link, internet, transport and application layers of TCP/IP, the main protocols at each layer, the five-layer hybrid model, and a comparison with OSI.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ccn/unit1/tcp-ip-reference-model">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Computer Communications and Networks — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TCP/IP Reference Model and OSI Comparison | CHANDRAS EDU">
+  <meta name="twitter:description" content="The link, internet, transport and application layers of TCP/IP, the main protocols at each layer, the five-layer hybrid model, and a comparison with OSI.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"CCN","item":"https://chandrashaker.com/courses/academic/ccn/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ccn/unit1/"},{"@type":"ListItem","position":4,"name":"The TCP/IP Reference Model"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The TCP/IP Reference Model and How It Compares with OSI","description":"The link, internet, transport and application layers of TCP/IP, the main protocols at each layer, the five-layer hybrid model, and a comparison with OSI.","url":"https://chandrashaker.com/courses/academic/ccn/unit1/tcp-ip-reference-model","image":"https://chandrashaker.com/courses/images/og/ccn-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Computer Communications and Networks"},"isPartOf":{"@type":"Course","name":"Computer Communications and Networks","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Computer Communications and Networks</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Reference Models</span><span class="sep">/</span>
+    <span class="cur">The TCP/IP Reference Model</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">CCN › Unit 1: Introduction and Physical Layer › Topic 7</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">The TCP/IP Reference Model and How It Compares with OSI</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 15 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>The second reference model is the one behind the Internet: the <strong>TCP/IP reference model</strong>, named after its two main protocols. Where the OSI model's strength is the <em>model</em>, TCP/IP's strength is its <em>protocols</em>, which run almost every network today. This page describes the TCP/IP layers and their protocols, the five-layer model used in this course, and how TCP/IP compares with OSI.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>TCP/IP has four layers: link, internet, transport and application. IP at the internet layer moves packets from network to network; TCP and UDP at the transport layer carry data between programs; protocols such as HTTP, SMTP and DNS serve applications. For teaching, we use five layers — physical, link, network, transport and application — which combine the clear OSI model with the protocols that TCP/IP made famous.</p>
+</div>
+
+<h2>Origin and Design Goals</h2>
+<p>TCP/IP grew out of the <strong>ARPANET</strong>, a research network sponsored by the U.S. Department of Defense that connected hundreds of universities and government sites over leased telephone lines. When satellite and radio networks were added, the existing protocols could not work smoothly with them, so a new architecture was needed. From the start, two goals shaped it:</p>
+<ol>
+  <li><strong>Connect multiple networks seamlessly.</strong> The architecture had to join different kinds of network into one internetwork.</li>
+  <li><strong>Survive the loss of subnet hardware.</strong> Conversations between a source and a destination should continue as long as both machines are working, even if routers or lines between them fail. Because the applications to be supported ranged from file transfer to real-time speech, the architecture also had to be flexible.</li>
+</ol>
+<p>The model was first described by Vinton Cerf and Robert Kahn in 1974 and later refined into Internet standards.</p>
+
+<h2>The Layers</h2>
+<h3>Link layer</h3>
+<p>The goals above led to a <strong>packet-switching</strong> network built on a <strong>connectionless</strong> layer that runs across different networks. The lowest layer, the <strong>link layer</strong>, describes what links such as serial lines and classic Ethernet must do to meet the needs of this connectionless internet layer. It is not really a layer in the usual sense, but rather an <em>interface</em> between hosts and transmission links.</p>
+
+<h3>Internet layer</h3>
+<p>The <strong>internet layer</strong> holds the whole architecture together. It corresponds roughly to the OSI network layer. Its job is to let hosts inject packets into any network and have them travel <strong>independently</strong> to the destination, possibly on a different network. Packets may even arrive in a different order from the one in which they were sent; if order matters, the higher layers rearrange them.</p>
+<p>The postal system is a good analogy. You can drop a series of international letters into a post box in one country, and most will reach the right address in another country, probably through one or more international mail exchanges on the way. Each country has its own stamps and rules, but this is hidden from the sender.</p>
+<p>The internet layer defines an official packet format and protocol called <strong>IP (Internet Protocol)</strong>, plus a helper protocol, <strong>ICMP (Internet Control Message Protocol)</strong>. Its job is to deliver IP packets to where they should go, so <strong>packet routing</strong> is the main issue, together with congestion.</p>
+
+<h3>Transport layer</h3>
+<p>Above the internet layer is the <strong>transport layer</strong>. Like the OSI transport layer, it lets peer entities on the source and destination hosts hold a conversation. Two end-to-end protocols are defined:</p>
+<ul>
+  <li><strong>TCP (Transmission Control Protocol)</strong> is a <strong>reliable, connection-oriented</strong> protocol. It delivers a byte stream from one machine to another anywhere in the internet without error. TCP cuts the incoming byte stream into separate messages and passes each to the internet layer; the receiving TCP puts them back together into the output stream. TCP also does <strong>flow control</strong>, so a fast sender cannot swamp a slow receiver.</li>
+  <li><strong>UDP (User Datagram Protocol)</strong> is an <strong>unreliable, connectionless</strong> protocol for applications that do not want TCP's sequencing or flow control, or want to provide their own. It is widely used for one-shot request–reply queries and for applications in which prompt delivery matters more than perfect delivery, such as speech or video.</li>
+</ul>
+
+<h3>Application layer</h3>
+<p>TCP/IP has <strong>no session or presentation layer</strong>: no need for them was seen. Applications simply include any session or presentation functions they need, and experience has shown that these layers are of little use to most applications. On top of the transport layer is the <strong>application layer</strong>, with all the higher-level protocols. Early ones were virtual terminal (TELNET), file transfer (FTP) and electronic mail (SMTP). Many more were added later, including:</p>
+<ul>
+  <li><strong>DNS (Domain Name System)</strong> — maps host names to their network addresses;</li>
+  <li><strong>HTTP</strong> — fetches pages on the World Wide Web;</li>
+  <li><strong>RTP (Real-time Transport Protocol)</strong> — delivers real-time media such as voice or video.</li>
+</ul>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" role="img" aria-label="OSI and TCP/IP models side by side. OSI has seven layers. TCP/IP has an application layer opposite OSI layer 7, a transport layer opposite layer 4, an internet layer opposite the network layer and a link layer opposite the data link layer; it has nothing for presentation, session or the physical layer." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>OSI and TCP/IP models side by side. OSI has seven layers. TCP/IP has an application layer opposite OSI layer 7, a transport layer opposite layer 4, an internet layer opposite the network layer and a link layer opposite the data link layer; it has nothing for presentation, session or the physical layer.</title><defs><marker id="mp7aak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp7ask" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp7aao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp7aso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="95.0" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">OSI</text><text x="225.0" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">TCP/IP</text><text x="24" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">7</text><rect x="40" y="30" width="110" height="30" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="95.0" y="50" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Application</text><rect x="170" y="30" width="110" height="30" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.3"/><text x="225.0" y="50" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Application</text><text x="24" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">6</text><rect x="40" y="60" width="110" height="30" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="95.0" y="80" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Presentation</text><rect x="170" y="60" width="110" height="30" fill="#D1D5DB" stroke="#6B7280" stroke-width="1.3"/><text x="24" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">5</text><rect x="40" y="90" width="110" height="30" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="95.0" y="110" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Session</text><rect x="170" y="90" width="110" height="30" fill="#D1D5DB" stroke="#6B7280" stroke-width="1.3"/><text x="24" y="140" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">4</text><rect x="40" y="120" width="110" height="30" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="95.0" y="140" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Transport</text><rect x="170" y="120" width="110" height="30" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.3"/><text x="225.0" y="140" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Transport</text><text x="24" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">3</text><rect x="40" y="150" width="110" height="30" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="95.0" y="170" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Network</text><rect x="170" y="150" width="110" height="30" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.3"/><text x="225.0" y="170" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Internet</text><text x="24" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">2</text><rect x="40" y="180" width="110" height="30" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="95.0" y="200" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Data link</text><rect x="170" y="180" width="110" height="30" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.3"/><text x="225.0" y="200" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Link</text><text x="24" y="230" text-anchor="middle" font-size="12" font-weight="600" fill="#6B7280">1</text><rect x="40" y="210" width="110" height="30" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.3"/><text x="95.0" y="230" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">Physical</text><rect x="170" y="210" width="110" height="30" fill="#D1D5DB" stroke="#6B7280" stroke-width="1.3"/><text x="304" y="152" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">Not present</text><text x="304" y="166" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">in the model</text><path d="M298,140 L298,90 L280,90" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp7aak)"/><path d="M298,172 L298,225 L280,225" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#mp7aak)"/></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">The TCP/IP reference model beside the OSI model. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-21.</p>
+</div>
+
+<h2>Protocols at Each Layer</h2>
+<p>The figure below places some well-known protocols in their layers. At the centre is IP, the one protocol that every network in the Internet carries: many protocols above it use it, and it runs over many different links below it. This "narrow waist" is why the Internet can join so many different networks and serve so many applications.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 250" role="img" aria-label="TCP/IP model with example protocols. Application layer: HTTP, SMTP, RTP and DNS. Transport layer: TCP and UDP. Internet layer: IP and ICMP. Link layer: DSL, SONET, 802.11 and Ethernet." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>TCP/IP model with example protocols. Application layer: HTTP, SMTP, RTP and DNS. Transport layer: TCP and UDP. Internet layer: IP and ICMP. Link layer: DSL, SONET, 802.11 and Ethernet.</title><defs><marker id="mp7bak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp7bsk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp7bao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp7bso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="88" y="14" width="284" height="50" rx="4" fill="#F9FAFB" stroke="#6B7280" stroke-width="1.3"/><text x="80" y="43.0" text-anchor="end" font-size="12" font-weight="600" fill="#1F2937">Application</text><rect x="98.4" y="25" width="58" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="127.4" y="43.2" text-anchor="middle" font-size="12" fill="#1F2937">HTTP</text><rect x="166.8" y="25" width="58" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="195.8" y="43.2" text-anchor="middle" font-size="12" fill="#1F2937">SMTP</text><rect x="235.20000000000002" y="25" width="58" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="264.20000000000005" y="43.2" text-anchor="middle" font-size="12" fill="#1F2937">RTP</text><rect x="303.6" y="25" width="58" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="332.6" y="43.2" text-anchor="middle" font-size="12" fill="#1F2937">DNS</text><rect x="88" y="72" width="284" height="50" rx="4" fill="#F9FAFB" stroke="#6B7280" stroke-width="1.3"/><text x="80" y="101.0" text-anchor="end" font-size="12" font-weight="600" fill="#1F2937">Transport</text><rect x="136.0" y="83" width="70" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="171.0" y="101.2" text-anchor="middle" font-size="12" fill="#1F2937">TCP</text><rect x="254.0" y="83" width="70" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="289.0" y="101.2" text-anchor="middle" font-size="12" fill="#1F2937">UDP</text><rect x="88" y="130" width="284" height="50" rx="4" fill="#F9FAFB" stroke="#6B7280" stroke-width="1.3"/><text x="80" y="159.0" text-anchor="end" font-size="12" font-weight="600" fill="#1F2937">Internet</text><rect x="136.0" y="141" width="70" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="171.0" y="159.2" text-anchor="middle" font-size="12" fill="#1F2937">IP</text><rect x="254.0" y="141" width="70" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="289.0" y="159.2" text-anchor="middle" font-size="12" fill="#1F2937">ICMP</text><rect x="88" y="188" width="284" height="50" rx="4" fill="#F9FAFB" stroke="#6B7280" stroke-width="1.3"/><text x="80" y="217.0" text-anchor="end" font-size="12" font-weight="600" fill="#1F2937">Link</text><rect x="98.4" y="199" width="58" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="127.4" y="217.2" text-anchor="middle" font-size="12" fill="#1F2937">DSL</text><rect x="166.8" y="199" width="58" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="195.8" y="217.2" text-anchor="middle" font-size="12" fill="#1F2937">SONET</text><rect x="235.20000000000002" y="199" width="58" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="264.20000000000005" y="217.2" text-anchor="middle" font-size="12" fill="#1F2937">802.11</text><rect x="303.6" y="199" width="58" height="28" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="332.6" y="217.2" text-anchor="middle" font-size="12" fill="#1F2937">Ethernet</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">The TCP/IP model with some of the protocols studied in this course. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-22.</p>
+</div>
+
+<div class="box box-eg">
+  <p><strong>Example — which layer?</strong></p>
+  <ul>
+    <li>A browser asks a server for a web page using <strong>HTTP</strong> → application layer.</li>
+    <li>The browser first finds the server's address using <strong>DNS</strong> → application layer (a support service used by many applications).</li>
+    <li>The page arrives as a reliable byte stream over <strong>TCP</strong> → transport layer.</li>
+    <li>A video call carries its media using <strong>RTP</strong> over <strong>UDP</strong> → application and transport layers.</li>
+    <li>Routers forward the packets using <strong>IP</strong>, and report problems with <strong>ICMP</strong> → internet layer.</li>
+    <li>The last hop to the laptop uses <strong>802.11</strong> (Wi-Fi) → link layer.</li>
+  </ul>
+</div>
+
+<h2>The Five-Layer Model Used in This Course</h2>
+<p>The strength of OSI is the model itself (without its session and presentation layers), which is very useful for discussing networks. The strength of TCP/IP is its protocols. So this course, like our main textbook, uses a <strong>hybrid five-layer model</strong>:</p>
+<ol>
+  <li><strong>Physical</strong> — how bits are sent across different media as electrical or other signals.</li>
+  <li><strong>Link</strong> — how finite-length messages are sent between directly connected computers with a given level of reliability. Ethernet and 802.11 are examples.</li>
+  <li><strong>Network</strong> — how links are combined into networks, and networks into internetworks, so that packets can travel between distant computers; this includes finding the path. IP is the main example.</li>
+  <li><strong>Transport</strong> — strengthens the delivery guarantees of the network layer, usually adding reliability, and offers abstractions such as a reliable byte stream. TCP is the main example.</li>
+  <li><strong>Application</strong> — the parts of programs that use the network, such as HTTP in a web browser, plus support programs such as DNS.</li>
+</ol>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="The five-layer model used in this course: 5 application, 4 transport, 3 network, 2 link, 1 physical." style="width:100%;height:auto;max-width:300px;display:block;margin:0 auto;min-width:300px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>The five-layer model used in this course: 5 application, 4 transport, 3 network, 2 link, 1 physical.</title><defs><marker id="mp7cak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp7csk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="mp7cao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="mp7cso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="96" y="33" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6B7280">5</text><rect x="110" y="12" width="130" height="30" rx="6" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="175.0" y="31.4" text-anchor="middle" font-size="12.5" fill="#1F2937">Application</text><text x="96" y="67" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6B7280">4</text><rect x="110" y="46" width="130" height="30" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="175.0" y="65.4" text-anchor="middle" font-size="12.5" fill="#1F2937">Transport</text><text x="96" y="101" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6B7280">3</text><rect x="110" y="80" width="130" height="30" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="175.0" y="99.4" text-anchor="middle" font-size="12.5" fill="#1F2937">Network</text><text x="96" y="135" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6B7280">2</text><rect x="110" y="114" width="130" height="30" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="175.0" y="133.4" text-anchor="middle" font-size="12.5" fill="#1F2937">Link</text><text x="96" y="169" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6B7280">1</text><rect x="110" y="148" width="130" height="30" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="175.0" y="167.4" text-anchor="middle" font-size="12.5" fill="#1F2937">Physical</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">The five-layer reference model used in this course. Adapted from A. S. Tanenbaum and D. J. Wetherall, <em>Computer Networks</em>, 5th ed., Fig. 1-23.</p>
+</div>
+
+<p>Forouzan's <em>TCP/IP Protocol Suite</em> takes the same view. The original TCP/IP model has four software layers — application, transport, internet and network interface — sitting on hardware devices. Forouzan splits the bottom into a <strong>physical layer</strong> and a <strong>data link layer</strong> and renames the internet layer the <strong>network layer</strong>, giving the same five layers: physical, data link, network, transport and application.</p>
+<p>The units of this course follow this model from the bottom up: Unit 1 finishes with the physical layer, Unit 2 covers the data link layer, Unit 3 the network layer, Unit 4 the transport layer and Unit 5 the application layer.</p>
+
+<h2>OSI and TCP/IP Compared</h2>
+<p>The two models have much in common. Both are a stack of independent protocols, and the layers do roughly the same jobs. In both, the layers up to and including transport give processes an end-to-end, network-independent transport service, and the layers above transport are application-oriented users of that service. The differences are summarised below. (They compare the <em>models</em>, not the protocol stacks.)</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Point</th><th>OSI</th><th>TCP/IP</th></tr></thead>
+  <tbody>
+    <tr><td>Services, interfaces, protocols</td><td>Makes the three ideas explicit and separate; protocols are well hidden and easy to replace</td><td>Did not clearly separate them at first; the internet layer offers little more than "send IP packet" and "receive IP packet"</td></tr>
+    <tr><td>What came first</td><td>The model, before the protocols: general and unbiased, but designers lacked experience</td><td>The protocols, then the model to describe them: a perfect fit, but of little use for other networks</td></tr>
+    <tr><td>Fitting real networks</td><td>A MAC sublayer had to be added for broadcast networks; internetworking was not planned at first</td><td>Designed for internetworking from the start</td></tr>
+    <tr><td>Number of layers</td><td>7</td><td>4 (application, transport, internet, link)</td></tr>
+    <tr><td>Network layer service</td><td>Connectionless and connection-oriented</td><td>Connectionless only (IP)</td></tr>
+    <tr><td>Transport layer service</td><td>Connection-oriented only</td><td>Both: TCP (connection-oriented) and UDP (connectionless), giving users a choice</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The last two rows matter in practice. TCP/IP keeps the internet layer simple and connectionless, which lets it run over almost any link, and lets each application choose at the transport layer whether it needs a reliable connection. Why OSI's protocols lost to TCP/IP, and the weak points of the TCP/IP model itself, are covered on a supplementary page.</p>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>TCP/IP layers: link, internet (IP, ICMP), transport (TCP, UDP), application (HTTP, SMTP, DNS, RTP …).</li>
+    <li>The internet layer is connectionless; packets travel independently and may arrive out of order.</li>
+    <li>TCP: reliable, connection-oriented byte stream with flow control. UDP: unreliable, connectionless.</li>
+    <li>This course uses five layers: physical, link, network, transport, application.</li>
+    <li>OSI: strong model, unused protocols. TCP/IP: strong protocols, weak model.</li>
+  </ul>
+</div>
+<p style="margin-top:1rem">Go further: <a href="osi-tcpip-critiques.html">OSI and TCP/IP Critiques</a> (supplementary)</p>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="osi-reference-model.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">The OSI Reference Model</div>
+    </a>
+    <a href="index.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Unit 1 Topic List</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ccn';
+  const TOPIC_ID  = 'tcp-ip-reference-model';
+  const QUIZ = [
+    { q:"In the TCP/IP model, which layer do IP and ICMP belong to?", options:["Link layer","Transport layer","Application layer","Internet layer"], answer:3, explanation:"The internet layer defines the IP packet format and protocol, with ICMP as a helper protocol." },
+    { q:"At which layer of the TCP/IP model does DNS work?", options:["Application layer","Transport layer","Internet layer","Link layer"], answer:0, explanation:"DNS maps host names to network addresses; it is an application-layer support service used by many applications." },
+    { q:"Which statement about OSI and TCP/IP is correct?", options:["TCP/IP has separate session and presentation layers","OSI was designed after its protocols were already in use","In OSI the model came before the protocols; in TCP/IP the protocols came first","Both models have exactly five layers"], answer:2, explanation:"OSI's model preceded its protocols; TCP/IP's model was written to describe protocols that already existed." },
+    { q:"Why does this course use a five-layer hybrid model?", options:["It combines the useful OSI model (without session and presentation) with the widely used TCP/IP protocols","TCP/IP has no transport layer","OSI protocols are the ones used on the Internet","Five layers need fewer headers than four"], answer:0, explanation:"OSI's strength is the model, TCP/IP's strength is the protocols; the hybrid keeps the best of both." },
+    { q:"What kind of service does the TCP/IP model offer at the network (internet) layer?", options:["Connection-oriented only","Both connection-oriented and connectionless","No service at all","Connectionless only"], answer:3, explanation:"IP is connectionless: each packet travels independently. TCP/IP offers the choice of connection-oriented or connectionless service only at the transport layer." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

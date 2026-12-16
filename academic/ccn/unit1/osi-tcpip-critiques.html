@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>OSI and TCP/IP Critiques — CCN Unit 1 | CHANDRAS EDU</title>
+  <meta name="description" content="Why the OSI protocols lost out to TCP/IP in practice, the weaknesses of the TCP/IP model, and the four address levels used in a TCP/IP network.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ccn/unit1/osi-tcpip-critiques">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="OSI and TCP/IP Critiques — CCN Unit 1 | CHANDRAS EDU">
+  <meta property="og:description" content="Why the OSI protocols lost out to TCP/IP in practice, the weaknesses of the TCP/IP model, and the four address levels used in a TCP/IP network.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ccn/unit1/osi-tcpip-critiques">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Computer Communications and Networks — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OSI and TCP/IP Critiques — CCN Unit 1 | CHANDRAS EDU">
+  <meta name="twitter:description" content="Why the OSI protocols lost out to TCP/IP in practice, the weaknesses of the TCP/IP model, and the four address levels used in a TCP/IP network.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ccn-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"CCN","item":"https://chandrashaker.com/courses/academic/ccn/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ccn/unit1/"},{"@type":"ListItem","position":4,"name":"OSI and TCP/IP Critiques"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Critiques of the OSI and TCP/IP Models","description":"Why the OSI protocols lost out to TCP/IP in practice, the weaknesses of the TCP/IP model, and the four address levels used in a TCP/IP network.","url":"https://chandrashaker.com/courses/academic/ccn/unit1/osi-tcpip-critiques","image":"https://chandrashaker.com/courses/images/og/ccn-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Computer Communications and Networks"},"isPartOf":{"@type":"Course","name":"Computer Communications and Networks","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Computer Communications and Networks</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Supplementary Topics</span><span class="sep">/</span>
+    <span class="cur">OSI and TCP/IP Critiques</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">Supplementary — beyond the syllabus</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Critiques of the OSI and TCP/IP Models</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 10 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📌 Supplementary — beyond the syllabus</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>Neither reference model is perfect. In the late 1980s many experts expected the OSI model and its protocols to push everything else aside; instead, TCP/IP won. This page looks at why OSI's protocols failed in practice, at the weak points of the TCP/IP model, and at the four levels of address used in a TCP/IP network.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>OSI arrived too late, was too complex, was first built badly and looked like a government standard forced on engineers, so TCP/IP — already free, working and popular — won. The TCP/IP model has its own flaws: it mixes up services, interfaces and protocols and describes only itself. A TCP/IP network uses four kinds of address: physical, logical (IP), port and application-specific.</p>
+</div>
+
+<h2>Why OSI Did Not Catch On</h2>
+<p>The reasons can be summed up as bad timing, bad technology, bad implementations and bad politics.</p>
+
+<h3>Bad timing</h3>
+<p>When a standard is written matters a great deal. A new subject first sees a burst of research — papers, discussions, meetings. That activity then dies down just as companies discover the subject and a large wave of investment arrives. Plotted against time, the two bursts look like two humps; David Clark of MIT called this the "apocalypse of the two elephants". Standards should be written in the dip between the humps. Too early, and the subject is still poorly understood; too late, and companies have already invested in their own ways of working and ignore the standard. If the gap is very short, the standards writers get crushed.</p>
+<p>That is what happened to OSI. TCP/IP was already widely used in research universities when the OSI protocols appeared, and vendors were cautiously selling TCP/IP products. None of them wanted to support a second protocol stack until forced to, so each waited for the others to go first — and no one did.</p>
+
+<h3>Bad technology</h3>
+<ul>
+  <li>The choice of seven layers was more political than technical. Two layers (session and presentation) are nearly empty, while two others (data link and network) are overfull.</li>
+  <li>The model, its service definitions and its protocols are extremely complex, hard to implement and inefficient.</li>
+  <li>Some functions — addressing, flow control and error control — reappear in layer after layer. To be effective, error control must be done at the highest layer anyway, so repeating it in every lower layer is often unnecessary.</li>
+</ul>
+
+<h3>Bad implementations</h3>
+<p>Given that complexity, the first OSI implementations were huge, slow and unwieldy, and people soon linked "OSI" with "poor quality". The image stuck even after products improved. By contrast, one of the first TCP/IP implementations came with Berkeley UNIX. It was good and free, so many people used it; a large user community led to improvements, which attracted still more users — an upward spiral.</p>
+
+<h3>Bad politics</h3>
+<p>Because of that early implementation, many in academia saw TCP/IP as part of UNIX, which was very popular. OSI, on the other hand, was widely seen as the creation of European telecommunication ministries, the European Community and later the U.S. government. This was only partly true, but the picture of officials pushing a technically weaker standard onto the engineers who actually built networks did not help OSI.</p>
+
+<h2>Weaknesses of the TCP/IP Model</h2>
+<ol>
+  <li><strong>No clear split between service, interface and protocol.</strong> Good software engineering separates a specification from its implementation; OSI does this carefully, TCP/IP does not. So the TCP/IP model is a poor guide for designing new networks with new technologies.</li>
+  <li><strong>Not general.</strong> The model fits the TCP/IP protocols exactly but is poorly suited to describing any other protocol stack.</li>
+  <li><strong>The link "layer" is not really a layer.</strong> It is an interface between the network and data link layers — and the difference between an interface and a layer matters.</li>
+  <li><strong>Physical and data link layers are not separated.</strong> They do very different jobs: the physical layer deals with the transmission characteristics of copper, fibre and radio; the data link layer marks the start and end of frames and sends them with the required reliability. A proper model should keep them as separate layers; TCP/IP does not.</li>
+  <li><strong>Many protocols are ad hoc.</strong> IP and TCP were carefully designed, but many other protocols were produced by individuals and then spread widely because they were free and already installed, not because they were well designed.</li>
+</ol>
+<p>The five-layer model used in this course fixes the fourth weakness by keeping the physical and link layers separate.</p>
+
+<h2>Four Address Levels</h2>
+<p>A TCP/IP network uses four levels of address, each tied to a layer. Each level is tied to one layer.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Address</th><th>Layer</th><th>What it identifies</th><th>Size and example</th><th>Changes on the way?</th></tr></thead>
+  <tbody>
+    <tr><td>Physical (link) address</td><td>Data link</td><td>A node's network interface on its own LAN or WAN</td><td>Ethernet: 48 bits (6 bytes), written as 12 hex digits, e.g. A4:5E:60:C2:19:8B</td><td>Yes — changes at every hop</td></tr>
+    <tr><td>Logical address</td><td>Network</td><td>A host anywhere on the Internet, independent of the physical network</td><td>IPv4: 32 bits</td><td>Usually not</td></tr>
+    <tr><td>Port address</td><td>Transport</td><td>A process (running program) on a host</td><td>16 bits, written as one decimal number, e.g. 25 for SMTP e-mail</td><td>Usually not</td></tr>
+    <tr><td>Application-specific address</td><td>Application</td><td>A user-friendly name for one application</td><td>An e-mail address or a URL</td><td>No</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="font-size:.8rem;color:var(--text-2)">Four address levels, with new examples. Adapted from B. A. Forouzan, <em>TCP/IP Protocol Suite</em>, 4th ed.</p>
+<p>Why are all four needed? Physical addresses are enough only on one link, and different networks use different formats, so a <strong>logical address</strong> gives each host one universal identity across the internetwork. Reaching the right host is still not the end goal: a computer runs many processes at once — say, a file transfer and a web browser — so a <strong>port address</strong> picks out the right process. Finally, people prefer names such as an e-mail address, so applications define their own <strong>application-specific</strong> addresses.</p>
+<p>As a packet travels, the frame's physical source and destination addresses are replaced at every hop, but the logical and port addresses normally stay the same from source to destination.</p>
+
+<h2>Related Topics</h2>
+<p><strong>Related syllabus topics:</strong> <a href="osi-reference-model.html">The OSI Reference Model</a> · <a href="tcp-ip-reference-model.html">The TCP/IP Reference Model</a>.</p>
+
+  </div>
+
+  <div class="topic-nav">
+    <a href="tcp-ip-reference-model.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">The TCP/IP Reference Model</div>
+    </a>
+    <a href="index.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Unit 1 Topic List</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+</script>
+</body>
+</html>
