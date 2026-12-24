@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Microcontrollers and the Cortex-M3 | CHANDRAS EDU</title>
+  <meta name="description" content="Microprocessor versus microcontroller, how Arm licenses cores to chip vendors, the Cortex-M family, and the Cortex-M3 features and block diagram.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-introduction">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Microcontrollers and the Cortex-M3 | CHANDRAS EDU">
+  <meta property="og:description" content="Microprocessor versus microcontroller, how Arm licenses cores to chip vendors, the Cortex-M family, and the Cortex-M3 features and block diagram.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-introduction">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Foundations of Embedded Systems — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Microcontrollers and the Cortex-M3 | CHANDRAS EDU">
+  <meta name="twitter:description" content="Microprocessor versus microcontroller, how Arm licenses cores to chip vendors, the Cortex-M family, and the Cortex-M3 features and block diagram.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Courses", "item": "https://chandrashaker.com/courses/"}, {"@type": "ListItem", "position": 2, "name": "FES", "item": "https://chandrashaker.com/courses/academic/fes/"}, {"@type": "ListItem", "position": 3, "name": "Unit 1", "item": "https://chandrashaker.com/courses/academic/fes/unit1/"}, {"@type": "ListItem", "position": 4, "name": "Microcontrollers and the Cortex-M3"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Microprocessors, Microcontrollers and the ARM Cortex-M3", "description": "Microprocessor versus microcontroller, how Arm licenses cores to chip vendors, the Cortex-M family, and the Cortex-M3 features and block diagram.", "url": "https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-introduction", "image": "https://chandrashaker.com/courses/images/og/fes-v7.png", "learningResourceType": "Lesson", "educationalLevel": "Undergraduate", "about": {"@type": "Thing", "name": "Foundations of Embedded Systems"}, "isPartOf": {"@type": "Course", "name": "Foundations of Embedded Systems", "provider": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}, "publisher": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">FES</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Cortex-M3 Architecture</span><span class="sep">/</span>
+    <span class="cur">Microcontrollers and the Cortex-M3</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">FES › Unit 1: 8086, 8051 and Cortex-M3 › Topic 3</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Microprocessors, Microcontrollers and the ARM Cortex-M3</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 9 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>The 8086 needs separate chips for memory and I/O; the 8051 puts them on one chip but is only 8-bit. Most new embedded designs use 32-bit microcontrollers, and many of them are built around an Arm <strong>Cortex-M</strong> processor. This page places the Cortex-M3 in that picture and opens up its block diagram. In this page, hexadecimal numbers are written with a 0x prefix, as in <code>0x20000000</code>.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>A microprocessor is just the CPU; a microcontroller is a CPU plus memory and peripherals on one chip. Arm designs the Cortex-M3 processor and licenses the design; chip companies such as STMicroelectronics add flash, SRAM and peripherals to make a microcontroller. The Cortex-M3 is a 32-bit processor with a 3-stage pipeline, separate instruction and data buses, and a built-in interrupt controller.</p>
+</div>
+
+<h2>Microprocessor or Microcontroller?</h2>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" role="img" aria-label="Microprocessor system compared with a microcontroller. Left: an 8086 microprocessor chip on a circuit board joined by a system bus to separate RAM, ROM, I/O and timer chips. Right: a single microcontroller chip in which a Cortex-M3 core, flash, SRAM, GPIO and timer blocks share an on-chip bus." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Microprocessor system compared with a microcontroller. Left: an 8086 microprocessor chip on a circuit board joined by a system bus to separate RAM, ROM, I/O and timer chips. Right: a single microcontroller chip in which a Cortex-M3 core, flash, SRAM, GPIO and timer blocks share an on-chip bus.</title><defs><marker id="m32ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m32sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m32ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m32so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="100" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Microprocessor system</text><text x="300" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Microcontroller</text><rect x="12" y="32" width="176" height="200" rx="8" fill="none" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="6 4"/><rect x="50" y="46" width="100" height="36" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="100.0" y="68.2" text-anchor="middle" font-size="12" fill="#1F2937">8086 CPU chip</text><path d="M22,120 L178,120" stroke="#1565C0" stroke-width="3"/><path d="M100,82 L100,120" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m32ak)" marker-start="url(#m32sk)"/><rect x="22" y="150" width="39" height="40" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="41.5" y="173.8" text-anchor="middle" font-size="11" fill="#1F2937">RAM</text><path d="M41.5,120 L41.5,150" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m32ak)" marker-start="url(#m32sk)"/><rect x="61" y="150" width="39" height="40" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="80.5" y="173.8" text-anchor="middle" font-size="11" fill="#1F2937">ROM</text><path d="M80.5,120 L80.5,150" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m32ak)" marker-start="url(#m32sk)"/><rect x="100" y="150" width="39" height="40" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="119.5" y="173.8" text-anchor="middle" font-size="11" fill="#1F2937">I/O</text><path d="M119.5,120 L119.5,150" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m32ak)" marker-start="url(#m32sk)"/><rect x="139" y="150" width="39" height="40" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="158.5" y="173.8" text-anchor="middle" font-size="11" fill="#1F2937">Timer</text><path d="M158.5,120 L158.5,150" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m32ak)" marker-start="url(#m32sk)"/><text x="100" y="214" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">separate chips on a board</text><rect x="212" y="32" width="176" height="200" rx="10" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/><rect x="240" y="46" width="120" height="36" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="300.0" y="68.2" text-anchor="middle" font-size="12" fill="#1F2937">Cortex-M3 core</text><path d="M222,120 L378,120" stroke="#1565C0" stroke-width="3"/><path d="M300,82 L300,120" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m32ak)" marker-start="url(#m32sk)"/><rect x="222" y="150" width="39" height="40" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="241.5" y="173.8" text-anchor="middle" font-size="11" fill="#1F2937">Flash</text><path d="M241.5,120 L241.5,150" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m32ak)" marker-start="url(#m32sk)"/><rect x="261" y="150" width="39" height="40" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="280.5" y="173.8" text-anchor="middle" font-size="11" fill="#1F2937">SRAM</text><path d="M280.5,120 L280.5,150" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m32ak)" marker-start="url(#m32sk)"/><rect x="300" y="150" width="39" height="40" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="319.5" y="173.8" text-anchor="middle" font-size="11" fill="#1F2937">GPIO</text><path d="M319.5,120 L319.5,150" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m32ak)" marker-start="url(#m32sk)"/><rect x="339" y="150" width="39" height="40" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="358.5" y="173.8" text-anchor="middle" font-size="11" fill="#1F2937">Timer</text><path d="M358.5,120 L358.5,150" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m32ak)" marker-start="url(#m32sk)"/><text x="300" y="214" text-anchor="middle" font-size="11" font-weight="normal" fill="#2E7D32">all on one chip</text><text x="200" y="258" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">Bus lines in blue; each box on the left is its own chip.</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">A microprocessor system needs separate chips for memory and I/O; a microcontroller puts them on one chip.</p>
+</div>
+<p>In a <strong>microprocessor</strong> system, the CPU chip needs separate memory and I/O chips on the board. A <strong>microcontroller</strong> holds the processor, program memory, data memory, clock logic, buses and peripherals (I/O, timers, ADC, communication interfaces) on one chip. In a typical microcontroller the processor takes only a small part of the silicon area; memories and peripherals take the rest.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th></th><th>8086</th><th>8051</th><th>Cortex-M3-based MCU</th></tr></thead>
+  <tbody>
+    <tr><td>Type</td><td>Microprocessor</td><td>Microcontroller</td><td>Microcontroller</td></tr>
+    <tr><td>Width</td><td>16-bit</td><td>8-bit</td><td>32-bit</td></tr>
+    <tr><td>Memory and I/O</td><td>All external</td><td>Small, on chip</td><td>On chip; sizes chosen by the chip vendor</td></tr>
+    <tr><td>Who designs the CPU</td><td>Intel</td><td>Intel</td><td>Arm (licensed to the chip vendor)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Arm Designs, Vendors Build</h2>
+<p>Arm does not make microcontrollers. It designs processors and other building blocks and <strong>licenses</strong> these designs — called intellectual property (IP) — to silicon companies. A licensee receives the processor design as Verilog source, adds its own memories, clock system and peripherals, and turns the whole design into a chip. So two Cortex-M3 microcontrollers from different vendors run the same instructions and use the same development tools, but their memory sizes, memory maps, peripherals, clock speeds and pin assignments can differ. For these details you must read the vendor's reference manual and datasheet.</p>
+
+<h2>The Cortex-M Family</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Processor</th><th>Architecture</th><th>Aimed at</th></tr></thead>
+  <tbody>
+    <tr><td>Cortex-M0, Cortex-M0+</td><td>ARMv6-M</td><td>Very small, low-cost, low-power MCUs (about 12K gates minimum)</td></tr>
+    <tr><td>Cortex-M1</td><td>ARMv6-M</td><td>Processors built inside FPGAs</td></tr>
+    <tr><td>Cortex-M3</td><td>ARMv7-M</td><td>Feature-rich, high-performance MCUs (released 2005, chips from 2006)</td></tr>
+    <tr><td>Cortex-M4</td><td>ARMv7-M with DSP extension (ARMv7E-M)</td><td>As M3, plus DSP instructions and an optional floating point unit (2010)</td></tr>
+    <tr><td>Cortex-M7</td><td>ARMv7E-M</td><td>High-end MCUs; announced by Arm in September 2014</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The instruction sets are <strong>upward compatible</strong>: code built for the Cortex-M0 runs on the Cortex-M3, and code built for the Cortex-M3 runs on the Cortex-M4.</p>
+
+<h2>Key Features of the Cortex-M3</h2>
+<ul>
+  <li><strong>32-bit</strong> registers, internal data path and bus interfaces; it also handles 8-bit and 16-bit data efficiently.</li>
+  <li><strong>Three-stage pipeline</strong>: fetch, decode and execute.</li>
+  <li><strong>Harvard bus architecture</strong>: instruction fetches and data accesses can happen at the same time on separate buses, yet there is one <strong>unified 4 GB memory space</strong> (32-bit addresses).</li>
+  <li><strong>Load-store architecture</strong>: data are loaded into registers, processed, then stored back.</li>
+  <li><strong>Thumb instruction set</strong> using <strong>Thumb-2 technology</strong>: 16-bit and 32-bit instructions mixed freely in one state. There is no 32-bit ARM state, so no state switching is needed.</li>
+  <li><strong>NVIC</strong> (Nested Vectored Interrupt Controller): up to 240 interrupt requests and 8 to 256 priority levels, depending on the chip; interrupt latency of only 12 clock cycles when memory has no wait states.</li>
+  <li><strong>SysTick</strong> timer for operating-system ticks, a <strong>shadowed stack pointer</strong>, sleep modes and low-power features.</li>
+  <li>Optional <strong>MPU</strong> (memory protection unit), <strong>bit-band</strong> access to single bits in two memory regions, hardware divide, and debug support over JTAG or Serial Wire.</li>
+</ul>
+
+<h2>Inside the Processor</h2>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Simplified Cortex-M3 processor block diagram. Interrupt requests and NMI enter the NVIC, which sits beside the SysTick timer. The core contains a three-stage pipeline (fetch, decode, execute), the register bank and the memory interface; on a Cortex-M4F a floating point unit is also present. Below the core are the optional memory protection unit and the debug breakpoint and watchpoint units. The memory interface and the debug access port feed an internal bus interconnect, which drives four buses: I-CODE and D-CODE to code memory, the System bus to SRAM and peripherals, and the Private Peripheral Bus to debug parts." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Simplified Cortex-M3 processor block diagram. Interrupt requests and NMI enter the NVIC, which sits beside the SysTick timer. The core contains a three-stage pipeline (fetch, decode, execute), the register bank and the memory interface; on a Cortex-M4F a floating point unit is also present. Below the core are the optional memory protection unit and the debug breakpoint and watchpoint units. The memory interface and the debug access port feed an internal bus interconnect, which drives four buses: I-CODE and D-CODE to code memory, the System bus to SRAM and peripherals, and the Private Peripheral Bus to debug parts.</title><defs><marker id="m31ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m31sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m31ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m31so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="40" y="10" width="352" height="292" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.4"/><text x="216" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Cortex-M3 processor</text><rect x="50" y="44" width="62" height="82" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="81.0" y="89.4" text-anchor="middle" font-size="12.5" fill="#1F2937">NVIC</text><rect x="50" y="138" width="62" height="30" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="81.0" y="157.0" text-anchor="middle" font-size="11.5" fill="#1F2937">SysTick</text><text x="20" y="74" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">IRQs</text><text x="20" y="88" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">NMI</text><path d="M4,96 L50,96" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m31ak)"/><path d="M112,85 L136,85" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m31ak)" marker-start="url(#m31sk)"/><rect x="136" y="40" width="248" height="140" rx="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.6"/><text x="240" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Core</text><rect x="146" y="66" width="58" height="30" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="175.0" y="85.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Fetch</text><rect x="204" y="66" width="58" height="30" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="233.0" y="85.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Decode</text><rect x="262" y="66" width="58" height="30" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="291.0" y="85.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Execute</text><text x="233" y="110" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">3-stage pipeline</text><rect x="146" y="116" width="174" height="24" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="233.0" y="132.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Register bank</text><rect x="146" y="148" width="174" height="24" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="233.0" y="164.0" text-anchor="middle" font-size="11.5" fill="#1F2937">Memory interface</text><rect x="328" y="66" width="50" height="74" rx="4" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="4 3"/><text x="353" y="92" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">FPU</text><text x="353" y="106" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">(M4F</text><text x="353" y="120" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">only)</text><rect x="136" y="194" width="88" height="40" rx="4" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="4 3"/><text x="180" y="211" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">MPU</text><text x="180" y="226" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">(optional)</text><rect x="284" y="194" width="100" height="40" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="334.0" y="211.0" text-anchor="middle" font-size="11" fill="#1F2937">Breakpoint and</text><text x="334.0" y="224.7" text-anchor="middle" font-size="11" fill="#1F2937">watchpoint units</text><path d="M250,172 L250,248" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m31ak)"/><rect x="136" y="248" width="248" height="30" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="260.0" y="267.2" text-anchor="middle" font-size="12" fill="#1F2937">Internal bus interconnect</text><text x="8" y="240" text-anchor="start" font-size="11" font-weight="normal" fill="#1F2937">Debug port</text><text x="8" y="254" text-anchor="start" font-size="11" font-weight="normal" fill="#1F2937">(JTAG/SWD)</text><path d="M4,263 L136,263" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m31ak)"/><path d="M160,278 L160,330" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m31ak)"/><text x="160" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2937">I-CODE</text><path d="M220,278 L220,330" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m31ak)"/><text x="220" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2937">D-CODE</text><path d="M290,278 L290,330" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m31ak)"/><text x="290" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2937">System</text><path d="M360,278 L360,330" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m31ak)"/><text x="360" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2937">PPB</text><text x="190" y="366" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">to code memory</text><text x="190" y="380" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">(e.g. flash)</text><text x="292" y="366" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">to SRAM and</text><text x="292" y="380" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">peripherals</text><text x="362" y="366" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">to debug</text><text x="362" y="380" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">parts</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Simplified block diagram of the Cortex-M3 processor (trace units and wake-up interrupt controller not shown). Adapted from J. Yiu, <em>The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors</em>, 3rd ed., Fig. 3.3.</p>
+</div>
+<p>The <strong>core</strong> contains the pipeline, the register bank and the memory interface. Beside it sit the <strong>NVIC</strong>, which takes interrupt requests and the NMI, and the <strong>SysTick</strong> timer. Below are the optional MPU and the debug units. An <strong>internal bus interconnect</strong> routes transfers from the core and from the debugger to four bus interfaces:</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Bus</th><th>Used for</th><th>Address range</th></tr></thead>
+  <tbody>
+    <tr><td>I-CODE</td><td>Instruction and vector fetches</td><td>0x00000000–0x1FFFFFFF</td></tr>
+    <tr><td>D-CODE</td><td>Data and debugger accesses to program memory</td><td>0x00000000–0x1FFFFFFF</td></tr>
+    <tr><td>System</td><td>SRAM and peripherals</td><td>0x20000000–0xFFFFFFFF (except PPB)</td></tr>
+    <tr><td>PPB</td><td>Private peripheral bus for debug components</td><td>0xE0040000–0xE00FFFFF</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The I-CODE, D-CODE and System buses use the AMBA AHB-Lite protocol, which is pipelined; the PPB uses AMBA APB. The processor itself contains <strong>no memory</strong>: the chip vendor connects flash, SRAM and peripherals to these buses. Many parts are configurable by the vendor, such as the number of interrupts, the number of priority levels, the MPU and the debug features.</p>
+
+<div class="box box-eg">
+  <p><strong>On the STM32F411 (Cortex-M4F)</strong></p>
+  <p>The microcontroller used in this course is the STM32F411CEU6. Its processor is an Arm Cortex-M4 with FPU (a "Cortex-M4F"), running at up to 100 MHz, with 512 Kbytes of flash and 128 Kbytes of SRAM. Its programmer's model, NVIC and buses are the same as the Cortex-M3 taught here; the Cortex-M4 adds DSP instructions and a single-precision floating point unit. Last checked: December 2026.</p>
+</div>
+
+<div class="box box-eg">
+  <p><strong>Sources and dates</strong></p>
+  <ul>
+    <li>STMicroelectronics, STM32F411CE product page, st.com — core, flash, SRAM and maximum frequency. Last checked: December 2026.</li>
+    <li>STMicroelectronics, STM32F411xC/xE datasheet, DS10314 Rev 8 (January 2024). Last checked: December 2026.</li>
+    <li>Arm, "ARM Supercharges MCU Market with High Performance Cortex-M7 Processor", press release, 24 September 2014. Last checked: December 2026.</li>
+  </ul>
+</div>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>Microprocessor = CPU only; microcontroller = CPU + memory + peripherals on one chip.</li>
+    <li>Arm licenses the Cortex-M3 design; vendors build the microcontroller around it.</li>
+    <li>Cortex-M3: 32-bit, ARMv7-M, 3-stage pipeline, Harvard buses with one 4 GB address space.</li>
+    <li>Thumb-2 mixes 16-bit and 32-bit instructions in one state.</li>
+    <li>The STM32F411 uses a Cortex-M4F: the same model as the M3, plus DSP and FPU.</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="8051-architecture.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">8051 Microcontroller Architecture</div>
+    </a>
+    <a href="cortex-m3-programming-model.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Cortex-M3 Programming Model</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'fes';
+  const TOPIC_ID  = 'cortex-m3-introduction';
+  const QUIZ = [
+    { q:"What is the main difference between a microprocessor and a microcontroller?", options:["A microprocessor is always 32-bit","A microcontroller has memory and peripherals on the same chip as the processor","A microcontroller cannot run programs from flash","A microprocessor has no registers"], answer:1, explanation:"A microcontroller integrates processor, memory and peripherals; a microprocessor system uses separate chips." },
+    { q:"Who makes a Cortex-M3 microcontroller chip?", options:["Arm, which also adds the peripherals","Only Intel","A silicon vendor that licenses the processor design from Arm","The compiler company"], answer:2, explanation:"Arm licenses the processor design (IP); vendors add memories and peripherals and make the chip." },
+    { q:"What does Thumb-2 technology allow on the Cortex-M3?", options:["16-bit and 32-bit instructions mixed in one state","Switching to 32-bit ARM state for speed","Only 16-bit instructions","64-bit instructions"], answer:0, explanation:"Thumb-2 mixes 16-bit and 32-bit Thumb instructions; the Cortex-M3 has no ARM state." },
+    { q:"What does the Harvard bus architecture of the Cortex-M3 give?", options:["Two separate 4 GB memory spaces","An instruction fetch and a data access at the same time","A 64-bit data bus","No need for a memory map"], answer:1, explanation:"Separate buses allow simultaneous instruction and data accesses, within one unified 4 GB address space." },
+    { q:"The STM32F411 uses which processor?", options:["Cortex-M3","Cortex-M0+","Cortex-M7","Cortex-M4 with FPU"], answer:3, explanation:"The STM32F411 is based on the Arm Cortex-M4 with FPU: the M3 programmer's model plus DSP and floating point." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

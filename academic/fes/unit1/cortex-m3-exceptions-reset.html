@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Cortex-M3 Exceptions, Interrupts and Reset | CHANDRAS EDU</title>
+  <meta name="description" content="Cortex-M3 exceptions and interrupts: exception numbers, the NVIC, the vector table at address 0, fault handling and the reset fetch of MSP and reset vector.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-exceptions-reset">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Cortex-M3 Exceptions, Interrupts and Reset | CHANDRAS EDU">
+  <meta property="og:description" content="Cortex-M3 exceptions and interrupts: exception numbers, the NVIC, the vector table at address 0, fault handling and the reset fetch of MSP and reset vector.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-exceptions-reset">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Foundations of Embedded Systems — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cortex-M3 Exceptions, Interrupts and Reset | CHANDRAS EDU">
+  <meta name="twitter:description" content="Cortex-M3 exceptions and interrupts: exception numbers, the NVIC, the vector table at address 0, fault handling and the reset fetch of MSP and reset vector.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Courses", "item": "https://chandrashaker.com/courses/"}, {"@type": "ListItem", "position": 2, "name": "FES", "item": "https://chandrashaker.com/courses/academic/fes/"}, {"@type": "ListItem", "position": 3, "name": "Unit 1", "item": "https://chandrashaker.com/courses/academic/fes/unit1/"}, {"@type": "ListItem", "position": 4, "name": "Exceptions, Interrupts and Reset"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cortex-M3 Exceptions, Interrupts and Reset Sequence", "description": "Cortex-M3 exceptions and interrupts: exception numbers, the NVIC, the vector table at address 0, fault handling and the reset fetch of MSP and reset vector.", "url": "https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-exceptions-reset", "image": "https://chandrashaker.com/courses/images/og/fes-v7.png", "learningResourceType": "Lesson", "educationalLevel": "Undergraduate", "about": {"@type": "Thing", "name": "Foundations of Embedded Systems"}, "isPartOf": {"@type": "Course", "name": "Foundations of Embedded Systems", "provider": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}, "publisher": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">FES</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Exceptions and Instruction Set</span><span class="sep">/</span>
+    <span class="cur">Exceptions, Interrupts and Reset</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">FES › Unit 1: 8086, 8051 and Cortex-M3 › Topic 5</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Cortex-M3 Exceptions, Interrupts and Reset Sequence</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 12 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>Embedded programs must react quickly to events: a byte arriving on a serial port, a timer running out, a fault in the program. The Cortex-M3 handles all of these through one mechanism, the <strong>exception</strong>. This page introduces exceptions and interrupts, the vector table, and what the processor does in the first few clock cycles after reset. Interrupt details follow in Units 2 and 3. Hexadecimal numbers are written with a 0x prefix, as in <code>0x00000004</code>.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>An exception is an event that makes the processor pause its current work, run a special function called a handler, and then carry on. Interrupts from peripherals are one kind of exception. The processor finds each handler's address in a table at the start of memory. At reset it reads the first two words of that table: the starting stack pointer and the address of the reset handler.</p>
+</div>
+
+<h2>What Is an Exception?</h2>
+<p>An <strong>exception</strong> is an event that changes the normal program flow. The processor suspends the current task, runs the <strong>exception handler</strong>, and then resumes the task. Interrupts are one type of exception; their handlers are called interrupt service routines (ISRs). The sources are:</p>
+<ul>
+  <li><strong>Interrupt requests (IRQs)</strong> from on-chip peripherals or external pins;</li>
+  <li>the <strong>non-maskable interrupt (NMI)</strong>, for example from a watchdog timer or brown-out detector;</li>
+  <li>the <strong>SysTick</strong> timer inside the processor;</li>
+  <li>the processor itself: <strong>faults</strong> (error conditions) and <strong>software-triggered exceptions</strong> used by operating systems (SVC, PendSV).</li>
+</ul>
+
+<h2>System Exceptions and Interrupts</h2>
+<p>Every exception has an <strong>exception number</strong>. Numbers 1 to 15 are <strong>system exceptions</strong>; numbers 16 and above are <strong>interrupts</strong>. A smaller priority number means a higher priority.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Exception number</th><th>CMSIS IRQ number</th><th>Type</th><th>Priority</th><th>Cause</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>—</td><td>Reset</td><td>−3 (highest)</td><td>Reset</td></tr>
+    <tr><td>2</td><td>−14</td><td>NMI</td><td>−2</td><td>Non-maskable interrupt</td></tr>
+    <tr><td>3</td><td>−13</td><td>HardFault</td><td>−1</td><td>Any fault whose own handler cannot run</td></tr>
+    <tr><td>4</td><td>−12</td><td>MemManage</td><td>Settable</td><td>MPU violation or invalid access</td></tr>
+    <tr><td>5</td><td>−11</td><td>BusFault</td><td>Settable</td><td>Error response from the bus</td></tr>
+    <tr><td>6</td><td>−10</td><td>UsageFault</td><td>Settable</td><td>Invalid instruction or state change</td></tr>
+    <tr><td>7–10</td><td>—</td><td>Reserved</td><td>—</td><td>—</td></tr>
+    <tr><td>11</td><td>−5</td><td>SVC</td><td>Settable</td><td>Supervisor call (SVC instruction)</td></tr>
+    <tr><td>12</td><td>−4</td><td>Debug monitor</td><td>Settable</td><td>Software-based debug</td></tr>
+    <tr><td>13</td><td>—</td><td>Reserved</td><td>—</td><td>—</td></tr>
+    <tr><td>14</td><td>−2</td><td>PendSV</td><td>Settable</td><td>Pendable request for system service</td></tr>
+    <tr><td>15</td><td>−1</td><td>SysTick</td><td>Settable</td><td>System tick timer</td></tr>
+    <tr><td>16–255</td><td>0–239</td><td>IRQ</td><td>Settable</td><td>Interrupt inputs IRQ #0 to #239</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The NVIC can support up to 240 interrupt inputs, but chips usually implement far fewer, typically 16 to 100. Note the two numbering schemes: the exception number (used by the hardware, e.g. in IPSR) and the CMSIS IRQ number (used in C code), which starts at 0 for the first interrupt and is negative for system exceptions. <strong>Reset</strong> is special: its handler runs in Thread mode, not Handler mode.</p>
+
+<h2>The NVIC in One Paragraph</h2>
+<p>The <strong>Nested Vectored Interrupt Controller (NVIC)</strong> is part of the processor, and its registers sit in the System Control Space of the memory map. It lets software enable or disable each interrupt, set or clear its pending status and give it a priority. If a new exception has a higher priority than the one running, the current work is suspended (<strong>preemption</strong>, or nesting) and resumed later automatically. Entry is <strong>vectored</strong>: the hardware fetches the handler address itself, so the response is quick — 12 clock cycles on the Cortex-M3 when memory has no wait states. Configuration of the NVIC is covered in Unit 3.</p>
+
+<h2>The Vector Table</h2>
+<p>The <strong>vector table</strong> is an array of 32-bit words in memory. Word 0 holds the initial MSP value; each later word holds the starting address (the <strong>vector</strong>) of one exception handler. After reset the Vector Table Offset Register (VTOR) is 0, so the table starts at address 0x00000000; software can move it later by changing VTOR.</p>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 460" role="img" aria-label="Start of the Cortex-M3 vector table at address 0. Offset 0x00 holds the initial main stack pointer value. Each later word holds the start address of a handler: offset 0x04 reset (exception 1), 0x08 NMI, 0x0C HardFault, 0x10 MemManage, 0x14 bus fault, 0x18 usage fault, 0x1C to 0x28 reserved, 0x2C SVC, 0x30 debug monitor, 0x34 reserved, 0x38 PendSV, 0x3C SysTick, then 0x40 IRQ 0, 0x44 IRQ 1 and so on. The offset is four times the exception number." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Start of the Cortex-M3 vector table at address 0. Offset 0x00 holds the initial main stack pointer value. Each later word holds the start address of a handler: offset 0x04 reset (exception 1), 0x08 NMI, 0x0C HardFault, 0x10 MemManage, 0x14 bus fault, 0x18 usage fault, 0x1C to 0x28 reserved, 0x2C SVC, 0x30 debug monitor, 0x34 reserved, 0x38 PendSV, 0x3C SysTick, then 0x40 IRQ 0, 0x44 IRQ 1 and so on. The offset is four times the exception number.</title><defs><marker id="m51ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m51sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m51ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m51so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="40" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Exc. no.</text><text x="130" y="24" text-anchor="end" font-size="11.5" font-weight="600" fill="#1F2937">Offset</text><text x="255" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2937">Word stored (vector)</text><rect x="140" y="416" width="230" height="24" rx="0" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="255.0" y="432.2" text-anchor="middle" font-size="12" fill="#1F2937">Initial MSP value</text><text x="40" y="432" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">—</text><text x="130" y="432" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x00</text><rect x="140" y="392" width="230" height="24" rx="0" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="255.0" y="408.2" text-anchor="middle" font-size="12" fill="#1F2937">Reset</text><text x="40" y="408" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">1</text><text x="130" y="408" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x04</text><rect x="140" y="368" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="384.2" text-anchor="middle" font-size="12" fill="#1F2937">NMI</text><text x="40" y="384" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">2</text><text x="130" y="384" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x08</text><rect x="140" y="344" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="360.2" text-anchor="middle" font-size="12" fill="#1F2937">HardFault</text><text x="40" y="360" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">3</text><text x="130" y="360" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x0C</text><rect x="140" y="320" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="336.2" text-anchor="middle" font-size="12" fill="#1F2937">MemManage fault</text><text x="40" y="336" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">4</text><text x="130" y="336" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x10</text><rect x="140" y="296" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="312.2" text-anchor="middle" font-size="12" fill="#1F2937">Bus fault</text><text x="40" y="312" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">5</text><text x="130" y="312" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x14</text><rect x="140" y="272" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="288.2" text-anchor="middle" font-size="12" fill="#1F2937">Usage fault</text><text x="40" y="288" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">6</text><text x="130" y="288" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x18</text><rect x="140" y="248" width="230" height="24" rx="0" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/><text x="255.0" y="264.2" text-anchor="middle" font-size="12" fill="#6B7280">Reserved</text><text x="40" y="264" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">7–10</text><text x="130" y="264" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x1C–0x28</text><rect x="140" y="224" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="240.2" text-anchor="middle" font-size="12" fill="#1F2937">SVC</text><text x="40" y="240" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">11</text><text x="130" y="240" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x2C</text><rect x="140" y="200" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="216.2" text-anchor="middle" font-size="12" fill="#1F2937">Debug monitor</text><text x="40" y="216" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">12</text><text x="130" y="216" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x30</text><rect x="140" y="176" width="230" height="24" rx="0" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/><text x="255.0" y="192.2" text-anchor="middle" font-size="12" fill="#6B7280">Reserved</text><text x="40" y="192" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">13</text><text x="130" y="192" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x34</text><rect x="140" y="152" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="168.2" text-anchor="middle" font-size="12" fill="#1F2937">PendSV</text><text x="40" y="168" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">14</text><text x="130" y="168" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x38</text><rect x="140" y="128" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="144.2" text-anchor="middle" font-size="12" fill="#1F2937">SysTick</text><text x="40" y="144" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">15</text><text x="130" y="144" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x3C</text><rect x="140" y="104" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="120.2" text-anchor="middle" font-size="12" fill="#1F2937">IRQ #0</text><text x="40" y="120" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">16</text><text x="130" y="120" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x40</text><rect x="140" y="80" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="96.2" text-anchor="middle" font-size="12" fill="#1F2937">IRQ #1</text><text x="40" y="96" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">17</text><text x="130" y="96" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x44</text><rect x="140" y="56" width="230" height="24" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="255.0" y="72.2" text-anchor="middle" font-size="12" fill="#1F2937">IRQ #2 and up</text><text x="40" y="72" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">18 …</text><text x="130" y="72" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">0x48 …</text><text x="255" y="458" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">lowest address (0x00000000)</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">The start of the vector table after reset (offsets from address 0x00000000). Adapted from J. Yiu, <em>The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors</em>, 3rd ed., Fig. 4.26.</p>
+</div>
+<p>The vector for exception number <em>n</em> sits at offset <strong>4 × <em>n</em></strong>. Because the Cortex-M3 runs only Thumb code, <strong>bit 0 of every vector must be 1</strong>.</p>
+<div class="box box-eg">
+  <p><strong>Example — finding a vector.</strong> IRQ #5 is exception number 16 + 5 = 21. Its vector is at offset 4 × 21 = 84 = <strong>0x54</strong>. If its handler code starts at 0x00000320, the word stored there must be 0x00000321.</p>
+</div>
+
+<h2>Fault Handling in One Paragraph</h2>
+<p>Fault exceptions are raised when the processor detects an error, such as an undefined instruction or a bus error on a memory access. <strong>HardFault</strong> is always enabled. MemManage, BusFault and UsageFault are disabled by default, so all fault events go to HardFault until software enables the separate handlers. Fault status registers record the cause, which helps both recovery code and debugging. Faults are studied in Unit 2.</p>
+
+<h2>The Reset Sequence</h2>
+<p>A Cortex-M microcontroller can have a <strong>power-on reset</strong> (everything), a <strong>system reset</strong> (processor and peripherals, but not the debug logic) and a <strong>processor reset</strong> (processor only). After any reset, before running any instruction, the processor reads the <strong>first two words</strong> of memory:</p>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 356" role="img" aria-label="Cortex-M3 reset sequence in time order. After reset the processor reads the word at address 0x00000000 and loads it into the main stack pointer MSP. It then reads the word at 0x00000004, the reset vector, and loads it into the program counter, using bit 0 equal to 1 only to mark Thumb state. It then fetches the first instruction of the reset handler, followed by normal instruction fetches." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Cortex-M3 reset sequence in time order. After reset the processor reads the word at address 0x00000000 and loads it into the main stack pointer MSP. It then reads the word at 0x00000004, the reset vector, and loads it into the program counter, using bit 0 equal to 1 only to mark Thumb state. It then fetches the first instruction of the reset handler, followed by normal instruction fetches.</title><defs><marker id="m52ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m52sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m52ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m52so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="115.0" y="12.0" width="150" height="36" rx="18.0" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="190.0" y="34.4" text-anchor="middle" font-size="12.5" fill="#1F2937">Reset released</text><path d="M190,48 L190,78" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m52ak)"/><rect x="80" y="78" width="220" height="46" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="190.0" y="97.7" text-anchor="middle" font-size="12" fill="#1F2937">Read word at 0x00000000</text><text x="190.0" y="112.7" text-anchor="middle" font-size="12" fill="#1F2937">→ MSP (initial stack top)</text><path d="M190,124 L190,148" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m52ak)"/><rect x="80" y="148" width="220" height="46" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="190.0" y="167.7" text-anchor="middle" font-size="12" fill="#1F2937">Read word at 0x00000004</text><text x="190.0" y="182.7" text-anchor="middle" font-size="12" fill="#1F2937">→ PC (reset vector, LSB = 1)</text><path d="M190,194 L190,218" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m52ak)"/><rect x="80" y="218" width="220" height="46" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="190.0" y="237.7" text-anchor="middle" font-size="12" fill="#1F2937">Fetch first instruction</text><text x="190.0" y="252.7" text-anchor="middle" font-size="12" fill="#1F2937">of the reset handler</text><path d="M190,264 L190,288" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m52ak)"/><rect x="80" y="288" width="220" height="46" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="190.0" y="307.7" text-anchor="middle" font-size="12" fill="#1F2937">Normal fetch and</text><text x="190.0" y="322.7" text-anchor="middle" font-size="12" fill="#1F2937">execution continue</text><path d="M36,78 L36,322" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m52ak)"/><text x="24" y="342" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">time</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">The reset sequence of a Cortex-M3. Adapted from J. Yiu, <em>The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors</em>, 3rd ed., Fig. 4.30.</p>
+</div>
+<ol>
+  <li>The word at <strong>0x00000000</strong> goes into the <strong>MSP</strong>. The stack is needed early because an NMI or HardFault could happen just after reset.</li>
+  <li>The word at <strong>0x00000004</strong>, the <strong>reset vector</strong>, goes into the <strong>PC</strong>. Its bit 0 is 1 to mark Thumb state; the handler code itself starts at the even address.</li>
+  <li>The processor fetches the first instruction of the reset handler and runs normally.</li>
+</ol>
+<p>The stack is <strong>full descending</strong>: SP is decremented before each store. So the initial MSP should be the address <em>just after</em> the top of the stack area. For a stack at 0x20007C00–0x20007FFF, the initial MSP is 0x20008000. This differs from older ARM processors, which start running code at address 0 and must set up their stack pointers in software.</p>
+
+<h2>Worked Example: Reset on the STM32F411</h2>
+<p>The STM32F411 has 128 Kbytes of SRAM starting at 0x20000000. If the stack is placed at the very top of SRAM:</p>
+<p style="text-align:center">top = 0x20000000 + 128 × 1024 = 0x20000000 + 0x00020000 = <strong>0x20020000</strong></p>
+<p>So the first word of the vector table is 0x20020000. The first PUSH writes its word at 0x20020000 − 4 = 0x2001FFFC, the last word inside SRAM. With the BOOT0 pin at 0, the chip boots from main flash: flash at 0x08000000 is also visible (aliased) at 0x00000000, so the processor's reads of 0x00000000 and 0x00000004 actually return the first two words stored in flash.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Read at</th><th>Physically from</th><th>Example value</th><th>Loaded into</th></tr></thead>
+  <tbody>
+    <tr><td>0x00000000</td><td>flash 0x08000000</td><td>0x20020000</td><td>MSP</td></tr>
+    <tr><td>0x00000004</td><td>flash 0x08000004</td><td>0x08000269 (handler at 0x08000268)</td><td>PC</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The handler address 0x08000268 is only an example; the linker decides it for each program.</p>
+
+<div class="box box-eg">
+  <p><strong>On the STM32F411 (Cortex-M4F)</strong></p>
+  <ul>
+    <li>The exception numbers, vector table layout and reset sequence are the same as on the Cortex-M3; ST adds its own list of peripheral interrupts from IRQ #0 upward.</li>
+    <li>The FPU is disabled at reset, so the reset handler (start-up code) enables it before C code uses floating point.</li>
+    <li>When an exception interrupts code that has used the FPU, the processor can also save floating point registers on the stack; this is covered in Unit 3.</li>
+  </ul>
+</div>
+
+<div class="box box-eg">
+  <p><strong>Sources and dates</strong></p>
+  <ul>
+    <li>STMicroelectronics, RM0383 Rev 4, STM32F411xC/E reference manual — embedded SRAM size and address, boot modes and flash aliasing. Last checked: December 2026.</li>
+  </ul>
+</div>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>Exceptions 1–15 are system exceptions; interrupts start at exception number 16 (IRQ #0).</li>
+    <li>Reset, NMI and HardFault have fixed priorities −3, −2 and −1; the rest are settable.</li>
+    <li>The vector table starts at 0x00000000 after reset; vector <em>n</em> is at 4 × <em>n</em>, with bit 0 = 1.</li>
+    <li>At reset: word at 0x00000000 → MSP, word at 0x00000004 → PC.</li>
+    <li>Initial MSP = first address after the top of the stack, e.g. 0x20020000 on the STM32F411.</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="cortex-m3-programming-model.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Cortex-M3 Programming Model</div>
+    </a>
+    <a href="cortex-m3-instruction-set-ual.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Cortex-M3 Instruction Set and UAL</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'fes';
+  const TOPIC_ID  = 'cortex-m3-exceptions-reset';
+  const QUIZ = [
+    { q:"After reset, which two words does a Cortex-M3 read first, and what does it do with them?", options:["0x00000000 into PC, 0x00000004 into MSP","0x00000000 into MSP, 0x00000004 into PC","0xFFFFFFF0 into PC only","0x00000004 into LR, 0x00000008 into PC"], answer:1, explanation:"The word at address 0 is the initial MSP value; the word at address 4 is the reset vector, loaded into PC." },
+    { q:"Why must bit 0 of every vector in the table be 1?", options:["To mark the handler as Thumb code","To give the handler high priority","To enable the interrupt","To select the PSP"], answer:0, explanation:"The Cortex-M3 runs only Thumb code; bit 0 = 1 marks Thumb state. The handler itself starts at the even address." },
+    { q:"What is the exception number of IRQ #0?", options:["0","1","15","16"], answer:3, explanation:"Exceptions 1–15 are system exceptions, so IRQ #0 is exception 16 (vector offset 0x40)." },
+    { q:"A chip has 64 Kbytes of SRAM starting at 0x20000000 and the stack is at the top of SRAM. What should the initial MSP be?", options:["0x2000FFFF","0x20010000","0x2000FFFC","0x20040000"], answer:1, explanation:"0x20000000 + 64 × 1024 = 0x20000000 + 0x10000 = 0x20010000; the stack is full descending, so the first push goes to 0x2000FFFC." },
+    { q:"Which job belongs to the NVIC?", options:["Fetching instructions from flash","Translating virtual addresses","Enabling, prioritising and nesting interrupts","Holding the program counter"], answer:2, explanation:"The NVIC enables or disables interrupts, handles pending status and priorities, and supports nesting and vectored entry." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

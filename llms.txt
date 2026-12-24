@@ -23,6 +23,8 @@ Chandras EDU offers two course tracks: Academic engineering subjects for B.Tech 
 - [PAIML Unit 1 — AI and Search Strategies](https://chandrashaker.com/courses/academic/paiml/unit1/): What is AI, foundations and subareas of AI, intelligent agents and environments, problem formulation and search basics, breadth-first and uniform-cost search.
 - [Computer Communications and Networks](https://chandrashaker.com/courses/academic/ccn/): Free computer networks course; Unit 1 so far covers uses of networks, network hardware and software, and the OSI and TCP/IP models, with diagrams and quizzes.
 - [CCN Unit 1: Introduction and Physical Layer](https://chandrashaker.com/courses/academic/ccn/unit1/): Uses of computer networks, network hardware, protocol layers, services and primitives, OSI and TCP/IP models.
+- [Foundations of Embedded Systems](https://chandrashaker.com/courses/academic/fes/): Free embedded systems course; Unit 1 covers 8086 and 8051 architecture and the ARM Cortex-M3 programming model, exceptions, reset and instruction set, with diagrams and quizzes.
+- [FES Unit 1: 8086, 8051 and Cortex-M3](https://chandrashaker.com/courses/academic/fes/unit1/): 8086 and 8051 architecture, microprocessors vs microcontrollers, Cortex-M3 registers, modes, exceptions, reset sequence and assembly.
 
 ## Professional
 

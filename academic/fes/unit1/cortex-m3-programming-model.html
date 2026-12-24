@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Cortex-M3 Registers and Operation Modes | CHANDRAS EDU</title>
+  <meta name="description" content="The Cortex-M3 programmer&#x27;s model: registers R0–R15, MSP and PSP, xPSR, PRIMASK, FAULTMASK, BASEPRI, CONTROL, the N Z C V Q flags, Thread and Handler modes.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-programming-model">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Cortex-M3 Registers and Operation Modes | CHANDRAS EDU">
+  <meta property="og:description" content="The Cortex-M3 programmer&#x27;s model: registers R0–R15, MSP and PSP, xPSR, PRIMASK, FAULTMASK, BASEPRI, CONTROL, the N Z C V Q flags, Thread and Handler modes.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-programming-model">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Foundations of Embedded Systems — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cortex-M3 Registers and Operation Modes | CHANDRAS EDU">
+  <meta name="twitter:description" content="The Cortex-M3 programmer&#x27;s model: registers R0–R15, MSP and PSP, xPSR, PRIMASK, FAULTMASK, BASEPRI, CONTROL, the N Z C V Q flags, Thread and Handler modes.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Courses", "item": "https://chandrashaker.com/courses/"}, {"@type": "ListItem", "position": 2, "name": "FES", "item": "https://chandrashaker.com/courses/academic/fes/"}, {"@type": "ListItem", "position": 3, "name": "Unit 1", "item": "https://chandrashaker.com/courses/academic/fes/unit1/"}, {"@type": "ListItem", "position": 4, "name": "Cortex-M3 Programming Model"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cortex-M3 Programming Model: Registers and Operation Modes", "description": "The Cortex-M3 programmer's model: registers R0–R15, MSP and PSP, xPSR, PRIMASK, FAULTMASK, BASEPRI, CONTROL, the N Z C V Q flags, Thread and Handler modes.", "url": "https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-programming-model", "image": "https://chandrashaker.com/courses/images/og/fes-v7.png", "learningResourceType": "Lesson", "educationalLevel": "Undergraduate", "about": {"@type": "Thing", "name": "Foundations of Embedded Systems"}, "isPartOf": {"@type": "Course", "name": "Foundations of Embedded Systems", "provider": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}, "publisher": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">FES</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Cortex-M3 Architecture</span><span class="sep">/</span>
+    <span class="cur">Cortex-M3 Programming Model</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">FES › Unit 1: 8086, 8051 and Cortex-M3 › Topic 4</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Cortex-M3 Programming Model: Registers and Operation Modes</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 12 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>A <strong>programmer's model</strong> is what software can see of a processor: its registers, its modes and the flags it sets. This page covers the Cortex-M3 register bank, its special registers, how the flags behave, and the modes and access levels the processor runs in. Hexadecimal numbers are written with a 0x prefix, as in <code>0x20000000</code>.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>The Cortex-M3 has sixteen 32-bit registers: R0–R12 for data, R13 as the stack pointer, R14 to hold return addresses and R15 as the program counter. A few special registers hold the flags, the interrupt masks and a CONTROL register. The processor runs normal code in Thread mode and exception handlers in Handler mode, and code can be privileged or unprivileged.</p>
+</div>
+
+<h2>The Register Bank</h2>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 400" role="img" aria-label="Cortex-M3 register bank of sixteen 32-bit registers. R0 to R7 are the low registers and R8 to R12 the high registers; together R0 to R12 are general purpose. R13 is the stack pointer, banked as the main stack pointer MSP and the process stack pointer PSP. R14 is the link register LR and R15 is the program counter PC." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Cortex-M3 register bank of sixteen 32-bit registers. R0 to R7 are the low registers and R8 to R12 the high registers; together R0 to R12 are general purpose. R13 is the stack pointer, banked as the main stack pointer MSP and the process stack pointer PSP. R14 is the link register LR and R15 is the program counter PC.</title><defs><marker id="m41ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m41sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m41ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m41so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="110" y="20" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="35.2" text-anchor="middle" font-size="12" fill="#1F2937">R0</text><rect x="110" y="42" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="57.2" text-anchor="middle" font-size="12" fill="#1F2937">R1</text><rect x="110" y="64" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="79.2" text-anchor="middle" font-size="12" fill="#1F2937">R2</text><rect x="110" y="86" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="101.2" text-anchor="middle" font-size="12" fill="#1F2937">R3</text><rect x="110" y="108" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="123.2" text-anchor="middle" font-size="12" fill="#1F2937">R4</text><rect x="110" y="130" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="145.2" text-anchor="middle" font-size="12" fill="#1F2937">R5</text><rect x="110" y="152" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="167.2" text-anchor="middle" font-size="12" fill="#1F2937">R6</text><rect x="110" y="174" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="189.2" text-anchor="middle" font-size="12" fill="#1F2937">R7</text><rect x="110" y="196" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="211.2" text-anchor="middle" font-size="12" fill="#1F2937">R8</text><rect x="110" y="218" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="233.2" text-anchor="middle" font-size="12" fill="#1F2937">R9</text><rect x="110" y="240" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="255.2" text-anchor="middle" font-size="12" fill="#1F2937">R10</text><rect x="110" y="262" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="277.2" text-anchor="middle" font-size="12" fill="#1F2937">R11</text><rect x="110" y="284" width="140" height="22" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="180.0" y="299.2" text-anchor="middle" font-size="12" fill="#1F2937">R12</text><rect x="110" y="306" width="140" height="22" rx="0" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="180.0" y="321.2" text-anchor="middle" font-size="12" fill="#1F2937">R13 (SP)</text><rect x="110" y="328" width="140" height="22" rx="0" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="180.0" y="343.2" text-anchor="middle" font-size="12" fill="#1F2937">R14 (LR)</text><rect x="110" y="350" width="140" height="22" rx="0" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="180.0" y="365.2" text-anchor="middle" font-size="12" fill="#1F2937">R15 (PC)</text><path d="M256,22 L262,22 L262,194 L256,194" fill="none" stroke="#6B7280" stroke-width="1.3"/><text x="270" y="105" text-anchor="start" font-size="11.5" font-weight="normal" fill="#1F2937">Low registers</text><text x="270" y="120" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">(most 16-bit</text><text x="270" y="134" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">instructions)</text><path d="M256,198 L262,198 L262,304 L256,304" fill="none" stroke="#6B7280" stroke-width="1.3"/><text x="270" y="255.0" text-anchor="start" font-size="11.5" font-weight="normal" fill="#1F2937">High registers</text><path d="M104,22 L98,22 L98,304 L104,304" fill="none" stroke="#6B7280" stroke-width="1.3"/><text x="92" y="160.0" text-anchor="end" font-size="11.5" font-weight="normal" fill="#1F2937">General</text><text x="92" y="175.0" text-anchor="end" font-size="11.5" font-weight="normal" fill="#1F2937">purpose</text><text x="262" y="321" text-anchor="start" font-size="11.5" font-weight="normal" fill="#E07A00">MSP or PSP (banked)</text><text x="262" y="343" text-anchor="start" font-size="11.5" font-weight="normal" fill="#E07A00">return address</text><text x="262" y="365" text-anchor="start" font-size="11.5" font-weight="normal" fill="#E07A00">instruction address</text><path d="M104,308 L98,308 L98,370 L104,370" fill="none" stroke="#6B7280" stroke-width="1.3"/><text x="92" y="343.0" text-anchor="end" font-size="11.5" font-weight="normal" fill="#1F2937">Special uses</text><text x="180.0" y="396" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">All registers are 32 bits wide</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">The Cortex-M3 register bank. Adapted from J. Yiu, <em>The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors</em>, 3rd ed., Fig. 4.3.</p>
+</div>
+<ul>
+  <li><strong>R0–R12</strong> — general-purpose registers. R0–R7 are the <strong>low registers</strong>; many 16-bit instructions can use only these. R8–R12 are the <strong>high registers</strong>, used by 32-bit instructions and a few 16-bit ones such as MOV. Their values after reset are undefined.</li>
+  <li><strong>R13, stack pointer (SP)</strong> — used by PUSH and POP. There are two physical stack pointers: the <strong>main stack pointer (MSP)</strong>, used after reset and always in Handler mode, and the <strong>process stack pointer (PSP)</strong>, which only Thread mode can use. Only one is visible at a time. The lowest two bits are always 0, because stack operations are always 32-bit and word-aligned. The initial MSP value is read from the first word of memory at reset.</li>
+  <li><strong>R14, link register (LR)</strong> — holds the return address when a function is called with BL. A function that calls another function must save LR (usually on the stack) first. On exception entry, LR gets a special EXC_RETURN value instead.</li>
+  <li><strong>R15, program counter (PC)</strong> — reading it gives the current instruction address + 4 (because of the pipeline). Writing to it causes a branch. Branch target addresses written to PC by some instructions must have bit 0 = 1 to show Thumb state.</li>
+</ul>
+
+<h2>Two Stack Pointers</h2>
+<p>Having two stack pointers lets an operating system keep its own stack (on MSP) apart from the stacks of its application tasks (on PSP), so a task that overflows its stack cannot corrupt the kernel's. Two CONTROL bits, described below, choose the stack pointer and the access level for Thread mode:</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>nPRIV</th><th>SPSEL</th><th>Typical use</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>0</td><td>Simple application: everything privileged, only MSP used</td></tr>
+    <tr><td>0</td><td>1</td><td>OS task running privileged on PSP; kernel and handlers on MSP</td></tr>
+    <tr><td>1</td><td>1</td><td>OS task running unprivileged on PSP; kernel and handlers on MSP</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Special Registers</h2>
+<p>Special registers are <strong>not memory-mapped</strong>. Software reads and writes them with <code>MRS</code> (special register to general register) and <code>MSR</code> (general register to special register), or with CMSIS-Core C functions.</p>
+
+<h3>Program status registers (xPSR)</h3>
+<p>Three status registers — APSR, IPSR and EPSR — share one 32-bit word, called the combined <strong>xPSR</strong>:</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Bits</th><th>31</th><th>30</th><th>29</th><th>28</th><th>27</th><th>26:25</th><th>24</th><th>23:16</th><th>15:10</th><th>9</th><th>8:0</th></tr></thead>
+  <tbody><tr><td>Field</td><td>N</td><td>Z</td><td>C</td><td>V</td><td>Q</td><td>ICI/IT</td><td>T</td><td>—</td><td>ICI/IT</td><td>—</td><td>Exception number</td></tr>
+  <tr><td>Part of</td><td colspan="5">APSR</td><td>EPSR</td><td>EPSR</td><td></td><td>EPSR</td><td></td><td>IPSR</td></tr></tbody>
+</table>
+</div>
+<ul>
+  <li><strong>APSR</strong> — the flags N, Z, C, V and Q (explained below).</li>
+  <li><strong>IPSR</strong> — the number of the exception being handled (0 in Thread mode). It is read-only.</li>
+  <li><strong>EPSR</strong> — the <strong>T</strong> bit, which is always 1 (Thumb state; clearing it causes a fault), and the ICI/IT bits that track an interrupted multi-load instruction or an IF-THEN block. Software cannot read EPSR with MRS (it reads as zero).</li>
+</ul>
+
+<h3>Interrupt mask registers</h3>
+<ul>
+  <li><strong>PRIMASK</strong> (1 bit) — when set, blocks all exceptions except NMI and HardFault. Used to disable interrupts around a time-critical step: <code>CPSID i</code> sets it and <code>CPSIE i</code> clears it.</li>
+  <li><strong>FAULTMASK</strong> (1 bit) — like PRIMASK but also blocks HardFault; it is cleared automatically on exception return.</li>
+  <li><strong>BASEPRI</strong> — blocks exceptions with the same or lower priority than its value (0 disables it). Its width depends on how many priority levels the chip implements.</li>
+</ul>
+<p>All three reset to 0 (no masking) and can be written only at the privileged access level.</p>
+
+<h3>CONTROL register</h3>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Bit</th><th>Name</th><th>0 (reset value)</th><th>1</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>nPRIV</td><td>Thread mode is privileged</td><td>Thread mode is unprivileged</td></tr>
+    <tr><td>1</td><td>SPSEL</td><td>Thread mode uses MSP</td><td>Thread mode uses PSP</td></tr>
+  </tbody>
+</table>
+</div>
+<p>In Handler mode the processor is always privileged and always uses MSP. CONTROL can be written only when privileged, but read at either level.</p>
+<div class="box box-eg">
+  <p><strong>Example — reading a CONTROL value.</strong> CONTROL = 0x2 (binary 10): nPRIV = 0, SPSEL = 1, so Thread code runs privileged on the PSP — typical for an operating-system task. CONTROL = 0x3: unprivileged and PSP. CONTROL = 0x0 (after reset): privileged and MSP, which is all a simple program needs.</p>
+</div>
+
+<h2>APSR Flags</h2>
+<p>Most 16-bit data-processing instructions update N, Z, C and V. Most 32-bit ones update them only when the instruction has the <strong>S</strong> suffix (for example <code>ADDS</code>). Compare and test instructions always update them.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Flag (bit)</th><th>Set to 1 when…</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td>N (31)</td><td>bit 31 of the result is 1 (negative as a signed number)</td><td>3 − 5 = 0xFFFFFFFE → N = 1</td></tr>
+    <tr><td>Z (30)</td><td>the result is zero</td><td>5 − 5 = 0 → Z = 1</td></tr>
+    <tr><td>C (29)</td><td>an unsigned add carries out of bit 31, or a subtract has <em>no</em> borrow (C = NOT borrow); also the last bit out of a shift</td><td>0xFFFFFFFF + 2 = 0x00000001 → C = 1</td></tr>
+    <tr><td>V (28)</td><td>a signed add or subtract overflows</td><td>0x7FFFFFFF + 1 = 0x80000000 → V = 1</td></tr>
+    <tr><td>Q (27)</td><td>a saturation instruction had to clip its result; Q stays set until software clears it</td><td>SSAT to 8 bits of 300 → 127, Q = 1</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="box box-eg">
+  <p><strong>Example — flags after ADDS and SUBS.</strong></p>
+  <ul>
+    <li><code>ADDS R2, R0, R1</code> with R0 = 0x60000000, R1 = 0x30000000: R2 = 0x90000000. Bit 31 is 1, so N = 1; Z = 0; no carry out of bit 31, so C = 0; two positive numbers gave a negative result, so V = 1.</li>
+    <li><code>SUBS R2, R0, R1</code> with R0 = 0x00000010, R1 = 0x00000020: R2 = 0xFFFFFFF0. N = 1; Z = 0; a borrow was needed, so C = 0; the signed result −16 is correct, so V = 0.</li>
+  </ul>
+</div>
+<p>The Cortex-M4 also has GE[3:0] flags (bits 19:16) for its SIMD instructions; the Cortex-M3 does not.</p>
+
+<h2>Operation States and Modes</h2>
+<p>The processor has two <strong>states</strong>: <strong>Thumb state</strong> while it runs code, and <strong>debug state</strong> when a debugger halts it. Within Thumb state it has two <strong>modes</strong> and two <strong>access levels</strong>:</p>
+<ul>
+  <li><strong>Handler mode</strong> — running an exception handler, such as an interrupt service routine. Always privileged.</li>
+  <li><strong>Thread mode</strong> — running normal application code, at either the privileged or the unprivileged level, chosen by CONTROL.nPRIV.</li>
+</ul>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" role="img" aria-label="Cortex-M3 operation modes and access levels in Thumb state. After reset the processor starts in privileged Thread mode. An exception moves either Thread mode into Handler mode, which is always privileged; an exception return goes back to Thread mode. Privileged Thread code can set the nPRIV bit of CONTROL to drop to unprivileged Thread mode, but unprivileged code can only get back to privileged level through an exception handler that clears nPRIV." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Cortex-M3 operation modes and access levels in Thumb state. After reset the processor starts in privileged Thread mode. An exception moves either Thread mode into Handler mode, which is always privileged; an exception return goes back to Thread mode. Privileged Thread code can set the nPRIV bit of CONTROL to drop to unprivileged Thread mode, but unprivileged code can only get back to privileged level through an exception handler that clears nPRIV.</title><defs><marker id="m42ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m42sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m42ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m42so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="120" y="20" width="160" height="52" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="200.0" y="42.7" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Handler mode</text><text x="200.0" y="57.7" text-anchor="middle" font-size="12" fill="#1F2937">(always privileged)</text><rect x="10" y="200" width="160" height="52" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="90.0" y="222.7" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Thread mode</text><text x="90.0" y="237.7" text-anchor="middle" font-size="12" fill="#1F2937">privileged</text><rect x="230" y="200" width="160" height="52" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="310.0" y="222.7" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2937">Thread mode</text><text x="310.0" y="237.7" text-anchor="middle" font-size="12" fill="#1F2937">unprivileged</text><path d="M60,200 L60,46 L120,46" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m42ak)"/><text x="54" y="124" text-anchor="end" font-size="11" font-weight="normal" fill="#1F2937">Exception</text><path d="M340,200 L340,46 L280,46" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m42ak)"/><text x="346" y="124" text-anchor="start" font-size="11" font-weight="normal" fill="#1F2937">Exception</text><path d="M150,72 L150,200" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m42ak)"/><path d="M250,72 L250,200" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m42ak)"/><text x="200" y="128" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">Exception</text><text x="200" y="142" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">return</text><path d="M170,218 L230,218" fill="none" stroke="#E07A00" stroke-width="1.6" marker-end="url(#m42ao)"/><text x="200" y="240" text-anchor="middle" font-size="11" font-weight="normal" fill="#E07A00">set</text><text x="200" y="253" text-anchor="middle" font-size="11" font-weight="normal" fill="#E07A00">nPRIV</text><path d="M90,292 L90,252" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m42ak)"/><text x="90" y="308" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2E7D32">Reset</text><text x="310" y="284" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">No direct way back:</text><text x="310" y="298" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">a handler must</text><text x="310" y="312" text-anchor="middle" font-size="11" font-weight="normal" fill="#6B7280">clear nPRIV</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Operation modes and access levels in Thumb state (debug state not shown). Adapted from J. Yiu, <em>The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors</em>, 3rd ed., Figs. 4.1 and 4.11.</p>
+</div>
+<p>After reset the processor starts in <strong>privileged Thread mode</strong>, in Thumb state, using MSP. Privileged Thread code can drop to unprivileged by setting nPRIV, but unprivileged code cannot switch itself back: an exception handler has to clear nPRIV. This lets an operating-system kernel run privileged while application tasks run unprivileged, so a faulty task cannot damage the kernel. Simple programs stay in privileged Thread mode and use only MSP.</p>
+
+<div class="box box-eg">
+  <p><strong>On the STM32F411 (Cortex-M4F)</strong></p>
+  <ul>
+    <li>The floating point unit adds 32 single-precision registers S0–S31 (also used in pairs as D0–D15) and the status and control register <strong>FPSCR</strong>.</li>
+    <li>CONTROL gains bit 2, <strong>FPCA</strong>, which shows that the current code has used the FPU, so its registers must be saved on an exception.</li>
+    <li>The APSR gains the <strong>GE</strong> bits for SIMD instructions.</li>
+    <li>The FPU is off after reset; start-up code must enable it (through the CPACR register) before any floating point instruction runs.</li>
+  </ul>
+</div>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>R0–R12 general purpose; R13 SP (MSP or PSP); R14 LR; R15 PC.</li>
+    <li>xPSR combines APSR (flags), IPSR (exception number) and EPSR (T bit, IT state).</li>
+    <li>PRIMASK, FAULTMASK and BASEPRI mask exceptions; CONTROL chooses privilege and stack pointer in Thread mode.</li>
+    <li>C is NOT borrow for subtraction; V marks signed overflow.</li>
+    <li>Handler mode is always privileged; reset starts in privileged Thread mode on MSP.</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="cortex-m3-introduction.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Microcontrollers and the Cortex-M3</div>
+    </a>
+    <a href="cortex-m3-exceptions-reset.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Exceptions, Interrupts and Reset</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'fes';
+  const TOPIC_ID  = 'cortex-m3-programming-model';
+  const QUIZ = [
+    { q:"Which stack pointer does the Cortex-M3 use in Handler mode?", options:["PSP","Whichever CONTROL.SPSEL selects","MSP","Neither; handlers have no stack"], answer:2, explanation:"Handler mode always uses the main stack pointer (MSP); SPSEL affects only Thread mode." },
+    { q:"After ADDS R2, R0, R1 with R0 = 0xFFFFFFFF and R1 = 0x00000001, which flags are set?", options:["Z and C","N and V","N only","V only"], answer:0, explanation:"The result is 0x00000000 (Z = 1) with a carry out of bit 31 (C = 1); N = 0 and V = 0." },
+    { q:"What access level does code running in Handler mode have?", options:["Unprivileged","It depends on CONTROL.nPRIV","Debug level","Always privileged"], answer:3, explanation:"Handler mode is always privileged; nPRIV only affects Thread mode." },
+    { q:"CONTROL = 0x1 in Thread mode. What does this mean?", options:["Privileged, using PSP","Unprivileged, using MSP","Unprivileged, using PSP","Privileged, using MSP"], answer:1, explanation:"Bit 0 nPRIV = 1 (unprivileged), bit 1 SPSEL = 0 (MSP)." },
+    { q:"What is register R14 (LR) used for?", options:["Holding the return address of a function call","Holding the stack pointer","Holding the exception number","Holding the flags"], answer:0, explanation:"BL saves the return address in LR; on exception entry LR receives an EXC_RETURN value." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

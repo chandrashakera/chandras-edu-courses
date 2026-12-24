@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Cortex-M3 Instruction Set and UAL | CHANDRAS EDU</title>
+  <meta name="description" content="Cortex-M3 Thumb-2 instructions: assembly syntax, Unified Assembler Language, the S suffix, condition codes, IT blocks, instruction groups and short programs.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-instruction-set-ual">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Cortex-M3 Instruction Set and UAL | CHANDRAS EDU">
+  <meta property="og:description" content="Cortex-M3 Thumb-2 instructions: assembly syntax, Unified Assembler Language, the S suffix, condition codes, IT blocks, instruction groups and short programs.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-instruction-set-ual">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Foundations of Embedded Systems — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cortex-M3 Instruction Set and UAL | CHANDRAS EDU">
+  <meta name="twitter:description" content="Cortex-M3 Thumb-2 instructions: assembly syntax, Unified Assembler Language, the S suffix, condition codes, IT blocks, instruction groups and short programs.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Courses", "item": "https://chandrashaker.com/courses/"}, {"@type": "ListItem", "position": 2, "name": "FES", "item": "https://chandrashaker.com/courses/academic/fes/"}, {"@type": "ListItem", "position": 3, "name": "Unit 1", "item": "https://chandrashaker.com/courses/academic/fes/unit1/"}, {"@type": "ListItem", "position": 4, "name": "Cortex-M3 Instruction Set and UAL"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "Cortex-M3 Instruction Set and Unified Assembler Language", "description": "Cortex-M3 Thumb-2 instructions: assembly syntax, Unified Assembler Language, the S suffix, condition codes, IT blocks, instruction groups and short programs.", "url": "https://chandrashaker.com/courses/academic/fes/unit1/cortex-m3-instruction-set-ual", "image": "https://chandrashaker.com/courses/images/og/fes-v7.png", "learningResourceType": "Lesson", "educationalLevel": "Undergraduate", "about": {"@type": "Thing", "name": "Foundations of Embedded Systems"}, "isPartOf": {"@type": "Course", "name": "Foundations of Embedded Systems", "provider": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}, "publisher": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">FES</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Exceptions and Instruction Set</span><span class="sep">/</span>
+    <span class="cur">Cortex-M3 Instruction Set and UAL</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">FES › Unit 1: 8086, 8051 and Cortex-M3 › Topic 6</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Cortex-M3 Instruction Set and Unified Assembler Language</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 11 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>Most Cortex-M programs are written in C, but reading assembly is still important for debugging and for understanding what the compiler produced. This page explains the Thumb instruction set, the assembly syntax used by Arm tools, the <strong>Unified Assembler Language (UAL)</strong>, the main instruction groups and three short programs. Hexadecimal numbers are written with a 0x prefix, as in <code>0x20000100</code>.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>The Cortex-M3 runs only Thumb instructions, which can be 16 or 32 bits long and mix freely. UAL is the common way to write them: the S suffix means "update the flags", condition suffixes such as EQ make an instruction depend on the flags, and an IT instruction lets up to four following instructions run only when a condition is true.</p>
+</div>
+
+<h2>Thumb and Thumb-2</h2>
+<p>Early ARM processors used only the 32-bit <strong>ARM</strong> instruction set. In 1995 the ARM7TDMI added a second state with a 16-bit <strong>Thumb</strong> instruction set, which gave smaller code but had to switch states for speed-critical parts. <strong>Thumb-2 technology</strong>, announced in 2003, combined 16-bit and 32-bit instructions in one state. The Cortex-M3 (first chips in 2006) uses Thumb-2 and supports <strong>only</strong> Thumb state — it cannot run ARM instructions, so there is no state switching at all.</p>
+<ul>
+  <li>The 16-bit and 32-bit forms of an instruction take the same time to execute; compilers choose the 16-bit form when they can, for smaller code.</li>
+  <li>The 32-bit forms allow high registers, larger constants, longer branches and more addressing modes.</li>
+  <li>A 32-bit instruction only needs half-word alignment, so it can start at an address such as 0x1002.</li>
+</ul>
+
+<h2>Assembly Syntax</h2>
+<p>With Arm's assembler (as used in Keil MDK), each line has the form:</p>
+<pre><code>label   mnemonic  operand1, operand2, ...   ; comment</code></pre>
+<p>The label is optional. For data-processing instructions the first operand is the <strong>destination</strong>; for a load it is the register that receives the data; for a store it is the register that holds the data. Immediate values start with <code>#</code>. The pseudo-instruction <code>LDR Rd, =value</code> loads any 32-bit constant: the assembler stores the value in memory and reads it with a real load. The GNU assembler uses the same mnemonics but writes labels as <code>label:</code> and comments with <code>@</code> or <code>/* */</code>.</p>
+<pre><code>        MOVS  R0, #0x12        ; R0 = 0x12, flags updated
+        LDR   R1, =0xE000E100  ; R1 = 32-bit constant (pseudo-instruction)
+        STR   R0, [R1]         ; store R0 at the address in R1</code></pre>
+
+<h2>Unified Assembler Language (UAL)</h2>
+<p>Before Thumb-2, almost every 16-bit Thumb data instruction updated the flags anyway, so programmers often left out the S suffix and wrote only two operands. Thumb-2 has a flag-updating and a non-flag-updating version of almost every instruction, so that old style became ambiguous. <strong>UAL</strong> is one assembly syntax for all ARM architectures. Its main rules: write the <strong>S</strong> suffix whenever the flags must change, and use three operands even when the destination is also a source.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Pre-UAL Thumb</th><th>UAL</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>ADD R0, R1</code></td><td><code>ADDS R0, R0, R1</code></td><td>R0 = R0 + R1, flags updated</td></tr>
+    <tr><td><code>AND R0, R1</code></td><td><code>ANDS R0, R0, R1</code></td><td>R0 = R0 AND R1, flags updated</td></tr>
+    <tr><td>—</td><td><code>AND R0, R0, R1</code></td><td>Same AND, flags <em>not</em> changed</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Take care when copying old code: an old-style <code>AND R0, R1</code> updated the flags, but in a UAL project the same text means "AND without updating the flags". In Keil MDK the <code>THUMB</code> directive selects UAL and <code>CODE16</code> selects the old syntax; UAL is recommended for new work.</p>
+
+<h2>Suffixes: S, Conditions, .N and .W</h2>
+<ul>
+  <li><strong>S</strong> — update the APSR flags, e.g. <code>ADDS R0, R1, R2</code>.</li>
+  <li><strong>Condition codes</strong> — make a branch (or an instruction inside an IT block) depend on the flags, e.g. <code>BEQ label</code>.</li>
+  <li><strong>.N</strong> and <strong>.W</strong> — force the 16-bit (narrow) or 32-bit (wide) encoding, e.g. <code>ADDS.W R0, R0, #1</code>. Without them the assembler usually picks the smaller one.</li>
+</ul>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Suffix</th><th>Meaning</th><th>Flags tested</th><th>Suffix</th><th>Meaning</th><th>Flags tested</th></tr></thead>
+  <tbody>
+    <tr><td>EQ</td><td>Equal</td><td>Z = 1</td><td>NE</td><td>Not equal</td><td>Z = 0</td></tr>
+    <tr><td>CS / HS</td><td>Carry set / unsigned ≥</td><td>C = 1</td><td>CC / LO</td><td>Carry clear / unsigned &lt;</td><td>C = 0</td></tr>
+    <tr><td>MI</td><td>Negative</td><td>N = 1</td><td>PL</td><td>Positive or zero</td><td>N = 0</td></tr>
+    <tr><td>VS</td><td>Overflow</td><td>V = 1</td><td>VC</td><td>No overflow</td><td>V = 0</td></tr>
+    <tr><td>HI</td><td>Unsigned &gt;</td><td>C = 1 and Z = 0</td><td>LS</td><td>Unsigned ≤</td><td>C = 0 or Z = 1</td></tr>
+    <tr><td>GE</td><td>Signed ≥</td><td>N = V</td><td>LT</td><td>Signed &lt;</td><td>N ≠ V</td></tr>
+    <tr><td>GT</td><td>Signed &gt;</td><td>Z = 0 and N = V</td><td>LE</td><td>Signed ≤</td><td>Z = 1 or N ≠ V</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>IF-THEN (IT) Blocks</h2>
+<p>An <strong>IT</strong> instruction makes up to four following instructions conditional. Each letter after "IT" adds one instruction: <strong>T</strong> (then) runs it when the condition is true, <strong>E</strong> (else) runs it when the condition is false. The first instruction is always a T. Instructions in an E slot must carry the opposite condition.</p>
+<pre><code>        CMP   R0, #1      ; compare R0 with 1
+        ITE   EQ          ; next: then (EQ), else (NE)
+        MOVEQ R3, #2      ; R3 = 2 if R0 == 1
+        MOVNE R3, #1      ; R3 = 1 otherwise</code></pre>
+<p>This replaces a conditional branch plus an unconditional branch. A skipped instruction still takes a cycle, so for long blocks that usually fail, a branch can be faster. AL (always) cannot be used with E slots. Some assemblers insert the IT instruction automatically when they see conditional instructions.</p>
+
+<h2>Instruction Groups</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Group</th><th>Examples</th><th>What they do</th></tr></thead>
+  <tbody>
+    <tr><td>Move</td><td>MOV, MOVS, MOVW, MOVT, MVN, MRS, MSR</td><td>Copy between registers; load constants; access special registers</td></tr>
+    <tr><td>Load and store</td><td>LDR, LDRB, LDRH, LDRSB, LDRSH, STR, STRB, STRH, LDM, STM, PUSH, POP</td><td>Move 8-, 16- and 32-bit data, or several registers, between registers and memory</td></tr>
+    <tr><td>Arithmetic</td><td>ADD, ADC, SUB, SBC, RSB, MUL, MLA, SDIV, UDIV</td><td>Add, subtract, multiply, hardware divide</td></tr>
+    <tr><td>Logic</td><td>AND, ORR, EOR, BIC, ORN</td><td>Bitwise operations; BIC clears bits</td></tr>
+    <tr><td>Shift and rotate</td><td>LSL, LSR, ASR, ROR, RRX</td><td>Move bits left or right</td></tr>
+    <tr><td>Compare and test</td><td>CMP, CMN, TST, TEQ</td><td>Update flags only (no S needed)</td></tr>
+    <tr><td>Branch and call</td><td>B, BX, BL, BLX, CBZ, CBNZ, TBB, TBH</td><td>Jump, call (return address into LR), compare-and-branch, table branch</td></tr>
+    <tr><td>Conditional execution</td><td>IT</td><td>Make up to four instructions conditional</td></tr>
+    <tr><td>Exception-related</td><td>SVC, CPSIE, CPSID</td><td>Supervisor call; enable or disable interrupts</td></tr>
+    <tr><td>Sleep and barrier</td><td>WFI, WFE, DMB, DSB, ISB</td><td>Enter sleep; order memory accesses and instruction fetches</td></tr>
+  </tbody>
+</table>
+</div>
+<p><code>BL label</code> branches and saves the return address in LR; <code>BX LR</code> returns. Extend, reverse, bit-field and saturation instructions, and the full tables, are left for supplementary pages.</p>
+
+<h2>Three Short Programs</h2>
+<div class="box box-eg">
+  <p><strong>1. Sum of an array of five words.</strong></p>
+<pre><code>        LDR   R0, =table      ; R0 = address of the first word
+        MOVS  R1, #5          ; R1 = number of words
+        MOVS  R2, #0          ; R2 = running sum
+loop    LDR   R3, [R0], #4    ; R3 = next word, then R0 = R0 + 4
+        ADDS  R2, R2, R3      ; add it to the sum
+        SUBS  R1, R1, #1      ; one word fewer to go (sets Z at 0)
+        BNE   loop            ; repeat until R1 = 0
+stop    B     stop            ; R2 now holds the sum
+        ALIGN 4
+table   DCD   10, 20, 30, 40, 50</code></pre>
+  <p>Result: R2 = 150 (0x96), R1 = 0, and R0 points just past the table.</p>
+</div>
+<div class="box box-eg">
+  <p><strong>2. Larger of two signed numbers, with an IT block.</strong></p>
+<pre><code>        MOVS  R0, #25         ; first number
+        MOVS  R1, #40         ; second number
+        CMP   R0, R1          ; flags from R0 - R1
+        ITE   GE              ; then: R0 &gt;= R1, else: R0 &lt; R1
+        MOVGE R2, R0          ; R2 = R0
+        MOVLT R2, R1          ; R2 = R1</code></pre>
+  <p>Result: R2 = 40. With R0 = 70 instead, R2 = 70. No branch is needed.</p>
+</div>
+<div class="box box-eg">
+  <p><strong>3. Set and clear bits in a memory word.</strong></p>
+<pre><code>        LDR   R0, =0x20000100 ; address of a word in SRAM
+        LDR   R1, [R0]        ; read the word
+        ORR   R1, R1, #0x20   ; set bit 5
+        BIC   R1, R1, #0x04   ; clear bit 2
+        STR   R1, [R0]        ; write it back</code></pre>
+  <p>If the word was 0x0000000F, it becomes 0x0000002F after ORR and <strong>0x0000002B</strong> after BIC. This read-modify-write pattern is how peripheral control bits are changed.</p>
+</div>
+
+<div class="box box-eg">
+  <p><strong>On the STM32F411 (Cortex-M4F)</strong></p>
+  <p>Every instruction on this page also runs on the Cortex-M4. The Cortex-M4 adds the DSP extension — SIMD instructions that work on two 16-bit or four 8-bit values at once (for example <code>SADD16</code>), saturating arithmetic (for example <code>QADD</code>) and faster multiply and multiply-accumulate — and, with the FPU, single-precision floating point instructions such as <code>VADD.F32</code>. These are not part of this course's syllabus.</p>
+</div>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>The Cortex-M3 runs only Thumb code; Thumb-2 mixes 16-bit and 32-bit instructions.</li>
+    <li>UAL: write S to update flags; use three operands.</li>
+    <li>Condition suffixes test N, Z, C and V; .N and .W choose the encoding size.</li>
+    <li>IT makes up to four instructions conditional (T = then, E = else).</li>
+    <li>BL saves the return address in LR; BX LR returns.</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div id="unit-end" data-course="fes"></div>
+
+  <div class="topic-nav">
+    <a href="cortex-m3-exceptions-reset.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Exceptions, Interrupts and Reset</div>
+    </a>
+    <a href="index.html" class="next">
+      <div class="nav-dir">Unit 1 →</div>
+      <div class="nav-title">Back to Unit 1 overview</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  import { renderUnitEnd } from '../../../js/slides-card.js';
+  initNav(3);
+  initSidebar();
+  renderUnitEnd(document.getElementById('unit-end'), 1);
+
+  const COURSE_ID = 'fes';
+  const TOPIC_ID  = 'cortex-m3-instruction-set-ual';
+  const QUIZ = [
+    { q:"Which UAL instruction does the same as the pre-UAL Thumb instruction ADD R0, R1 (which updated the flags)?", options:["ADD R0, R1, R0","ADD.W R0, R1","ADDS R0, R0, R1","ADDEQ R0, R1"], answer:2, explanation:"UAL uses three operands and an explicit S when the flags must be updated: ADDS R0, R0, R1." },
+    { q:"What does the S in MOVS R0, R1 do?", options:["Makes the instruction 16-bit","Updates the APSR flags","Makes the move signed","Stores R0 to memory"], answer:1, explanation:"The S suffix makes the instruction update N, Z (and C where relevant) in the APSR." },
+    { q:"In the block ITE EQ / MOVEQ R3, #2 / MOVNE R3, #1, when does the second MOV run?", options:["When Z = 0","When Z = 1","Always","Never"], answer:0, explanation:"The E slot runs when the IT condition (EQ, Z = 1) is false, i.e. when Z = 0 (NE)." },
+    { q:"What does the .W suffix in ADDS.W R0, R0, #1 tell the assembler?", options:["Use a 16-bit encoding","Add a word from memory","Wait for an interrupt","Use the 32-bit (wide) encoding"], answer:3, explanation:".W forces the 32-bit Thumb-2 encoding; .N forces the 16-bit encoding." },
+    { q:"What does BL func do?", options:["Branches only if the last result was lower","Branches to func and saves the return address in LR","Loads func into R0","Branches and switches to ARM state"], answer:1, explanation:"BL (branch with link) jumps to the label and puts the return address in LR; BX LR returns." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

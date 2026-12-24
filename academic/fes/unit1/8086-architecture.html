@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>8086 Architecture: BIU, EU and Registers | CHANDRAS EDU</title>
+  <meta name="description" content="How the 8086 works inside: BIU and EU, the 6-byte instruction queue, registers and flags, segment:offset addressing and the 8086 addressing modes.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/fes/unit1/8086-architecture">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="8086 Architecture: BIU, EU and Registers | CHANDRAS EDU">
+  <meta property="og:description" content="How the 8086 works inside: BIU and EU, the 6-byte instruction queue, registers and flags, segment:offset addressing and the 8086 addressing modes.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/fes/unit1/8086-architecture">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Foundations of Embedded Systems — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="8086 Architecture: BIU, EU and Registers | CHANDRAS EDU">
+  <meta name="twitter:description" content="How the 8086 works inside: BIU and EU, the 6-byte instruction queue, registers and flags, segment:offset addressing and the 8086 addressing modes.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Courses", "item": "https://chandrashaker.com/courses/"}, {"@type": "ListItem", "position": 2, "name": "FES", "item": "https://chandrashaker.com/courses/academic/fes/"}, {"@type": "ListItem", "position": 3, "name": "Unit 1", "item": "https://chandrashaker.com/courses/academic/fes/unit1/"}, {"@type": "ListItem", "position": 4, "name": "8086 Microprocessor Architecture"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "8086 Microprocessor Architecture: BIU, EU and Registers", "description": "How the 8086 works inside: BIU and EU, the 6-byte instruction queue, registers and flags, segment:offset addressing and the 8086 addressing modes.", "url": "https://chandrashaker.com/courses/academic/fes/unit1/8086-architecture", "image": "https://chandrashaker.com/courses/images/og/fes-v7.png", "learningResourceType": "Lesson", "educationalLevel": "Undergraduate", "about": {"@type": "Thing", "name": "Foundations of Embedded Systems"}, "isPartOf": {"@type": "Course", "name": "Foundations of Embedded Systems", "provider": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}, "publisher": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">FES</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>8086 and 8051</span><span class="sep">/</span>
+    <span class="cur">8086 Microprocessor Architecture</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">FES › Unit 1: 8086, 8051 and Cortex-M3 › Topic 1</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">8086 Microprocessor Architecture: BIU, EU and Registers</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 12 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>The <strong>8086</strong> was Intel's first 16-bit microprocessor, launched in 1978. Its ideas still show up in modern processors: fetching instructions ahead of time, splitting work into units, and forming addresses from two parts. This page covers its internal structure, registers, memory segmentation and addressing modes. In this page, hexadecimal numbers are written with an H suffix, as in <code>2000H</code>.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>The 8086 is split into two teams. The bus interface unit (BIU) talks to memory and keeps a 6-byte queue of the next instruction bytes. The execution unit (EU) decodes and runs instructions. Memory addresses are built from a 16-bit segment value and a 16-bit offset, which together give a 20-bit address and 1 Mbyte of memory.</p>
+</div>
+
+<h2>Why Study the 8086</h2>
+<p>Earlier 8-bit processors such as the 8085 were slow, could address only 64 Kbytes and had few registers. The 8086 brought a 16-bit ALU, 16-bit registers, a 1 Mbyte address space, a richer instruction set and overlapped fetch and execution. Many of its terms — segment, offset, instruction queue, flag register — are used when we compare it with the 8051 and the Cortex-M3 later in this unit.</p>
+
+<h2>Bus Interface Unit and Execution Unit</h2>
+<p>Inside the chip, the 8086 has two parts that work at the same time.</p>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 610" role="img" aria-label="8086 internal architecture. The bus interface unit (BIU) holds the memory address and data bus interface, the internal data bus, the address adder fed by segment registers CS, DS, SS and ES, the instruction pointer IP and the 6-byte instruction queue. The execution unit (EU) holds the register bank AX, BX, CX, DX (each split into high and low bytes), SP, BP, SI and DI, the 16-bit ALU, the 16-bit flag register, the decoding circuit fed from the queue, and the timing and control circuit that outputs clock and control signals." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>8086 internal architecture. The bus interface unit (BIU) holds the memory address and data bus interface, the internal data bus, the address adder fed by segment registers CS, DS, SS and ES, the instruction pointer IP and the 6-byte instruction queue. The execution unit (EU) holds the register bank AX, BX, CX, DX (each split into high and low bytes), SP, BP, SI and DI, the 16-bit ALU, the 16-bit flag register, the decoding circuit fed from the queue, and the timing and control circuit that outputs clock and control signals.</title><defs><marker id="m11ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m11sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m11ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m11so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="12" y="58" width="376" height="286" rx="8" fill="none" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="6 4"/><rect x="12" y="350" width="376" height="220" rx="8" fill="none" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="6 4"/><text x="380" y="76" text-anchor="end" font-size="12" font-weight="600" fill="#E07A00">BIU</text><text x="380" y="368" text-anchor="end" font-size="12" font-weight="600" fill="#E07A00">EU</text><path d="M150,22 L150,70" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)" marker-start="url(#m11sk)"/><path d="M250,22 L250,70" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)" marker-start="url(#m11sk)"/><text x="143" y="26" text-anchor="end" font-size="11" font-weight="normal" fill="#1F2937">Address/status</text><text x="143" y="40" text-anchor="end" font-size="11" font-weight="normal" fill="#1F2937">A₁₆/S₃–A₁₉/S₆</text><text x="257" y="26" text-anchor="start" font-size="11" font-weight="normal" fill="#1F2937">Address/data</text><text x="257" y="40" text-anchor="start" font-size="11" font-weight="normal" fill="#1F2937">AD₀–AD₁₅</text><rect x="110" y="70" width="180" height="40" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="200.0" y="86.7" text-anchor="middle" font-size="12" fill="#1F2937">Memory address and</text><text x="200.0" y="101.7" text-anchor="middle" font-size="12" fill="#1F2937">data bus interface</text><path d="M24,135 L376,135" stroke="#1565C0" stroke-width="3"/><text x="330" y="129" text-anchor="middle" font-size="11" font-weight="normal" fill="#1565C0">Internal bus</text><path d="M200,110 L200,135" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)" marker-start="url(#m11sk)"/><rect x="30" y="155" width="120" height="40" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="90.0" y="179.2" text-anchor="middle" font-size="12" fill="#1F2937">Address adder</text><path d="M90,155 L90,135" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><rect x="30" y="220" width="120" height="22" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="90.0" y="235.2" text-anchor="middle" font-size="12" fill="#1F2937">CS</text><rect x="30" y="242" width="120" height="22" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="90.0" y="257.2" text-anchor="middle" font-size="12" fill="#1F2937">DS</text><rect x="30" y="264" width="120" height="22" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="90.0" y="279.2" text-anchor="middle" font-size="12" fill="#1F2937">SS</text><rect x="30" y="286" width="120" height="22" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="90.0" y="301.2" text-anchor="middle" font-size="12" fill="#1F2937">ES</text><path d="M90,220 L90,195" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><rect x="30" y="313" width="120" height="24" rx="2" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="90.0" y="329.2" text-anchor="middle" font-size="12" fill="#1F2937">IP</text><rect x="250" y="160" width="120" height="46" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="310.0" y="179.7" text-anchor="middle" font-size="12" fill="#1F2937">Instruction byte</text><text x="310.0" y="194.7" text-anchor="middle" font-size="12" fill="#1F2937">queue (6 bytes)</text><path d="M310,135 L310,160" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><path d="M200,135 L200,370" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)" marker-start="url(#m11sk)"/><path d="M24,370 L232,370" stroke="#1565C0" stroke-width="3"/><text x="24" y="364" text-anchor="start" font-size="11" font-weight="normal" fill="#1565C0">Internal bus</text><path d="M90,337 L90,370" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)" marker-start="url(#m11sk)"/><path d="M170,370 L170,270 L150,270" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><rect x="46" y="400" width="55" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="73.5" y="414.0" text-anchor="middle" font-size="11.5" fill="#1F2937">AH</text><rect x="101" y="400" width="55" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="128.5" y="414.0" text-anchor="middle" font-size="11.5" fill="#1F2937">AL</text><text x="40" y="414" text-anchor="end" font-size="11.5" font-weight="normal" fill="#1F2937">AX</text><rect x="46" y="420" width="55" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="73.5" y="434.0" text-anchor="middle" font-size="11.5" fill="#1F2937">BH</text><rect x="101" y="420" width="55" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="128.5" y="434.0" text-anchor="middle" font-size="11.5" fill="#1F2937">BL</text><text x="40" y="434" text-anchor="end" font-size="11.5" font-weight="normal" fill="#1F2937">BX</text><rect x="46" y="440" width="55" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="73.5" y="454.0" text-anchor="middle" font-size="11.5" fill="#1F2937">CH</text><rect x="101" y="440" width="55" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="128.5" y="454.0" text-anchor="middle" font-size="11.5" fill="#1F2937">CL</text><text x="40" y="454" text-anchor="end" font-size="11.5" font-weight="normal" fill="#1F2937">CX</text><rect x="46" y="460" width="55" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="73.5" y="474.0" text-anchor="middle" font-size="11.5" fill="#1F2937">DH</text><rect x="101" y="460" width="55" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="128.5" y="474.0" text-anchor="middle" font-size="11.5" fill="#1F2937">DL</text><text x="40" y="474" text-anchor="end" font-size="11.5" font-weight="normal" fill="#1F2937">DX</text><rect x="46" y="480" width="110" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="101.0" y="494.0" text-anchor="middle" font-size="11.5" fill="#1F2937">SP</text><rect x="46" y="500" width="110" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="101.0" y="514.0" text-anchor="middle" font-size="11.5" fill="#1F2937">BP</text><rect x="46" y="520" width="110" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="101.0" y="534.0" text-anchor="middle" font-size="11.5" fill="#1F2937">SI</text><rect x="46" y="540" width="110" height="20" rx="1" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="101.0" y="554.0" text-anchor="middle" font-size="11.5" fill="#1F2937">DI</text><path d="M128,370 L128,400" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)" marker-start="url(#m11sk)"/><rect x="178" y="420" width="56" height="40" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="206.0" y="444.2" text-anchor="middle" font-size="12" fill="#1F2937">ALU (16)</text><path d="M206,370 L206,420" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)" marker-start="url(#m11sk)"/><rect x="178" y="500" width="56" height="40" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="206.0" y="516.7" text-anchor="middle" font-size="12" fill="#1F2937">Flags</text><text x="206.0" y="531.7" text-anchor="middle" font-size="12" fill="#1F2937">(16)</text><path d="M206,460 L206,500" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><rect x="250" y="410" width="120" height="40" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="310.0" y="434.2" text-anchor="middle" font-size="12" fill="#1F2937">Decoding circuit</text><path d="M310,206 L310,410" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><path d="M250,196 L226,196 L226,370" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><rect x="250" y="500" width="120" height="46" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="310.0" y="519.7" text-anchor="middle" font-size="12" fill="#1F2937">Timing and</text><text x="310.0" y="534.7" text-anchor="middle" font-size="12" fill="#1F2937">control circuit</text><path d="M310,450 L310,500" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><path d="M310,546 L310,592" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)" marker-start="url(#m11sk)"/><text x="316" y="604" text-anchor="middle" font-size="11" font-weight="normal" fill="#1F2937">Clock and control signals</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Internal architecture of the 8086: bus interface unit (BIU) and execution unit (EU), with the wiring simplified. Adapted from K. M. Bhurchandi and A. K. Ray, <em>Advanced Microprocessors and Peripherals</em>, 3rd ed., Fig. 1.2.</p>
+</div>
+<ul>
+  <li><strong>Bus interface unit (BIU)</strong> — handles every transfer with memory and I/O. It holds the four segment registers, the instruction pointer IP, an <strong>address adder</strong> that forms the 20-bit physical address, and the <strong>instruction byte queue</strong>.</li>
+  <li><strong>Execution unit (EU)</strong> — holds the general registers, pointer and index registers, the 16-bit ALU and the flag register. Its decoding circuit takes opcode bytes from the queue, and the timing and control circuit produces the signals that carry out each instruction.</li>
+</ul>
+<p>The queue is a <strong>6-byte first-in first-out</strong> buffer. While the EU executes one instruction, the BIU uses the otherwise idle bus to fetch the next instruction bytes into the queue. When the EU needs the next opcode, it is usually already waiting. This overlapped fetch and execute makes the BIU and EU a simple <strong>pipeline</strong>.</p>
+
+<h2>Register Set</h2>
+<p>All 8086 registers are 16 bits wide. They fall into four groups.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Group</th><th>Registers</th><th>Main use</th></tr></thead>
+  <tbody>
+    <tr><td>General data</td><td>AX, BX, CX, DX</td><td>AX is the accumulator; BX holds an offset in some addressing modes; CX is the default counter for string and loop instructions; DX is an implicit operand in a few instructions. Each can be used as two 8-bit halves (AH/AL, BH/BL, CH/CL, DH/DL).</td></tr>
+    <tr><td>Segment</td><td>CS, DS, SS, ES</td><td>Hold the starting addresses of the code, data, stack and extra segments.</td></tr>
+    <tr><td>Pointer and index</td><td>IP, SP, BP, SI, DI</td><td>IP: offset of the next instruction in the code segment. SP and BP: offsets in the stack segment. SI and DI: source and destination offsets, used heavily by string instructions.</td></tr>
+    <tr><td>Flags</td><td>Flag register</td><td>Status of the last ALU result plus three control bits.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>The flag register</h3>
+<p>The 16-bit flag register holds six <strong>status flags</strong>, set by ALU results, and three <strong>control flags</strong>, set by the programmer. Unused bits are marked X.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Bit</th><th>15–12</th><th>11</th><th>10</th><th>9</th><th>8</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr></thead>
+  <tbody><tr><td>Flag</td><td>X</td><td>O</td><td>D</td><td>I</td><td>T</td><td>S</td><td>Z</td><td>X</td><td>AC</td><td>X</td><td>P</td><td>X</td><td>CY</td></tr></tbody>
+</table>
+</div>
+<ul>
+  <li><strong>Status flags:</strong> CY (carry out of, or borrow into, the MSB), P (lower byte of the result has an even number of 1s), AC (carry or borrow at bit 3, used for BCD), Z (result is zero), S (sign: equals the MSB of the result), O (signed overflow: the result does not fit in the destination).</li>
+  <li><strong>Control flags:</strong> T (trap: single-step after each instruction), I (interrupt enable: maskable interrupts are recognised when 1), D (direction: 0 = string instructions auto-increment, 1 = auto-decrement).</li>
+</ul>
+
+<h2>Memory Segmentation and the Physical Address</h2>
+<p>The 8086 has 20 address lines, so it can address 1 Mbyte (00000H to FFFFFH). Its registers are only 16 bits wide, so an address is given in two parts: a <strong>segment</strong> value in a segment register and a 16-bit <strong>offset</strong>. Each segment can hold up to 64 Kbytes (offsets 0000H to FFFFH). The BIU's adder forms the physical address (PA):</p>
+<p style="text-align:center"><strong>PA = segment × 10H + offset</strong></p>
+<p>Multiplying by 10H is the same as shifting the segment value left by four bits, that is, appending one hex zero.</p>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Physical address formation in the 8086. The segment register value 1005H is shifted left by four bits to give 10050H. The adder adds the offset 5555H from IP to give the 20-bit physical address 155A5H." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Physical address formation in the 8086. The segment register value 1005H is shifted left by four bits to give 10050H. The adder adds the offset 5555H from IP to give the 20-bit physical address 155A5H.</title><defs><marker id="m12ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m12sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m12ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m12so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="20" y="20" width="160" height="46" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="100.0" y="39.6" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Segment register (CS)</text><text x="100.0" y="55.2" text-anchor="middle" font-size="12.5" fill="#1F2937">1005H</text><rect x="220" y="20" width="160" height="46" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="300.0" y="39.6" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Offset (IP)</text><text x="300.0" y="55.2" text-anchor="middle" font-size="12.5" fill="#1F2937">5555H</text><path d="M100,66 L100,104" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m12ak)"/><rect x="20" y="104" width="160" height="46" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="100.0" y="123.6" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Shift left 4 bits (×10H)</text><text x="100.0" y="139.2" text-anchor="middle" font-size="12.5" fill="#1F2937">10050H</text><rect x="140" y="186" width="120" height="40" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="200.0" y="210.4" text-anchor="middle" font-size="12.5" fill="#1F2937">Adder (+)</text><path d="M100,150 L100,206 L140,206" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m12ak)"/><path d="M300,66 L300,206 L260,206" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m12ak)"/><path d="M200,226 L200,263" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m12ak)"/><rect x="100.0" y="263.0" width="200" height="46" rx="23.0" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="200.0" y="282.6" text-anchor="middle" font-size="12.5" fill="#1F2937">Physical address</text><text x="200.0" y="298.2" text-anchor="middle" font-size="12.5" fill="#1F2937">155A5H (20 bits)</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Forming the 20-bit physical address from a segment value and an offset, using the values of the first example below.</p>
+</div>
+
+<div class="box box-eg">
+  <p><strong>Example — forming physical addresses.</strong></p>
+  <ul>
+    <li><strong>Case 1:</strong> CS = 1005H, IP = 5555H. Shifted segment = 10050H. PA = 10050H + 5555H = <strong>155A5H</strong>.</li>
+    <li><strong>Case 2 (overlapping segments):</strong> CS = 1000H, IP = 1A00H gives 10000H + 1A00H = 11A00H. CS = 1100H, IP = 0A00H gives 11000H + 0A00H = 11A00H. Two different segment:offset pairs reach the <em>same</em> byte, because the two segments overlap.</li>
+  </ul>
+</div>
+
+<p>Each type of access has a default segment: instruction fetches use CS:IP, stack accesses use SS:SP (or SS with BP), data accesses use DS, and string destinations use ES. Segmentation lets a program use 1 Mbyte with 16-bit registers, keeps code, data and stack apart, and lets a program be loaded at a different place each time it runs (relocation).</p>
+<p>The 1 Mbyte is built as two 512-Kbyte banks: an <strong>even bank</strong> on data lines D<sub>0</sub>–D<sub>7</sub> and an <strong>odd bank</strong> on D<sub>8</sub>–D<sub>15</sub>, selected by A<sub>0</sub> and BHE. A word at an even address needs one bus cycle; a word at an odd address needs two. Two areas are reserved: 00000H–003FFH holds the interrupt vector table (256 vectors × 4 bytes = 1 Kbyte), and FFFF0H–FFFFFH holds the start-up code, because the 8086 begins execution at FFFF0H after reset.</p>
+
+<h2>Addressing Modes</h2>
+<p>An addressing mode is the way an instruction locates its operand. In the table, DS = 2000H, BX = 0100H, SI = 0020H and the displacement is 40H, so 10H × DS = 20000H.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Mode</th><th>Example</th><th>Operand is…</th><th>PA of operand</th></tr></thead>
+  <tbody>
+    <tr><td>Immediate</td><td><code>MOV AX, 0025H</code></td><td>in the instruction itself</td><td>—</td></tr>
+    <tr><td>Register</td><td><code>MOV BX, AX</code></td><td>in a register</td><td>—</td></tr>
+    <tr><td>Direct</td><td><code>MOV AX, [0500H]</code></td><td>at the offset given in the instruction</td><td>20500H</td></tr>
+    <tr><td>Register indirect</td><td><code>MOV AX, [BX]</code></td><td>at the offset held in BX (or SI, DI)</td><td>20100H</td></tr>
+    <tr><td>Indexed</td><td><code>MOV AX, [SI]</code></td><td>at the offset held in an index register</td><td>20020H</td></tr>
+    <tr><td>Register relative</td><td><code>MOV AX, 40H[BX]</code></td><td>at register + displacement</td><td>20140H</td></tr>
+    <tr><td>Based indexed</td><td><code>MOV AX, [BX][SI]</code></td><td>at base + index</td><td>20120H</td></tr>
+    <tr><td>Relative based indexed</td><td><code>MOV AX, 40H[BX][SI]</code></td><td>at base + index + displacement</td><td>20160H</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Modes that use BP take SS, not DS, as their default segment. For jumps and calls there are four more modes: <strong>intrasegment direct</strong> (signed displacement added to IP, same segment), <strong>intrasegment indirect</strong> (new IP taken from a register or memory, e.g. <code>JMP [BX]</code>), <strong>intersegment direct</strong> (new CS and IP given in the instruction, e.g. <code>JMP 5000H:2000H</code>) and <strong>intersegment indirect</strong> (new IP and CS read from four bytes in memory).</p>
+
+<h2>Instruction Groups at a Glance</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Group</th><th>Examples</th><th>What they do</th></tr></thead>
+  <tbody>
+    <tr><td>Data copy/transfer</td><td>MOV, PUSH, POP, XCHG, IN, OUT, LEA</td><td>Copy data between registers, memory and ports</td></tr>
+    <tr><td>Arithmetic and logical</td><td>ADD, ADC, SUB, CMP, MUL, DIV, AND, OR, XOR, NOT</td><td>Calculate and compare</td></tr>
+    <tr><td>Branch</td><td>JMP, Jcc, CALL, RET, INT, IRET</td><td>Transfer control</td></tr>
+    <tr><td>Loop</td><td>LOOP, LOOPZ, LOOPNZ</td><td>Repeat using CX as the counter</td></tr>
+    <tr><td>Machine control</td><td>NOP, HLT, WAIT, LOCK</td><td>Control the processor</td></tr>
+    <tr><td>Flag manipulation</td><td>CLC, STC, CLD, STD, CLI, STI</td><td>Set or clear flags directly</td></tr>
+    <tr><td>Shift and rotate</td><td>SHL, SHR, SAR, ROL, ROR, RCL, RCR</td><td>Move bits left or right</td></tr>
+    <tr><td>String</td><td>MOVS, CMPS, SCAS, LODS, STOS (with REP)</td><td>Work on blocks of bytes or words</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Pin signals, minimum and maximum modes, bus timing and the full instruction list are left for supplementary pages.</p>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>The BIU fetches and forms addresses; the EU decodes and executes. The 6-byte queue overlaps the two.</li>
+    <li>All registers are 16-bit; AX–DX split into 8-bit halves.</li>
+    <li>PA = segment × 10H + offset gives a 20-bit address and 1 Mbyte of memory; segments are up to 64 Kbytes.</li>
+    <li>Six status flags (CY, P, AC, Z, S, O) and three control flags (T, I, D).</li>
+    <li>Memory operands can be reached in six ways, from direct to relative based indexed.</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="index.html">
+      <div class="nav-dir">← Unit 1</div>
+      <div class="nav-title">Unit 1 overview</div>
+    </a>
+    <a href="8051-architecture.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">8051 Microcontroller Architecture</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'fes';
+  const TOPIC_ID  = '8086-architecture';
+  const QUIZ = [
+    { q:"While the execution unit is executing an instruction, what does the bus interface unit of the 8086 usually do?", options:["Decodes the current instruction","Fetches the next instruction bytes into the queue","Updates the flag register","Waits until the execution unit finishes"], answer:1, explanation:"The BIU uses the free bus time to prefetch instruction bytes into the queue, overlapping fetch with execution." },
+    { q:"How long is the 8086 instruction byte queue?", options:["4 bytes","8 bytes","2 bytes","6 bytes"], answer:3, explanation:"The 8086 queue is a 6-byte first-in first-out buffer." },
+    { q:"If CS = 2340H and IP = 0076H, what is the physical address of the next instruction?", options:["23476H","02416H","23400H","2340076H"], answer:0, explanation:"PA = 2340H × 10H + 0076H = 23400H + 0076H = 23476H." },
+    { q:"Which 8086 flag makes string instructions process data from higher to lower addresses when it is 1?", options:["Trap flag T","Interrupt flag I","Direction flag D","Overflow flag O"], answer:2, explanation:"D = 1 selects auto-decrement; D = 0 selects auto-increment." },
+    { q:"What is the addressing mode of MOV AX, [BX][SI]?", options:["Register indirect","Based indexed","Register relative","Direct"], answer:1, explanation:"A base register (BX) plus an index register (SI), with no displacement, is based indexed addressing." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

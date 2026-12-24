@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>8051 Architecture and Memory Map | CHANDRAS EDU</title>
+  <meta name="description" content="The 8051 microcontroller: block diagram, register banks, PSW, internal RAM and SFR map, bit addressing, interrupts, stack, addressing modes and instructions.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/fes/unit1/8051-architecture">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="8051 Architecture and Memory Map | CHANDRAS EDU">
+  <meta property="og:description" content="The 8051 microcontroller: block diagram, register banks, PSW, internal RAM and SFR map, bit addressing, interrupts, stack, addressing modes and instructions.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/fes/unit1/8051-architecture">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Foundations of Embedded Systems — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="8051 Architecture and Memory Map | CHANDRAS EDU">
+  <meta name="twitter:description" content="The 8051 microcontroller: block diagram, register banks, PSW, internal RAM and SFR map, bit addressing, interrupts, stack, addressing modes and instructions.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/fes-v7.png">
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Courses", "item": "https://chandrashaker.com/courses/"}, {"@type": "ListItem", "position": 2, "name": "FES", "item": "https://chandrashaker.com/courses/academic/fes/"}, {"@type": "ListItem", "position": 3, "name": "Unit 1", "item": "https://chandrashaker.com/courses/academic/fes/unit1/"}, {"@type": "ListItem", "position": 4, "name": "8051 Microcontroller Architecture"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource", "name": "8051 Microcontroller Architecture and Memory Organisation", "description": "The 8051 microcontroller: block diagram, register banks, PSW, internal RAM and SFR map, bit addressing, interrupts, stack, addressing modes and instructions.", "url": "https://chandrashaker.com/courses/academic/fes/unit1/8051-architecture", "image": "https://chandrashaker.com/courses/images/og/fes-v7.png", "learningResourceType": "Lesson", "educationalLevel": "Undergraduate", "about": {"@type": "Thing", "name": "Foundations of Embedded Systems"}, "isPartOf": {"@type": "Course", "name": "Foundations of Embedded Systems", "provider": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}, "publisher": {"@type": "Organization", "name": "CHANDRAS EDU", "url": "https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">FES</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>8086 and 8051</span><span class="sep">/</span>
+    <span class="cur">8051 Microcontroller Architecture</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">FES › Unit 1: 8086, 8051 and Cortex-M3 › Topic 2</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">8051 Microcontroller Architecture and Memory Organisation</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 13 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>A <strong>microcontroller</strong> puts a processor, memory, I/O ports and peripherals such as timers on one chip, so a small control system needs very few extra parts. Intel's <strong>8051</strong> is the classic 8-bit microcontroller. This page covers its blocks, registers, memory map and instructions, and ends with a comparison with the 8086. In this page, hexadecimal numbers are written with an H suffix, as in <code>30H</code>.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>The 8051 is a complete small computer on one chip: an 8-bit CPU, 4 Kbytes of program ROM, 128 bytes of RAM, four 8-bit ports, two timers and a serial port. Its RAM starts with four banks of eight working registers, then a bit-addressable area, then ordinary bytes. Special function registers above 80H control everything else.</p>
+</div>
+
+<h2>The 8051 Family</h2>
+<p>The 8051 belongs to Intel's MCS-51 family, which shares one instruction set and a similar architecture. The 8031 has no on-chip program ROM, the 8051 has 4 Kbytes of on-chip ROM, and the 8751 has 4 Kbytes of EPROM. The basic members have 128 bytes of on-chip RAM, four 8-bit I/O ports, two 16-bit timers and one serial port (UART); some later versions have 256 bytes of RAM and a third timer.</p>
+
+<h2>Architecture Blocks</h2>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 530" role="img" aria-label="Simplified 8051 block diagram. An 8-bit internal bus in the centre links, on the left, the on-chip ROM (4 KB), internal RAM (128 bytes), accumulator, B register, ALU with temporary registers, PSW and stack pointer, and on the right, the program counter, data pointer DPTR, ports P0 to P3, timers T0 and T1, serial port, interrupt control and the timing and control unit, which is driven by the on-chip oscillator." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Simplified 8051 block diagram. An 8-bit internal bus in the centre links, on the left, the on-chip ROM (4 KB), internal RAM (128 bytes), accumulator, B register, ALU with temporary registers, PSW and stack pointer, and on the right, the program counter, data pointer DPTR, ports P0 to P3, timers T0 and T1, serial port, interrupt control and the timing and control unit, which is driven by the on-chip oscillator.</title><defs><marker id="m21ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m21sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m21ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m21so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><path d="M200,30 L200,468" stroke="#1565C0" stroke-width="4"/><text x="200" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#1565C0">8-bit internal bus</text><rect x="16" y="36" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="53.7" text-anchor="middle" font-size="12" fill="#1F2937">ROM (4 KB)</text><text x="88.0" y="68.7" text-anchor="middle" font-size="12" fill="#1F2937">program memory</text><path d="M160,57.0 L200,57.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="16" y="95" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="112.7" text-anchor="middle" font-size="12" fill="#1F2937">Internal RAM</text><text x="88.0" y="127.7" text-anchor="middle" font-size="12" fill="#1F2937">(128 bytes)</text><path d="M160,116.0 L200,116.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="16" y="154" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="171.7" text-anchor="middle" font-size="12" fill="#1F2937">Accumulator</text><text x="88.0" y="186.7" text-anchor="middle" font-size="12" fill="#1F2937">(ACC, A)</text><path d="M160,175.0 L200,175.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="16" y="213" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="238.2" text-anchor="middle" font-size="12" fill="#1F2937">B register</text><path d="M160,234.0 L200,234.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="16" y="272" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="289.7" text-anchor="middle" font-size="12" fill="#1F2937">ALU</text><text x="88.0" y="304.7" text-anchor="middle" font-size="12" fill="#1F2937">(TMP1, TMP2)</text><path d="M160,293.0 L200,293.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="16" y="331" width="144" height="42" rx="6" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="88.0" y="356.2" text-anchor="middle" font-size="12" fill="#1F2937">PSW (flags)</text><path d="M160,352.0 L200,352.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="16" y="390" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="88.0" y="407.7" text-anchor="middle" font-size="12" fill="#1F2937">Stack pointer</text><text x="88.0" y="422.7" text-anchor="middle" font-size="12" fill="#1F2937">(SP)</text><path d="M160,411.0 L200,411.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="240" y="36" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="312.0" y="53.7" text-anchor="middle" font-size="12" fill="#1F2937">Program counter</text><text x="312.0" y="68.7" text-anchor="middle" font-size="12" fill="#1F2937">(PC)</text><path d="M240,57.0 L200,57.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="240" y="95" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="312.0" y="112.7" text-anchor="middle" font-size="12" fill="#1F2937">Data pointer</text><text x="312.0" y="127.7" text-anchor="middle" font-size="12" fill="#1F2937">(DPTR)</text><path d="M240,116.0 L200,116.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="240" y="154" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="312.0" y="171.7" text-anchor="middle" font-size="12" fill="#1F2937">Ports P0–P3</text><text x="312.0" y="186.7" text-anchor="middle" font-size="12" fill="#1F2937">(latch + driver)</text><path d="M240,175.0 L200,175.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="240" y="213" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="312.0" y="238.2" text-anchor="middle" font-size="12" fill="#1F2937">Timers T0, T1</text><path d="M240,234.0 L200,234.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="240" y="272" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="312.0" y="289.7" text-anchor="middle" font-size="12" fill="#1F2937">Serial port</text><text x="312.0" y="304.7" text-anchor="middle" font-size="12" fill="#1F2937">(SBUF)</text><path d="M240,293.0 L200,293.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="240" y="331" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="312.0" y="348.7" text-anchor="middle" font-size="12" fill="#1F2937">Interrupt control</text><text x="312.0" y="363.7" text-anchor="middle" font-size="12" fill="#1F2937">(IE, IP)</text><path d="M240,352.0 L200,352.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="240" y="390" width="144" height="42" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="312.0" y="407.7" text-anchor="middle" font-size="12" fill="#1F2937">Timing and</text><text x="312.0" y="422.7" text-anchor="middle" font-size="12" fill="#1F2937">control</text><path d="M240,411.0 L200,411.0" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)" marker-start="url(#m21sk)"/><rect x="240.0" y="466.0" width="144" height="36" rx="18.0" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="312.0" y="480.7" text-anchor="middle" font-size="12" fill="#1F2937">Oscillator</text><text x="312.0" y="495.7" text-anchor="middle" font-size="12" fill="#1F2937">(XTAL1, XTAL2)</text><path d="M312,466 L312,432" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m21ak)"/></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Simplified block diagram of the 8051; every block shares the internal bus. Adapted from K. M. Bhurchandi and A. K. Ray, <em>Advanced Microprocessors and Peripherals</em>, 3rd ed., Fig. 17.2.</p>
+</div>
+<ul>
+  <li><strong>Accumulator (A or ACC)</strong> — the main operand register; <strong>B register</strong> — second operand for multiply and divide, otherwise a scratch register.</li>
+  <li><strong>ALU</strong> — 8-bit arithmetic and logic on operands held in two temporary registers (TMP1, TMP2) that programs cannot access.</li>
+  <li><strong>PSW</strong> — the flag register (next section).</li>
+  <li><strong>Stack pointer (SP)</strong> — 8-bit; reset value 07H; incremented <em>before</em> each push.</li>
+  <li><strong>Data pointer (DPTR)</strong> — 16-bit register made of DPH and DPL; holds external data memory addresses.</li>
+  <li><strong>Program counter (PC)</strong> — 16-bit address of the next instruction.</li>
+  <li><strong>Ports P0–P3</strong> — a latch and a driver for each 8-bit port. P0 doubles as the multiplexed low address/data bus and P2 as the high address byte when external memory is used; P3 pins have alternate functions (serial RXD/TXD, interrupt inputs, timer inputs, external RD and WR).</li>
+  <li><strong>Timers</strong> — two 16-bit timer/counters, each read as a high and low byte (TH0/TL0, TH1/TL1); <strong>serial port</strong> — SBUF holds a transmit buffer and a receive buffer.</li>
+  <li><strong>Control registers</strong> — IE and IP (interrupts), TMOD and TCON (timers), SCON (serial port) and PCON (power control).</li>
+  <li><strong>Timing and control</strong> — produces all internal and external control signals from the on-chip <strong>oscillator</strong>, which needs a crystal across XTAL1 and XTAL2.</li>
+</ul>
+
+<h2>Register Set and Register Banks</h2>
+<p>Apart from R0–R7 (which are ordinary RAM bytes, see below), the 8051's registers, including A and B, are <strong>special function registers (SFRs)</strong>: 21 eight-bit registers at addresses 80H to FFH. The first 32 bytes of internal RAM (00H to 1FH) form <strong>four register banks</strong>, each holding eight registers R0 to R7. Only one bank is active at a time; bits RS<sub>1</sub> and RS<sub>0</sub> of the PSW choose it.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>RS<sub>1</sub></th><th>RS<sub>0</sub></th><th>Bank</th><th>Addresses of R0–R7</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>0</td><td>0</td><td>00H–07H</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td><td>08H–0FH</td></tr>
+    <tr><td>1</td><td>0</td><td>2</td><td>10H–17H</td></tr>
+    <tr><td>1</td><td>1</td><td>3</td><td>18H–1FH</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="box box-eg">
+  <p><strong>Example — selecting bank 2.</strong> Bank 2 needs RS<sub>1</sub> = 1 and RS<sub>0</sub> = 0. RS<sub>1</sub> is PSW bit 4 and RS<sub>0</sub> is bit 3, so <code>MOV PSW, #10H</code> (0001 0000 in binary) selects bank 2 with the other flags cleared. Now R0 is the byte at 10H and R5 is the byte at 10H + 5 = 15H.</p>
+</div>
+
+<h2>Program Status Word (PSW)</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Bit</th><th>D7</th><th>D6</th><th>D5</th><th>D4</th><th>D3</th><th>D2</th><th>D1</th><th>D0</th></tr></thead>
+  <tbody><tr><td>Flag</td><td>CY</td><td>AC</td><td>F0</td><td>RS<sub>1</sub></td><td>RS<sub>0</sub></td><td>OV</td><td>—</td><td>P</td></tr></tbody>
+</table>
+</div>
+<p>CY is the carry flag, AC the auxiliary carry (for BCD), F0 a general-purpose user flag, RS<sub>1</sub>/RS<sub>0</sub> the bank select bits, OV the overflow flag, D1 a user-definable bit, and P the parity flag, which hardware updates every instruction cycle: P = 1 when the accumulator holds an odd number of 1s.</p>
+
+<h2>Memory Organisation</h2>
+<p>The 8051 keeps <strong>program memory</strong> and <strong>data memory</strong> as separate address spaces.</p>
+<ul>
+  <li><strong>Program memory:</strong> 4 Kbytes on chip (0000H–0FFFH) and up to 64 Kbytes external (0000H–FFFFH). With the EA pin high, the on-chip ROM is used first; with EA low, all code comes from external memory. External code is read with the PSEN strobe.</li>
+  <li><strong>External data memory:</strong> up to 64 Kbytes (0000H–FFFFH), addressed through DPTR (or R0/R1) with the MOVX instruction and the RD and WR signals.</li>
+  <li><strong>Internal data memory:</strong> 128 bytes of RAM at 00H–7FH plus the SFR space at 80H–FFH, shown below.</li>
+</ul>
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-label="8051 internal data memory map. Addresses 00H to 1FH hold four register banks of R0 to R7, selected by RS1 and RS0 in the PSW. Addresses 20H to 2FH are bit-addressable, giving bit addresses 00H to 7FH. Addresses 30H to 7FH are general-purpose byte RAM. Addresses 80H to FFH are the special function registers, reached only by direct addressing." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>8051 internal data memory map. Addresses 00H to 1FH hold four register banks of R0 to R7, selected by RS1 and RS0 in the PSW. Addresses 20H to 2FH are bit-addressable, giving bit addresses 00H to 7FH. Addresses 30H to 7FH are general-purpose byte RAM. Addresses 80H to FFH are the special function registers, reached only by direct addressing.</title><defs><marker id="m22ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m22sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m22ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m22so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><text x="208.0" y="26" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F2937">Internal data memory</text><rect x="118" y="40" width="180" height="70" rx="0" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="208.0" y="71.7" text-anchor="middle" font-size="12" fill="#1F2937">Special function</text><text x="208.0" y="86.7" text-anchor="middle" font-size="12" fill="#1F2937">registers (SFRs)</text><text x="110" y="79.0" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">80H–FFH</text><text x="306" y="79.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">direct only</text><rect x="118" y="124" width="180" height="80" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="208.0" y="160.7" text-anchor="middle" font-size="12" fill="#1F2937">General-purpose RAM</text><text x="208.0" y="175.7" text-anchor="middle" font-size="12" fill="#1F2937">(scratch pad, stack)</text><text x="110" y="168.0" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">30H–7FH</text><text x="306" y="168.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">byte access</text><rect x="118" y="204" width="180" height="60" rx="0" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.6"/><text x="208.0" y="230.7" text-anchor="middle" font-size="12" fill="#1F2937">Bit-addressable area</text><text x="208.0" y="245.7" text-anchor="middle" font-size="12" fill="#1F2937">(bits 00H–7FH)</text><text x="110" y="238.0" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">20H–2FH</text><text x="306" y="238.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">128 bits</text><rect x="118" y="264" width="180" height="36" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="208.0" y="286.2" text-anchor="middle" font-size="12" fill="#1F2937">Bank 3 (R0–R7)</text><text x="110" y="286.0" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">18H–1FH</text><text x="306" y="286.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">RS₁RS₀ = 11</text><rect x="118" y="300" width="180" height="36" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="208.0" y="322.2" text-anchor="middle" font-size="12" fill="#1F2937">Bank 2 (R0–R7)</text><text x="110" y="322.0" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">10H–17H</text><text x="306" y="322.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">RS₁RS₀ = 10</text><rect x="118" y="336" width="180" height="36" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="208.0" y="358.2" text-anchor="middle" font-size="12" fill="#1F2937">Bank 1 (R0–R7)</text><text x="110" y="358.0" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">08H–0FH</text><text x="306" y="358.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">RS₁RS₀ = 01</text><rect x="118" y="372" width="180" height="36" rx="0" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="208.0" y="394.2" text-anchor="middle" font-size="12" fill="#1F2937">Bank 0 (R0–R7)</text><text x="110" y="394.0" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">00H–07H</text><text x="306" y="394.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">RS₁RS₀ = 00</text><text x="208.0" y="432" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Lower 128 bytes: 00H–7FH (direct or indirect)</text><text x="208.0" y="450" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Reset: SP = 07H, bank 0 selected</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Internal data memory of the 8051: register banks, bit-addressable area, general-purpose RAM and SFR space (not to scale). Adapted from K. M. Bhurchandi and A. K. Ray, <em>Advanced Microprocessors and Peripherals</em>, 3rd ed., Figs. 17.6 and 17.7.</p>
+</div>
+<p>The lower 128 bytes have three sections: register banks (00H–1FH), a <strong>bit-addressable</strong> block (20H–2FH, 16 bytes = 128 bits with bit addresses 00H–7FH), and general byte RAM (30H–7FH), often used for the stack. Lower RAM can be reached by direct or indirect addressing; the SFRs only by direct addressing. In versions with 256 bytes of RAM, the upper 128 bytes share addresses 80H–FFH with the SFRs and are reached only by indirect addressing.</p>
+<div class="box box-eg">
+  <p><strong>Example — bit address in the bit-addressable area.</strong> Bit address = (byte address − 20H) × 8 + bit number. For bit 3 of byte 25H: (25H − 20H) × 8 + 3 = 5 × 8 + 3 = 43 = <strong>2BH</strong>. This bit can also be written as <code>25H.3</code>, e.g. <code>SETB 2BH</code>.</p>
+</div>
+<p>Some SFRs are bit-addressable too. A few common SFR addresses:</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>SFR</th><th>Address</th><th>Bit-addressable</th><th>SFR</th><th>Address</th><th>Bit-addressable</th></tr></thead>
+  <tbody>
+    <tr><td>P0</td><td>80H</td><td>Yes</td><td>P1</td><td>90H</td><td>Yes</td></tr>
+    <tr><td>SP</td><td>81H</td><td>No</td><td>SCON</td><td>98H</td><td>Yes</td></tr>
+    <tr><td>DPL / DPH</td><td>82H / 83H</td><td>No</td><td>SBUF</td><td>99H</td><td>No</td></tr>
+    <tr><td>PCON</td><td>87H</td><td>No</td><td>P2</td><td>A0H</td><td>Yes</td></tr>
+    <tr><td>TCON</td><td>88H</td><td>Yes</td><td>IE</td><td>A8H</td><td>Yes</td></tr>
+    <tr><td>TMOD</td><td>89H</td><td>No</td><td>P3</td><td>B0H</td><td>Yes</td></tr>
+    <tr><td>TL0 / TL1</td><td>8AH / 8BH</td><td>No</td><td>IP</td><td>B8H</td><td>Yes</td></tr>
+    <tr><td>TH0 / TH1</td><td>8CH / 8DH</td><td>No</td><td>PSW</td><td>D0H</td><td>Yes</td></tr>
+    <tr><td>ACC</td><td>E0H</td><td>Yes</td><td>B</td><td>F0H</td><td>Yes</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Notice that every bit-addressable SFR in this table has an address ending in 0H or 8H.</p>
+
+<h2>Interrupts and Stack</h2>
+<p>The 8051 has <strong>five interrupt sources</strong>. The IE register enables them and the IP register gives each one of two priority levels. Within the same level, they are served in the fixed order below, each from its own vector address.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Source</th><th>Order within a level</th><th>Vector</th></tr></thead>
+  <tbody>
+    <tr><td>External INT0</td><td>1 (highest)</td><td>0003H</td></tr>
+    <tr><td>Timer 0 overflow</td><td>2</td><td>000BH</td></tr>
+    <tr><td>External INT1</td><td>3</td><td>0013H</td></tr>
+    <tr><td>Timer 1 overflow</td><td>4</td><td>001BH</td></tr>
+    <tr><td>Serial port (RI or TI)</td><td>5 (lowest)</td><td>0023H</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The stack lives in internal RAM and is 8 bits wide. Because SP is <em>incremented before</em> a push, the stack grows <strong>upward</strong>: after reset (SP = 07H) the first PUSH writes to 08H, which is inside bank 1. Programs that use banks 1–3 therefore move SP higher first, for example <code>MOV SP, #2FH</code> so that the first push goes to 30H.</p>
+
+<h2>Addressing Modes and Instruction Groups</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Mode</th><th>Example</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Direct</td><td><code>MOV A, 40H</code></td><td>Operand at internal RAM or SFR address 40H</td></tr>
+    <tr><td>Indirect</td><td><code>MOV A, @R1</code></td><td>Operand at the address held in R0 or R1 (DPTR with MOVX for external data)</td></tr>
+    <tr><td>Register</td><td><code>MOV A, R3</code></td><td>Operand in R0–R7 of the selected bank</td></tr>
+    <tr><td>Register specific (implicit)</td><td><code>CPL A</code></td><td>Instruction always works on one register</td></tr>
+    <tr><td>Immediate</td><td><code>MOV A, #25H</code></td><td>Constant in the instruction</td></tr>
+    <tr><td>Indexed</td><td><code>MOVC A, @A+DPTR</code></td><td>Program-memory byte at A + DPTR (or A + PC); used for look-up tables</td></tr>
+  </tbody>
+</table>
+</div>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Group</th><th>Examples</th></tr></thead>
+  <tbody>
+    <tr><td>Data transfer</td><td>MOV, MOVX, MOVC, PUSH, POP, XCH, XCHD</td></tr>
+    <tr><td>Arithmetic</td><td>ADD, ADDC, SUBB, INC, DEC, MUL AB, DIV AB, DA A</td></tr>
+    <tr><td>Logical</td><td>ANL, ORL, XRL, CLR A, CPL A, RL, RLC, RR, RRC, SWAP</td></tr>
+    <tr><td>Boolean (single-bit)</td><td>SETB bit, CLR bit, CPL bit, ANL C,bit, ORL C,bit, MOV C,bit</td></tr>
+    <tr><td>Control transfer</td><td>LJMP, AJMP, SJMP, JZ, JNZ, JC, JB, DJNZ, CJNE, LCALL, ACALL, RET, RETI</td></tr>
+  </tbody>
+</table>
+</div>
+<p>There is no plain SUB instruction: clear CY first and use SUBB. Pin signals, the full instruction list and timer and serial programming are left for supplementary pages.</p>
+
+<h2>8086 and 8051 Compared</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Feature</th><th>8086</th><th>8051</th></tr></thead>
+  <tbody>
+    <tr><td>Type</td><td>Microprocessor (CPU only)</td><td>Microcontroller (CPU + memory + I/O)</td></tr>
+    <tr><td>Data width</td><td>16-bit</td><td>8-bit</td></tr>
+    <tr><td>Address space</td><td>1 Mbyte (20-bit), one segmented space</td><td>64 Kbytes program + 64 Kbytes data, separate spaces</td></tr>
+    <tr><td>On-chip memory</td><td>None</td><td>4 Kbytes ROM, 128 bytes RAM</td></tr>
+    <tr><td>On-chip I/O</td><td>None (external chips)</td><td>Four 8-bit ports, two timers, one UART</td></tr>
+    <tr><td>Stack</td><td>In memory, grows downward</td><td>In internal RAM, grows upward</td></tr>
+    <tr><td>Typical use</td><td>General-purpose computing</td><td>Small dedicated control systems</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>The 8051 has an 8-bit CPU, 4 Kbytes ROM, 128 bytes RAM, four ports, two timers and a UART on one chip.</li>
+    <li>RAM 00H–1FH holds four banks of R0–R7, selected by RS<sub>1</sub> and RS<sub>0</sub> in the PSW.</li>
+    <li>20H–2FH is bit-addressable (bits 00H–7FH); SFRs sit at 80H–FFH and need direct addressing.</li>
+    <li>SP resets to 07H and the stack grows upward.</li>
+    <li>Program and data memory are separate spaces.</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="8086-architecture.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">8086 Microprocessor Architecture</div>
+    </a>
+    <a href="cortex-m3-introduction.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Microcontrollers and the Cortex-M3</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'fes';
+  const TOPIC_ID  = '8051-architecture';
+  const QUIZ = [
+    { q:"The PSW of an 8051 holds 18H. Which register bank is selected?", options:["Bank 0","Bank 1","Bank 2","Bank 3"], answer:3, explanation:"18H = 0001 1000: RS1 (bit 4) = 1 and RS0 (bit 3) = 1, which selects bank 3 (18H–1FH)." },
+    { q:"What is the bit address of bit 7 of internal RAM byte 2FH?", options:["7FH","2FH","77H","F7H"], answer:0, explanation:"(2FH − 20H) × 8 + 7 = 15 × 8 + 7 = 127 = 7FH, the last bit of the bit-addressable area." },
+    { q:"Which PSW bit is the overflow flag OV?", options:["D7","D2","D0","D5"], answer:1, explanation:"PSW: D7 CY, D6 AC, D5 F0, D4 RS1, D3 RS0, D2 OV, D1 user bit, D0 P." },
+    { q:"Which of these does the 8051 have on chip but the 8086 does not?", options:["A 16-bit ALU","Segment registers","I/O ports and timers","A 20-bit address bus"], answer:2, explanation:"The 8051 is a microcontroller with ports, timers and a UART on chip; the 8086 needs external chips for these." },
+    { q:"What is the addressing mode of MOV A, @R0?", options:["Indirect","Direct","Immediate","Indexed"], answer:0, explanation:"@R0 means the operand is at the internal RAM address held in R0: indirect addressing." }
+  ];
+
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>
