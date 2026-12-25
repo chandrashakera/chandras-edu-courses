@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Non-Inverting Amplifier and Voltage Follower | CHANDRAS EDU</title>
+  <meta name="description" content="The non-inverting amplifier with voltage-series feedback: gain 1 + RF/R1, input and output resistance, bandwidth with feedback, and the voltage follower.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ldica/unit1/non-inverting-amplifier">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Non-Inverting Amplifier and Voltage Follower | CHANDRAS EDU">
+  <meta property="og:description" content="The non-inverting amplifier with voltage-series feedback: gain 1 + RF/R1, input and output resistance, bandwidth with feedback, and the voltage follower.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ldica/unit1/non-inverting-amplifier">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linear and Digital IC Applications — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Non-Inverting Amplifier and Voltage Follower | CHANDRAS EDU">
+  <meta name="twitter:description" content="The non-inverting amplifier with voltage-series feedback: gain 1 + RF/R1, input and output resistance, bandwidth with feedback, and the voltage follower.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"LDICA","item":"https://chandrashaker.com/courses/academic/ldica/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ldica/unit1/"},{"@type":"ListItem","position":4,"name":"Non-Inverting Amplifier and Voltage Follower"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Non-Inverting Amplifier and Voltage Follower","description":"The non-inverting amplifier with voltage-series feedback: gain 1 + RF/R1, input and output resistance, bandwidth with feedback, and the voltage follower.","url":"https://chandrashaker.com/courses/academic/ldica/unit1/non-inverting-amplifier","image":"https://chandrashaker.com/courses/images/og/ldica-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Linear and Digital IC Applications"},"isPartOf":{"@type":"Course","name":"Linear and Digital IC Applications","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Linear and Digital IC Applications</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Basic Op-Amp Configurations</span><span class="sep">/</span>
+    <span class="cur">Non-Inverting Amplifier and Voltage Follower</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">LDICA › Unit 1: Operational Amplifiers › Topic 5</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Non-Inverting Amplifier and Voltage Follower</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 14 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>An open-loop op-amp saturates on the smallest signal. Feeding part of the output back to the inverting input — <strong>negative feedback</strong> — turns it into a precise, stable amplifier. This topic studies the first feedback circuit, the <strong>non-inverting amplifier</strong>, and its special case, the <strong>voltage follower</strong>.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>In a non-inverting amplifier, two resistors feed a fixed fraction of the output back to the inverting input. The op-amp adjusts its output until that fed-back voltage equals the input, so the gain depends only on the two resistors: A<sub>F</sub> = 1 + R<sub>F</sub>/R<sub>1</sub>. Feedback also raises the input resistance, lowers the output resistance and widens the bandwidth.</p>
+</div>
+
+<h2>Negative Feedback</h2>
+<p>Besides being too large, the open-loop gain A is not even constant: it changes with temperature, supply voltage and from one unit to the next, and its bandwidth is only a few hertz. <strong>Feedback</strong> means returning part of the output signal to the input. If the returned signal opposes the input (it is 180° out of phase), the feedback is <strong>negative</strong> (degenerative); if it aids the input, it is <strong>positive</strong> (regenerative), which is used in oscillators.</p>
+<p>Negative feedback reduces the gain, but in return it:</p>
+<ul>
+  <li>stabilises the gain, so it depends on resistors rather than on A;</li>
+  <li>increases the bandwidth;</li>
+  <li>changes the input and output resistances (here, towards their ideal values);</li>
+  <li>reduces distortion and the effects of offset, temperature and supply changes.</li>
+</ul>
+<p>An op-amp with feedback is a <strong>feedback</strong> or <strong>closed-loop amplifier</strong>. It has two parts, the op-amp and the feedback circuit, which can be joined in four ways — voltage-series, voltage-shunt, current-series and current-shunt — depending on whether the output <em>voltage</em> or <em>current</em> is sampled and whether the fed-back signal is applied in <em>series</em> or in <em>shunt</em> (parallel) with the input. The two most used are voltage-series (the non-inverting amplifier, this topic) and voltage-shunt (the inverting amplifier, next topic).</p>
+
+<h2>The Voltage-Series Feedback Amplifier</h2>
+<p>In the non-inverting amplifier, the input v<sub>in</sub> drives the noninverting input. The feedback circuit is a voltage divider: R<sub>F</sub> from the output to the inverting input and R<sub>1</sub> from the inverting input to ground. The divider samples the output voltage and feeds the voltage across R<sub>1</sub>, v<sub>f</sub>, in series with the input.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 312 391" role="img" aria-label="(a) Noninverting amplifier: the input vin goes to the noninverting (+) input; the feedback resistor RF runs from the output vo to the inverting (−) input, and R1 runs from the inverting input to ground. (b) Voltage follower: the input vin goes to the noninverting input and the output vo is connected directly back to the inverting input." style="width:100%;height:auto;max-width:312px;display:block;margin:0 auto;min-width:312px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>(a) Noninverting amplifier: the input vin goes to the noninverting (+) input; the feedback resistor RF runs from the output vo to the inverting (−) input, and R1 runs from the inverting input to ground. (b) Voltage follower: the input vin goes to the noninverting input and the output vo is connected directly back to the inverting input.</title><g transform="translate(102.985 75.9)"><path d="M 22.5,-0.0 L 22.5,45 L 100.442,-0 L 22.5,-45 L 22.5,-0 M 100.442,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,22.5 L 35.843,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,-22.5 L 35.843,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 32.242785792574935,-26.099999999999998 L 32.243,-18.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L 22.5,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L 22.5,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 100.44228634059947,-0.0 L 122.942,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L -28.8,-22.5 L -57.6,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L -10.8,22.5 L -21.6,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -21.599999999999998,22.5 L -21.6,49.5 L -21.6,76.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -21.599999999999998,76.5 L 43.471,76.5 L 46.471,67.5 L 52.471,85.5 L 58.471,67.5 L 64.471,85.5 L 70.471,67.5 L 76.471,85.5 L 79.471,76.5 L 144.542,76.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.54228634059945,76.5 L 144.542,38.25 L 144.542,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -21.599999999999998,76.5 L -21.6,90.9 L -12.6,93.9 L -30.6,99.9 L -12.6,105.9 L -30.6,111.9 L -12.6,117.9 L -30.6,123.9 L -21.6,126.9 L -21.6,141.3" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -21.599999999999998,141.29999999999998 L -21.6,155.7 L -30.6,155.7 L -12.6,155.7 M -27.9,160.02 L -15.3,160.02 M -23.4,164.34 L -19.8,164.34" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.94228634059947,-0.0 L 148.142,-0 L 173.342,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 22.5,252.18 L 22.5,297.18 L 100.442,252.18 L 22.5,207.18 L 22.5,252.18 M 100.442,252.18" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,274.68 L 35.843,274.68" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,229.68 L 35.843,229.68" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 32.242785792574935,226.08 L 32.243,233.28" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,274.68 L 22.5,274.68" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,229.68 L 22.5,229.68" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 100.44228634059947,252.18 L 122.942,252.18" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,229.68 L -28.8,229.68 L -57.6,229.68" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,274.68 L -10.8,274.68 L -21.6,274.68" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -21.599999999999998,274.68 L -21.6,292.68 L -21.6,310.68" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -21.599999999999998,310.67999999999995 L 61.471,310.68 L 144.542,310.68" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.54228634059945,310.67999999999995 L 144.542,281.43 L 144.542,252.18" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.94228634059947,252.18 L 148.142,252.18 L 173.342,252.18" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-77.39999999999999" y="-32.900000000000006" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-77.39999999999999" dy="14">v<tspan dy="4" font-size="11">in</tspan></tspan></text><text x="61.47114317029972" y="75.82000000000001" dominant-baseline="hanging" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="61.47114317029972" dy="14">R<tspan dy="4" font-size="11">F</tspan></tspan></text><text x="-8.280000000000005" y="94.89999999999999" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="start"><tspan x="-8.280000000000005" dy="14">R<tspan dy="4" font-size="11">1</tspan></tspan></text><text x="193.14228634059947" y="-17.6" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="193.14228634059947" dy="14">v<tspan dy="4" font-size="11">o</tspan></tspan></text><text x="-90.0" y="-77.8" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-90.0" dy="13">(a)</tspan></text><text x="-77.39999999999999" y="219.27999999999997" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-77.39999999999999" dy="14">v<tspan dy="4" font-size="11">in</tspan></tspan></text><text x="193.14228634059947" y="234.58" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="193.14228634059947" dy="14">v<tspan dy="4" font-size="11">o</tspan></tspan></text><text x="-90.0" y="181.4" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-90.0" dy="13">(b)</tspan></text><circle cx="-57.6" cy="-22.5" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="-21.6" cy="76.5" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="144.542" cy="-0" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="173.342" cy="-0" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="-57.6" cy="229.68" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="144.542" cy="252.18" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="173.342" cy="252.18" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /></g></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">(a) Non-inverting amplifier with feedback and (b) voltage follower. Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Figs. 3-2 and 3-7.</p>
+</div>
+
+<p>Going round the input loop, the op-amp's difference input voltage is</p>
+<div class="box box-eg">
+<pre>v<sub>id</sub> = v<sub>in</sub> − v<sub>f</sub></pre>
+</div>
+<p>The fed-back voltage always subtracts from the input — that is what makes the feedback negative.</p>
+
+<h3>Block diagram</h3>
+<p>The circuit can be drawn as two blocks: the op-amp, with gain A, and the feedback circuit, with gain B = v<sub>f</sub>/v<sub>o</sub>. A summing junction forms v<sub>id</sub> = v<sub>in</sub> − v<sub>f</sub>.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" role="img" aria-label="Block diagram of the noninverting amplifier with feedback: the input vin enters a summing junction with a plus sign; the junction output vid drives the op-amp block of gain A, whose output is vo. The output also feeds the feedback circuit block B, whose output vf returns to the summing junction with a minus sign." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Block diagram of the noninverting amplifier with feedback: the input vin enters a summing junction with a plus sign; the junction output vid drives the op-amp block of gain A, whose output is vo. The output also feeds the feedback circuit block B, whose output vf returns to the summing junction with a minus sign.</title><defs><marker id="m51ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m51sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m51ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m51so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><circle cx="96" cy="70" r="16" fill="#FFF3E0" stroke="#E07A00" stroke-width="1.6"/><text x="96" y="75" text-anchor="middle" font-size="15" font-weight="normal" fill="#1F2937">Σ</text><text x="96" y="44" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">Summing junction</text><path d="M14,70 L80,70" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m51ak)"/><text x="20" y="62" text-anchor="start" font-size="13" font-weight="normal" fill="#1F2937">v</text><text x="28" y="66" font-size="11" fill="#1F2937">in</text><text x="74" y="64" text-anchor="middle" font-size="13" font-weight="normal" fill="#1F2937">+</text><rect x="176" y="48" width="64" height="44" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="208.0" y="75.2" text-anchor="middle" font-size="15" fill="#1F2937">A</text><path d="M112,70 L176,70" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m51ak)"/><text x="124" y="63" font-size="13" fill="#1F2937">v<tspan dy="4" font-size="11">id</tspan></text><path d="M240,70 L360,70" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m51ak)"/><text x="330" y="62" font-size="13" fill="#1F2937">v<tspan dy="4" font-size="11">o</tspan></text><circle cx="296" cy="70" r="3" fill="#1F2937"/><rect x="176" y="130" width="64" height="44" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="208.0" y="157.2" text-anchor="middle" font-size="15" fill="#1F2937">B</text><path d="M296,70 L296,152 L240,152" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m51ak)"/><path d="M176,152 L96,152 L96,86" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m51ak)"/><text x="104" y="129.0" font-size="13" fill="#1F2937">v<tspan dy="4" font-size="11">f</tspan></text><text x="86" y="100" text-anchor="middle" font-size="14" font-weight="normal" fill="#1F2937">−</text><text x="208" y="192" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">Feedback circuit</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Block diagram of the non-inverting amplifier with feedback. Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Fig. 3-3.</p>
+</div>
+
+<h2>Closed-Loop Voltage Gain</h2>
+<p>Since the op-amp draws almost no input current, R<sub>F</sub> and R<sub>1</sub> form a simple divider:</p>
+<div class="box box-eg">
+<pre>v<sub>1</sub> = v<sub>in</sub>          v<sub>2</sub> = v<sub>f</sub> = R<sub>1</sub>v<sub>o</sub> / (R<sub>1</sub> + R<sub>F</sub>)</pre>
+</div>
+<p>Substituting in v<sub>o</sub> = A(v<sub>1</sub> − v<sub>2</sub>) and rearranging gives the <strong>closed-loop gain</strong> A<sub>F</sub> = v<sub>o</sub>/v<sub>in</sub>:</p>
+<div class="box box-eg">
+<pre>A<sub>F</sub> = A(R<sub>1</sub> + R<sub>F</sub>) / (R<sub>1</sub> + R<sub>F</sub> + AR<sub>1</sub>)       (exact)
+
+A<sub>F</sub> = 1 + R<sub>F</sub>/R<sub>1</sub>                         (ideal, AR<sub>1</sub> ≫ R<sub>1</sub> + R<sub>F</sub>)</pre>
+</div>
+<p>The gain is set by the <em>ratio</em> of two resistors, not by A. As a general rule, external resistors are kept below about 1 MΩ so that they do not upset the op-amp's internal circuit.</p>
+<p>The feedback gain is B = R<sub>1</sub>/(R<sub>1</sub> + R<sub>F</sub>), so the ideal gain is simply A<sub>F</sub> = 1/B. The exact result can also be written in the standard feedback form</p>
+<div class="box box-eg">
+<pre>A<sub>F</sub> = A / (1 + AB)</pre>
+</div>
+<p>where AB is the <strong>loop gain</strong>. When AB ≫ 1, A<sub>F</sub> ≈ 1/B, whatever the exact value of A.</p>
+
+<div class="box box-eg">
+  <p><strong>Example — how much does A matter?</strong> R<sub>1</sub> = 1 kΩ, R<sub>F</sub> = 9 kΩ.</p>
+<pre>Ideal:            A<sub>F</sub> = 1 + 9/1 = 10
+B = 1/(1 + 9) = 0.1
+
+A = 10<sup>4</sup>:         A<sub>F</sub> = 10<sup>4</sup>(10 kΩ)/(10 kΩ + 10<sup>4</sup> × 1 kΩ) = 9.9900
+A = 2 × 10<sup>5</sup>:     A<sub>F</sub> = 2 × 10<sup>5</sup> / (1 + 2 × 10<sup>5</sup> × 0.1)   = 9.99950</pre>
+  <p>A twentyfold change in A moves the gain by only 0.1 %. The ideal formula is accurate as long as A is much larger than A<sub>F</sub>.</p>
+</div>
+
+<h2>Difference Input Voltage Ideally Zero</h2>
+<p>From v<sub>o</sub> = A·v<sub>id</sub>, v<sub>id</sub> = v<sub>o</sub>/A. With A very large and v<sub>o</sub> limited to a few volts, v<sub>id</sub> is tiny — for v<sub>o</sub> = 5 V and A = 2 × 10<sup>5</sup> it is only 25 µV. So, in a circuit with negative feedback,</p>
+<div class="box box-eg">
+<pre>v<sub>id</sub> ≈ 0     that is     v<sub>1</sub> ≈ v<sub>2</sub></pre>
+</div>
+<p>The voltage at the inverting input follows the voltage at the noninverting input. This gives the ideal gain at once: v<sub>2</sub> = R<sub>1</sub>v<sub>o</sub>/(R<sub>1</sub> + R<sub>F</sub>) must equal v<sub>1</sub> = v<sub>in</sub>, so v<sub>o</sub>/v<sub>in</sub> = (R<sub>1</sub> + R<sub>F</sub>)/R<sub>1</sub> = 1 + R<sub>F</sub>/R<sub>1</sub>. This short-cut is used for almost every op-amp circuit with negative feedback.</p>
+
+<h2>Input and Output Resistance with Feedback</h2>
+<p>Using the op-amp's equivalent circuit (input resistance R<sub>i</sub>, output resistance R<sub>o</sub>):</p>
+<ul>
+  <li><strong>Input resistance.</strong> The source sees R<sub>i</sub> with only the tiny voltage v<sub>id</sub> across it, so very little input current flows. The result is
+  <div class="box box-eg"><pre>R<sub>iF</sub> = R<sub>i</sub>(1 + AB)</pre></div></li>
+  <li><strong>Output resistance.</strong> If the output voltage tries to fall under load, the fed-back voltage falls, v<sub>id</sub> rises and the op-amp drives the output back up. The result is
+  <div class="box box-eg"><pre>R<sub>oF</sub> = R<sub>o</sub> / (1 + AB)</pre></div></li>
+</ul>
+<p>Feedback multiplies the input resistance and divides the output resistance by the same factor, 1 + AB.</p>
+
+<h2>Bandwidth with Feedback</h2>
+<p>For an op-amp with a single break frequency f<sub>o</sub>, the gain–bandwidth product is constant: UGB = A·f<sub>o</sub> = A<sub>F</sub>·f<sub>F</sub>. With A<sub>F</sub> = A/(1 + AB), the bandwidth with feedback is</p>
+<div class="box box-eg">
+<pre>f<sub>F</sub> = f<sub>o</sub>(1 + AB) = UGB / A<sub>F</sub></pre>
+</div>
+
+<div class="box box-eg">
+  <p><strong>Example — all the closed-loop values.</strong> The amplifier above (R<sub>1</sub> = 1 kΩ, R<sub>F</sub> = 9 kΩ) with textbook 741 values A = 2 × 10<sup>5</sup>, R<sub>i</sub> = 2 MΩ, R<sub>o</sub> = 75 Ω, f<sub>o</sub> = 5 Hz.</p>
+<pre>1 + AB = 1 + (2 × 10<sup>5</sup>)(0.1) = 20 001
+
+A<sub>F</sub>  = 2 × 10<sup>5</sup> / 20 001     = 9.9995
+R<sub>iF</sub> = 2 MΩ × 20 001        = 40 GΩ
+R<sub>oF</sub> = 75 Ω / 20 001        = 3.75 mΩ
+f<sub>F</sub>  = 5 Hz × 20 001        = 100 kHz   (= 1 MHz / 10)</pre>
+  <p>Compared with the open-loop op-amp, the gain is 20 001 times smaller, but the input resistance, output resistance and bandwidth are each 20 001 times better.</p>
+</div>
+<p>The non-inverting amplifier thus behaves almost like a perfect voltage amplifier: very high input resistance, very low output resistance, a stable gain and a wide bandwidth.</p>
+
+<h2>Voltage Follower</h2>
+<p>The lowest gain a non-inverting amplifier can have is 1. Open R<sub>1</sub> (remove it) and short R<sub>F</sub>: the whole output is fed back to the inverting input, so B = 1 and</p>
+<div class="box box-eg">
+<pre>A<sub>F</sub> = 1      v<sub>o</sub> = v<sub>in</sub>
+R<sub>iF</sub> = AR<sub>i</sub>      R<sub>oF</sub> = R<sub>o</sub>/A      f<sub>F</sub> = Af<sub>o</sub> = UGB</pre>
+</div>
+<p>(using 1 + A ≈ A). The output follows the input in amplitude and phase, hence the name <strong>voltage follower</strong>. It has the highest input resistance, the lowest output resistance and the full unity-gain bandwidth of the op-amp. It is used as a <strong>buffer</strong> (non-inverting buffer): placed between a high-resistance source and a low-resistance load, it passes the voltage on without loading the source. It is like an emitter follower, but with a far higher input resistance and an output exactly equal to the input.</p>
+<div class="box box-eg">
+  <p><strong>Example — why a buffer helps.</strong> A sensor with 100 kΩ internal resistance gives 2 V on open circuit and must drive a 1 kΩ load. Connected directly, the load gets only 2 × 1/(100 + 1) ≈ 0.02 V. Through a voltage follower, the follower draws almost no current from the sensor, so its input is the full 2 V, and its output delivers 2 V to the load.</p>
+</div>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>Non-inverting amplifier: voltage-series feedback; A<sub>F</sub> = 1 + R<sub>F</sub>/R<sub>1</sub> = 1/B (exact: A/(1 + AB)).</li>
+    <li>With negative feedback, v<sub>id</sub> ≈ 0, so v<sub>2</sub> ≈ v<sub>1</sub>.</li>
+    <li>R<sub>iF</sub> = R<sub>i</sub>(1 + AB), R<sub>oF</sub> = R<sub>o</sub>/(1 + AB), f<sub>F</sub> = f<sub>o</sub>(1 + AB) = UGB/A<sub>F</sub>.</li>
+    <li>Voltage follower: B = 1, A<sub>F</sub> = 1; used as a buffer.</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="ic-741.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">The 741 Op-Amp: Internal Stages and Features</div>
+    </a>
+    <a href="inverting-amplifier.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">The Inverting Amplifier</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ldica';
+  const TOPIC_ID  = 'non-inverting-amplifier';
+  const QUIZ = [
+    { q:"A non-inverting amplifier has R<sub>1</sub> = 2 kΩ and R<sub>F</sub> = 18 kΩ. What is its ideal closed-loop gain?", options:["9", "10", "−9", "0.1"], answer:1, explanation:"A<sub>F</sub> = 1 + R<sub>F</sub>/R<sub>1</sub> = 1 + 18/2 = 10." },
+    { q:"In an op-amp circuit with negative feedback and a very large A, what is the difference input voltage v<sub>id</sub>?", options:["Equal to the input voltage", "Equal to the output voltage", "Nearly zero, so v<sub>1</sub> ≈ v<sub>2</sub>", "Equal to the supply voltage"], answer:2, explanation:"v<sub>id</sub> = v<sub>o</sub>/A, which is tiny when A is very large; the two inputs sit at almost the same voltage." },
+    { q:"How does voltage-series feedback change the input resistance of the op-amp?", options:["It multiplies it by (1 + AB)", "It divides it by (1 + AB)", "It leaves it unchanged", "It makes it equal to R<sub>1</sub>"], answer:0, explanation:"R<sub>iF</sub> = R<sub>i</sub>(1 + AB): feedback raises the input resistance." },
+    { q:"What is the gain of a voltage follower, and what is it mainly used for?", options:["Gain 0; as a switch", "Gain −1; as an inverter", "Gain A; as a comparator", "Gain 1; as a buffer between a source and a load"], answer:3, explanation:"With B = 1, A<sub>F</sub> = 1; its very high input and very low output resistance make it an ideal buffer." },
+    { q:"An op-amp with UGB = 1 MHz is used as a non-inverting amplifier with A<sub>F</sub> = 25. What is the bandwidth with feedback?", options:["25 MHz", "40 kHz", "1 MHz", "4 kHz"], answer:1, explanation:"f<sub>F</sub> = UGB/A<sub>F</sub> = 1 MHz / 25 = 40 kHz." },
+  ];
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

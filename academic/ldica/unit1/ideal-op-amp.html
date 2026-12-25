@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>The Ideal Op-Amp | CHANDRAS EDU</title>
+  <meta name="description" content="Inside an op-amp, the ideal op-amp and its equivalent circuit, the voltage transfer curve, and why open-loop circuits saturate and suit only comparators.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ldica/unit1/ideal-op-amp">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="The Ideal Op-Amp | CHANDRAS EDU">
+  <meta property="og:description" content="Inside an op-amp, the ideal op-amp and its equivalent circuit, the voltage transfer curve, and why open-loop circuits saturate and suit only comparators.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ldica/unit1/ideal-op-amp">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linear and Digital IC Applications — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Ideal Op-Amp | CHANDRAS EDU">
+  <meta name="twitter:description" content="Inside an op-amp, the ideal op-amp and its equivalent circuit, the voltage transfer curve, and why open-loop circuits saturate and suit only comparators.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"LDICA","item":"https://chandrashaker.com/courses/academic/ldica/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ldica/unit1/"},{"@type":"ListItem","position":4,"name":"The Ideal Op-Amp"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The Ideal Op-Amp","description":"Inside an op-amp, the ideal op-amp and its equivalent circuit, the voltage transfer curve, and why open-loop circuits saturate and suit only comparators.","url":"https://chandrashaker.com/courses/academic/ldica/unit1/ideal-op-amp","image":"https://chandrashaker.com/courses/images/og/ldica-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Linear and Digital IC Applications"},"isPartOf":{"@type":"Course","name":"Linear and Digital IC Applications","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Linear and Digital IC Applications</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Op-Amp Characteristics</span><span class="sep">/</span>
+    <span class="cur">The Ideal Op-Amp</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">LDICA › Unit 1: Operational Amplifiers › Topic 1</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">The Ideal Op-Amp</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 13 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>The operational amplifier, or <strong>op-amp</strong>, is the most widely used linear integrated circuit. This topic looks at what is inside one, then builds the <strong>ideal op-amp</strong> — a model with perfect properties that makes circuit analysis simple. It ends by showing why an op-amp used on its own, without feedback, is almost always driven into saturation.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>An op-amp has two inputs and one output. It multiplies the <em>difference</em> between its two input voltages by a very large number, its gain. Because the gain is so large, a tiny input difference is enough to push the output to its maximum or minimum voltage, so the op-amp is nearly always used with feedback.</p>
+</div>
+
+<h2>What an Op-Amp Is</h2>
+<p>An op-amp is a <strong>direct-coupled, high-gain amplifier</strong> made of one or more differential amplifiers, usually followed by a level translator and an output stage. Because it is direct-coupled (no coupling capacitors between stages), it amplifies dc as well as ac signals. It was first designed to perform mathematical operations such as addition, subtraction and integration in analog computers, which is where the name <em>operational</em> amplifier comes from. Today, with suitable external feedback components, it is used for ac and dc amplification, active filters, oscillators, comparators, regulators and much more.</p>
+
+<h3>The four stages inside</h3>
+<p>An op-amp is a multistage amplifier, so it can be shown as a chain of blocks.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 430" role="img" aria-label="Block diagram of a typical op-amp: the noninverting and inverting inputs feed the input stage (a dual-input, balanced-output differential amplifier), then the intermediate stage (a dual-input, unbalanced-output differential amplifier), then the level shifting stage (such as an emitter follower using a constant current source), then the output stage (a complementary symmetry push-pull amplifier), which gives the output." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Block diagram of a typical op-amp: the noninverting and inverting inputs feed the input stage (a dual-input, balanced-output differential amplifier), then the intermediate stage (a dual-input, unbalanced-output differential amplifier), then the level shifting stage (such as an emitter follower using a constant current source), then the output stage (a complementary symmetry push-pull amplifier), which gives the output.</title><defs><marker id="m11ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m11sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m11ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m11so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="40" y="70" width="140" height="46" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="110.0" y="89.4" text-anchor="middle" font-size="13" fill="#1F2937">Input</text><text x="110.0" y="105.7" text-anchor="middle" font-size="13" fill="#1F2937">stage</text><text x="194" y="90.0" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">Dual-input, balanced-output</text><text x="194" y="105.0" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">differential amplifier</text><path d="M110.0,116 L110.0,160" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><rect x="40" y="160" width="140" height="46" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="110.0" y="179.4" text-anchor="middle" font-size="13" fill="#1F2937">Intermediate</text><text x="110.0" y="195.7" text-anchor="middle" font-size="13" fill="#1F2937">stage</text><text x="194" y="180.0" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">Dual-input, unbalanced-output</text><text x="194" y="195.0" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">differential amplifier</text><path d="M110.0,206 L110.0,250" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><rect x="40" y="250" width="140" height="46" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="110.0" y="269.4" text-anchor="middle" font-size="13" fill="#1F2937">Level shifting</text><text x="110.0" y="285.7" text-anchor="middle" font-size="13" fill="#1F2937">stage</text><text x="194" y="270.0" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">Such as emitter follower</text><text x="194" y="285.0" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">using constant current source</text><path d="M110.0,296 L110.0,340" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><rect x="40" y="340" width="140" height="46" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="110.0" y="359.4" text-anchor="middle" font-size="13" fill="#1F2937">Output</text><text x="110.0" y="375.7" text-anchor="middle" font-size="13" fill="#1F2937">stage</text><text x="194" y="360.0" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">Complementary symmetry</text><text x="194" y="375.0" text-anchor="start" font-size="11.5" font-weight="normal" fill="#6B7280">push-pull amplifier</text><text x="70" y="18" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Noninverting</text><text x="70" y="31" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">input (+)</text><text x="150" y="18" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Inverting</text><text x="150" y="31" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">input (−)</text><circle cx="70" cy="40" r="3.5" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><path d="M70,43.5 L70,70" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><circle cx="150" cy="40" r="3.5" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><path d="M150,43.5 L150,70" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><path d="M110.0,386 L110.0,426" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m11ak)"/><text x="120.0" y="416" text-anchor="start" font-size="12" font-weight="normal" fill="#1F2937">Output</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Block diagram of a typical op-amp. Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Fig. 1-1.</p>
+</div>
+
+<ul>
+  <li><strong>Input stage</strong> — a dual-input, balanced-output <em>differential amplifier</em>. It provides most of the voltage gain and sets the input resistance of the op-amp.</li>
+  <li><strong>Intermediate stage</strong> — usually another differential amplifier, driven by the first stage. Its output is single-ended (unbalanced).</li>
+  <li><strong>Level shifting stage</strong> — because the stages are direct-coupled, the dc voltage at the intermediate stage's output is well above ground. A level shifter, such as an emitter follower with a constant-current source, moves this dc level back down to 0 V.</li>
+  <li><strong>Output stage</strong> — usually a complementary push-pull amplifier. It increases the output voltage swing and the current the op-amp can supply, and gives a low output resistance.</li>
+</ul>
+
+<h3>Symbol and terminal voltages</h3>
+<p>In circuit diagrams the whole op-amp is drawn as a triangle with two inputs and one output; the supply pins are often left out. The input marked <strong>(+)</strong> is the <strong>noninverting input</strong>: a signal applied here appears at the output in phase (same polarity). The input marked <strong>(−)</strong> is the <strong>inverting input</strong>: a signal applied here appears at the output 180° out of phase (opposite polarity). In this course:</p>
+<ul>
+  <li>v<sub>1</sub> = voltage at the noninverting input, v<sub>2</sub> = voltage at the inverting input, v<sub>o</sub> = output voltage — all measured with respect to ground.</li>
+  <li>A = the large-signal voltage gain (the <em>open-loop gain</em>), given on the data sheet.</li>
+</ul>
+
+<h2>Ideal Op-Amp Characteristics</h2>
+<p>An <strong>ideal op-amp</strong> is a model with the properties listed below. No real op-amp has them, but practical op-amps come close enough that the model gives accurate answers for most circuits. Negative feedback, covered in the amplifier topics of this unit, brings the input resistance, output resistance and bandwidth of a practical circuit even closer to these values.</p>
+
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Property</th><th>Ideal value</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>Voltage gain A</td><td>Infinite</td><td>Any non-zero input difference gives a large output</td></tr>
+    <tr><td>Input resistance R<sub>i</sub></td><td>Infinite</td><td>No current flows into the inputs, so the op-amp does not load the stage driving it</td></tr>
+    <tr><td>Output resistance R<sub>o</sub></td><td>Zero</td><td>The output voltage does not change with load, so it can drive any number of devices</td></tr>
+    <tr><td>Offset</td><td>Zero</td><td>The output is exactly 0 V when the input voltage is zero</td></tr>
+    <tr><td>Bandwidth</td><td>Infinite</td><td>Signals of every frequency, from 0 Hz upwards, are amplified equally</td></tr>
+    <tr><td>Common-mode rejection ratio (CMRR)</td><td>Infinite</td><td>A voltage common to both inputs (such as noise picked up by both) gives no output</td></tr>
+    <tr><td>Slew rate</td><td>Infinite</td><td>The output changes at the same instant as the input</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Two results of the ideal model are used again and again in later topics: with R<sub>i</sub> infinite, the <strong>input currents are zero</strong>; and with A infinite, the <strong>difference input voltage is (almost) zero</strong> whenever the output is at a finite value.</p>
+
+<h2>Equivalent Circuit</h2>
+<p>A real op-amp can be represented by the simple equivalent circuit below, built from three data-sheet values: the gain A, the input resistance R<sub>i</sub> and the output resistance R<sub>o</sub>.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 248" role="img" aria-label="Equivalent circuit of an op-amp: the inverting input v2 and the noninverting input v1 are joined by the input resistance Ri, across which the difference input voltage vid appears; the output side is a voltage source A times vid, referred to ground, in series with the output resistance Ro, giving the output vo. Supplies +VCC and −VEE are shown." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Equivalent circuit of an op-amp: the inverting input v2 and the noninverting input v1 are joined by the input resistance Ri, across which the difference input voltage vid appears; the output side is a voltage source A times vid, referred to ground, in series with the output resistance Ro, giving the output vo. Supplies +VCC and −VEE are shown.</title><path d="M 112,8 L 112,242 L 322,125 Z" style="stroke:#6B7280;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="40" cy="50" r="3" style="stroke:#1F2937;fill:white;stroke-width:1.6"/><path d="M 43,50 L 168,50 L 168,96" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 168,50 L 168,92" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 168,92 L 168,101.9 L 160,105.8 L 176,113.5 L 160,121.2 L 176,128.8 L 160,136.6 L 176,144.2 L 168,148.10000000000002 L 168,158" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 168,158 L 168,200 L 43,200" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="40" cy="200" r="3" style="stroke:#1F2937;fill:white;stroke-width:1.6"/><path d="M 43,50 L 168,50" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><text x="14" y="50" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">v<tspan dy="4" font-size="12">2</tspan></text><text x="14" y="200" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">v<tspan dy="4" font-size="12">1</tspan></text><text x="48" y="30" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="start">Inverting</text><text x="34" y="222" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="start">Noninverting</text><text x="136" y="70" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">−</text><text x="136" y="184" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">+</text><path d="M 80,64 L 80,106" style="stroke:#6B7280;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M 80,144 L 80,186" style="stroke:#6B7280;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"/><text x="80" y="125" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">v<tspan dy="4" font-size="12">id</tspan></text><text x="182" y="125" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="start">R<tspan dy="4" font-size="12">i</tspan></text><path d="M 212,148 L 232,168 L 212,188 L 192,168 Z" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 212,125 L 212,148" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 212,188 L 212,214" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 212,125 L 238,125" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 238,125 L 246.1,125 L 249.2,117 L 255.5,133 L 261.9,117 L 268.1,133 L 274.4,117 L 280.8,133 L 283.9,125 L 292,125" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 292,125 L 322,125 L 335,125" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><text x="212" y="157" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">+</text><text x="212" y="180" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">−</text><text x="240" y="171" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="start">A·v<tspan dy="4" font-size="12">id</tspan></text><path d="M 201,214 L 223,214 M 205,219 L 219,219 M 209,224 L 215,224" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="338" cy="125" r="3" style="stroke:#1F2937;fill:white;stroke-width:1.6"/><text x="360" y="125" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">v<tspan dy="4" font-size="12">o</tspan></text><text x="338" y="146" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">Output</text><text x="265" y="105" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">R<tspan dy="4" font-size="12">o</tspan></text><path d="M 300,52 L 300,112" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><text x="300" y="38" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">+V<tspan dy="4" font-size="12">CC</tspan></text><path d="M 300,138 L 300,200" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><text x="300" y="216" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">−V<tspan dy="4" font-size="12">EE</tspan></text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Equivalent circuit of an op-amp. Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Fig. 2-7.</p>
+</div>
+
+<p>The input side is just R<sub>i</sub> between the two inputs. The voltage across it is the <strong>difference input voltage</strong></p>
+<div class="box box-eg">
+<pre>v<sub>id</sub> = v<sub>1</sub> − v<sub>2</sub></pre>
+</div>
+<p>The output side is a Thévenin equivalent: a voltage source A·v<sub>id</sub> in series with R<sub>o</sub>. With no load current flowing through R<sub>o</sub>, the output voltage is</p>
+<div class="box box-eg">
+<pre>v<sub>o</sub> = A·v<sub>id</sub> = A(v<sub>1</sub> − v<sub>2</sub>)</pre>
+</div>
+<p>This is the basic op-amp equation. It says the op-amp amplifies the <em>difference</em> between its two input voltages, not the input voltages themselves; the polarity of v<sub>o</sub> follows the polarity of v<sub>id</sub>.</p>
+
+<h2>Ideal Voltage Transfer Curve</h2>
+<p>Plotting v<sub>o</sub> against v<sub>id</sub> (with A constant and the output offset taken as zero) gives the <strong>ideal voltage transfer curve</strong>.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 380 280" role="img" aria-label="Ideal voltage transfer curve: output voltage vo against difference input voltage vid. Through the origin the line rises steeply with slope A; for larger positive vid the output stays at the positive saturation voltage +Vsat, just below +VCC, and for larger negative vid it stays at −Vsat, just above −VEE. The curve is not to scale." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Ideal voltage transfer curve: output voltage vo against difference input voltage vid. Through the origin the line rises steeply with slope A; for larger positive vid the output stays at the positive saturation voltage +Vsat, just below +VCC, and for larger negative vid it stays at −Vsat, just above −VEE. The curve is not to scale.</title>
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p13-figure_1">
+  <g id="p13-patch_1">
+   <path d="M 0 280 
+L 380 280 
+L 380 0 
+L 0 0 
+L 0 280 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p13-axes_1">
+   <g id="p13-patch_2">
+    <path d="M 4.8 275.2 
+L 358.601866 275.2 
+L 358.601866 4.8 
+L 4.8 4.8 
+L 4.8 275.2 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p13-matplotlib.axis_1"/>
+   <g id="p13-matplotlib.axis_2"/>
+   <g id="p13-line2d_1">
+    <path d="M 15.36125 226.036364 
+L 142.096246 226.036364 
+L 205.463745 62.157576 
+L 332.198741 62.157576 
+" clip-path="url(#p13-pbe25b481ec)" style="fill: none; stroke: #1565c0; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p13-line2d_2">
+    <path d="M 15.36125 41.672727 
+L 332.198741 41.672727 
+" clip-path="url(#p13-pbe25b481ec)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #6b7280"/>
+   </g>
+   <g id="p13-line2d_3">
+    <path d="M 15.36125 246.521212 
+L 332.198741 246.521212 
+" clip-path="url(#p13-pbe25b481ec)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #6b7280"/>
+   </g>
+   <g id="p13-patch_3">
+    <path d="M 173.779996 275.2 
+L 173.779996 4.8 
+" style="fill: none; stroke: #1f2937; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p13-patch_4">
+    <path d="M 4.8 144.09697 
+L 358.601866 144.09697 
+" style="fill: none; stroke: #1f2937; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p13-text_1">
+    <text style="font-size: 12px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f2937" x="332.198741" y="159.652121" transform="rotate(-0 332.198741 159.652121)">v<tspan dy="4" style="font-size:11px">id</tspan><tspan dy="-4"></tspan></text>
+   </g>
+   <g id="p13-text_2">
+    <text style="font-size: 12px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f2937" x="178.004495" y="20.355152" transform="rotate(-0 178.004495 20.355152)">v<tspan dy="4" style="font-size:11px">o</tspan><tspan dy="-4"></tspan></text>
+   </g>
+   <g id="p13-text_3">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f2937" x="15.36125" y="54.491212" transform="rotate(-0 15.36125 54.491212)">+V<tspan dy="4" style="font-size:11px">sat</tspan><tspan dy="-4"></tspan> (positive saturation)</text>
+   </g>
+   <g id="p13-text_4">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #6b7280" x="15.36125" y="34.825758" transform="rotate(-0 15.36125 34.825758)">+V<tspan dy="4" style="font-size:11px">CC</tspan><tspan dy="-4"></tspan></text>
+   </g>
+   <g id="p13-text_5">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f2937" x="213.384682" y="218.37" transform="rotate(-0 213.384682 218.37)">−V<tspan dy="4" style="font-size:11px">sat</tspan><tspan dy="-4"></tspan> (negative saturation)</text>
+   </g>
+   <g id="p13-text_6">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #6b7280" x="213.384682" y="264.256061" transform="rotate(-0 213.384682 264.256061)">−V<tspan dy="4" style="font-size:11px">EE</tspan><tspan dy="-4"></tspan></text>
+   </g>
+   <g id="p13-patch_5">
+    <path d="M 222.612268 108.369273 
+Q 207.105734 105.905367 192.703382 103.616909 
+" style="fill: none; stroke: #1f2937; stroke-linecap: round"/>
+    <path d="M 196.70363 106.480126 
+L 192.703382 103.616909 
+L 197.394105 102.134641 
+" style="fill: none; stroke: #1f2937; stroke-linecap: round"/>
+   </g>
+   <g id="p13-text_7">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f2937" x="226.586244" y="115.418182" transform="rotate(-0 226.586244 115.418182)">Slope = A</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p13-pbe25b481ec">
+   <rect x="4.8" y="4.8" width="353.801866" height="270.4"/>
+  </clipPath>
+ </defs>
+</svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Ideal voltage transfer curve (not to scale). Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Fig. 2-8.</p>
+</div>
+
+<p>The output follows v<sub>o</sub> = A·v<sub>id</sub> only until it reaches the <strong>positive saturation voltage +V<sub>sat</sub></strong> or the <strong>negative saturation voltage −V<sub>sat</sub></strong>. These limits are a little inside the supply voltages +V<sub>CC</sub> and −V<sub>EE</sub> and are given by the output voltage swing rating on the data sheet. Beyond them the output stays constant however large v<sub>id</sub> becomes. If the curve were drawn to scale, the sloping part would look almost vertical, because A is so large.</p>
+
+<h2>Open-Loop Configurations</h2>
+<p><strong>Open loop</strong> means that nothing connects the output back to the input: no part of the output is fed back. Used this way, the op-amp is simply a very-high-gain amplifier, and A is called the <strong>open-loop gain</strong>. There are three open-loop configurations, named by where the input is applied:</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Configuration</th><th>Inputs</th><th>Output</th></tr></thead>
+  <tbody>
+    <tr><td>Differential amplifier</td><td>v<sub>in1</sub> at (+), v<sub>in2</sub> at (−)</td><td>v<sub>o</sub> = A(v<sub>in1</sub> − v<sub>in2</sub>)</td></tr>
+    <tr><td>Inverting amplifier</td><td>v<sub>in</sub> at (−); (+) grounded</td><td>v<sub>o</sub> = −A·v<sub>in</sub> (opposite polarity)</td></tr>
+    <tr><td>Noninverting amplifier</td><td>v<sub>in</sub> at (+); (−) grounded</td><td>v<sub>o</sub> = A·v<sub>in</sub> (same polarity)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The source resistances are normally tiny compared with R<sub>i</sub>, so the input voltages appear directly at the op-amp's terminals, and the basic equation applies as it stands.</p>
+
+<h3>Why open-loop circuits saturate</h3>
+<p>Because A is so large, the linear region of the transfer curve is extremely narrow. The output reaches saturation as soon as |v<sub>id</sub>| exceeds V<sub>sat</sub>/A.</p>
+<div class="box box-eg">
+  <p><strong>Example — how small is "small"?</strong> Take a textbook value A = 2 × 10<sup>5</sup> and output saturation at ±13 V.</p>
+<pre>Largest linear input:  |v<sub>id</sub>| = V<sub>sat</sub> / A = 13 / (2 × 10<sup>5</sup>) = 65 µV
+
+(a) v<sub>1</sub> = 30 µV, v<sub>2</sub> = −20 µV
+    v<sub>id</sub> = 30 − (−20) = 50 µV
+    v<sub>o</sub>  = (2 × 10<sup>5</sup>)(50 × 10<sup>−6</sup>) = 10 V      (inside ±13 V: linear)
+
+(b) v<sub>1</sub> = 0.5 mV, v<sub>2</sub> = 0
+    A·v<sub>id</sub> = (2 × 10<sup>5</sup>)(0.5 × 10<sup>−3</sup>) = 100 V   (impossible)
+    v<sub>o</sub>  = +13 V                          (positive saturation)</pre>
+  <p>Half a millivolt — far less than most real signals — is already enough to saturate the output. A sine-wave input of this size would come out as a clipped, almost square wave.</p>
+</div>
+<p>So an open-loop op-amp's output is almost always at +V<sub>sat</sub> or −V<sub>sat</sub>, switching between them as the sign of v<sub>id</sub> changes. That is useless for linear amplification, and open-loop circuits are not used as linear amplifiers. The two-level output is useful in one place: <strong>comparators</strong>, which decide which of two voltages is larger (covered later in this unit). For linear circuits, <strong>negative feedback</strong> is added; that is the subject of the non-inverting and inverting amplifier topics.</p>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>An op-amp is a direct-coupled, high-gain amplifier: input differential amplifier → intermediate stage → level shifter → push-pull output stage.</li>
+    <li>Ideal op-amp: A, R<sub>i</sub>, bandwidth, CMRR and slew rate infinite; R<sub>o</sub> and offset zero.</li>
+    <li>Basic equation: v<sub>o</sub> = A·v<sub>id</sub> = A(v<sub>1</sub> − v<sub>2</sub>), limited to ±V<sub>sat</sub>.</li>
+    <li>Open loop, the output saturates once |v<sub>id</sub>| &gt; V<sub>sat</sub>/A (tens of microvolts), so open-loop use is limited to comparator-type circuits.</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="index.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Unit 1: Operational Amplifiers</div>
+    </a>
+    <a href="op-amp-dc-characteristics.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Practical Op-Amp: Offset, Bias and Drift</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ldica';
+  const TOPIC_ID  = 'ideal-op-amp';
+  const QUIZ = [
+    { q:"What are the input resistance R<sub>i</sub> and output resistance R<sub>o</sub> of an ideal op-amp?", options:["R<sub>i</sub> zero, R<sub>o</sub> infinite", "R<sub>i</sub> infinite, R<sub>o</sub> zero", "Both infinite", "Both zero"], answer:1, explanation:"Infinite R<sub>i</sub> means no input current (no loading); zero R<sub>o</sub> means the output voltage does not change with load." },
+    { q:"The noninverting input is at 2 mV and the inverting input is at 5 mV. What is the difference input voltage v<sub>id</sub>?", options:["3 mV", "7 mV", "−3 mV", "10 mV"], answer:2, explanation:"v<sub>id</sub> = v<sub>1</sub> − v<sub>2</sub> = 2 mV − 5 mV = −3 mV, where v<sub>1</sub> is the noninverting input." },
+    { q:"An op-amp has A = 2 × 10<sup>5</sup> and saturates at ±12 V. Open loop, what is the largest |v<sub>id</sub>| that keeps the output out of saturation?", options:["60 µV", "6 mV", "2.4 V", "12 V"], answer:0, explanation:"|v<sub>id</sub>| = V<sub>sat</sub>/A = 12 / (2 × 10<sup>5</sup>) = 60 µV." },
+    { q:"Why are open-loop op-amp circuits not used as linear amplifiers?", options:["Their output resistance is too high", "They cannot amplify dc signals", "They need a negative supply", "The very high gain drives the output to saturation for tiny inputs"], answer:3, explanation:"Because A is so large, an input of only tens of microvolts saturates the output, so the output is almost always at +V<sub>sat</sub> or −V<sub>sat</sub>." },
+    { q:"In an open-loop inverting amplifier with A = 10<sup>5</sup>, the input is +20 µV. What is the output (assume no saturation)?", options:["+2 V", "−2 V", "−20 µV", "+0.2 V"], answer:1, explanation:"v<sub>o</sub> = −A·v<sub>in</sub> = −(10<sup>5</sup>)(20 × 10<sup>−6</sup>) = −2 V; the minus sign shows the inversion." },
+  ];
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

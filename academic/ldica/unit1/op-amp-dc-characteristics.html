@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Practical Op-Amp: Offset, Bias and Drift | CHANDRAS EDU</title>
+  <meta name="description" content="Input offset voltage and nulling, input bias and offset currents, the offset minimizing resistor, total output offset voltage, thermal drift, SVRR and CMRR.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ldica/unit1/op-amp-dc-characteristics">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Practical Op-Amp: Offset, Bias and Drift | CHANDRAS EDU">
+  <meta property="og:description" content="Input offset voltage and nulling, input bias and offset currents, the offset minimizing resistor, total output offset voltage, thermal drift, SVRR and CMRR.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ldica/unit1/op-amp-dc-characteristics">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linear and Digital IC Applications — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Practical Op-Amp: Offset, Bias and Drift | CHANDRAS EDU">
+  <meta name="twitter:description" content="Input offset voltage and nulling, input bias and offset currents, the offset minimizing resistor, total output offset voltage, thermal drift, SVRR and CMRR.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"LDICA","item":"https://chandrashaker.com/courses/academic/ldica/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ldica/unit1/"},{"@type":"ListItem","position":4,"name":"Practical Op-Amp: Offset, Bias and Drift"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Practical Op-Amp: Offset, Bias and Drift","description":"Input offset voltage and nulling, input bias and offset currents, the offset minimizing resistor, total output offset voltage, thermal drift, SVRR and CMRR.","url":"https://chandrashaker.com/courses/academic/ldica/unit1/op-amp-dc-characteristics","image":"https://chandrashaker.com/courses/images/og/ldica-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Linear and Digital IC Applications"},"isPartOf":{"@type":"Course","name":"Linear and Digital IC Applications","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Linear and Digital IC Applications</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Op-Amp Characteristics</span><span class="sep">/</span>
+    <span class="cur">Practical Op-Amp: Offset, Bias and Drift</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">LDICA › Unit 1: Operational Amplifiers › Topic 2</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Practical Op-Amp: Offset, Bias and Drift</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 14 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>The ideal op-amp of the previous topic gives exactly 0 V out when its inputs are at 0 V. A practical op-amp does not: with both inputs grounded it still produces a small dc output called the <strong>output offset voltage</strong>. This topic explains the three input properties that cause it — input offset voltage, input bias current and input offset current — how to calculate and reduce the total output offset, and how temperature, supply changes and common-mode signals add further errors.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>The two input transistors inside an op-amp are never perfectly matched, and they draw tiny currents. These small imperfections, multiplied by the circuit's gain, put an unwanted dc voltage on the output. You can cancel most of it with a potentiometer and a matching resistor, but some of the error comes back when the temperature or the supply voltage changes.</p>
+</div>
+
+<h2>Input Offset Voltage</h2>
+<p>The <strong>input offset voltage V<sub>io</sub></strong> is the differential voltage that must be applied between the two input terminals to force the output to zero. It exists because the two transistors of the input differential amplifier cannot be made exactly alike, so their collector currents differ; the following stages amplify this imbalance. The output it causes is the <strong>output offset voltage V<sub>oo</sub></strong>.</p>
+<p>V<sub>io</sub> may be positive or negative, and it differs from one op-amp to the next even of the same type, so data sheets give only its <em>maximum magnitude</em>. A textbook value for the 741 is V<sub>io</sub> = 6 mV maximum.</p>
+
+<h3>Effect in an amplifier with feedback</h3>
+<p>To find the offset in an inverting or non-inverting amplifier, reduce the input signal to zero. Both circuits then become the same: R<sub>1</sub> from the inverting input to ground, R<sub>F</sub> from the output to the inverting input, and the noninverting input grounded. V<sub>io</sub> then acts like a small input to a non-inverting amplifier, so</p>
+<div class="box box-eg">
+<pre>V<sub>oo</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>) V<sub>io</sub></pre>
+</div>
+<p>Note that this gain factor is 1 + R<sub>F</sub>/R<sub>1</sub> for the inverting amplifier too — it is the gain "seen" by an error at the input terminals, not the signal gain −R<sub>F</sub>/R<sub>1</sub>.</p>
+
+<h3>Nulling the offset</h3>
+<p>Making the output zero with no input is called <strong>nulling</strong> (or balancing) the op-amp. Op-amps such as the 741 have two <strong>offset null pins</strong> for this. The manufacturer recommends a 10 kΩ potentiometer across the null pins 1 and 5, with its wiper connected to the negative supply pin 4. Turning the wiper removes the imbalance between the two inputs; it is adjusted until the output reads zero.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 232" role="img" aria-label="Offset null connection for the 741: a 10 kilohm potentiometer is connected across offset null pins 1 and 5, and its wiper goes to pin 4, the negative supply −VEE. Pin 2 is the inverting input, pin 3 the noninverting input, pin 6 the output and pin 7 the positive supply +VCC." style="width:100%;height:auto;max-width:320px;display:block;margin:0 auto;min-width:320px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Offset null connection for the 741: a 10 kilohm potentiometer is connected across offset null pins 1 and 5, and its wiper goes to pin 4, the negative supply −VEE. Pin 2 is the inverting input, pin 3 the noninverting input, pin 6 the output and pin 7 the positive supply +VCC.</title><g transform="translate(128.872 80.94)"><path d="M 22.5,-0.0 L 22.5,-45 L 100.442,-0 L 22.5,45 L 22.5,-0 M 100.442,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,-22.5 L 35.843,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,22.5 L 35.843,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 32.242785792574935,26.099999999999998 L 32.243,18.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L 22.5,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L 22.5,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 100.44228634059947,-0.0 L 122.942,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L -16.2,-22.5 L -32.4,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L -16.2,22.5 L -32.4,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.94228634059947,-0.0 L 140.942,-0 L 158.942,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 48.48076211353316,-30.24 L 48.481,-42.84 L 48.481,-55.44" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 48.48076211353316,30.24 L 48.481,61.56 L 48.481,92.88" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 32.4,39.69 L 32.4,47.745 L 32.4,55.8" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 32.4,55.800000000000004 L 4.5,55.8 L -23.4,55.8" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -23.400000000000002,55.800000000000004 L -23.4,87.3 L -23.4,118.8" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 74.46152422706632,15.12 L 74.462,21.06 L 74.462,27" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 74.46152422706632,27.0 L 97.531,27 L 120.6,27" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 120.60000000000001,27.0 L 120.6,72.9 L 120.6,118.8" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -23.400000000000002,118.8 L 30.6,118.8 L 33.6,109.8 L 39.6,127.8 L 45.6,109.8 L 51.6,127.8 L 57.6,109.8 L 63.6,127.8 L 66.6,118.8 L 120.6,118.8" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 48.6,92.88 L 48.6,100.8" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 48.6 107.8 L 45.9 100.8 L 51.3 100.8 Z" style="stroke:#1F2937;fill:#1f2937;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="-55.800000000000004" y="-36.900000000000006" dominant-baseline="central" fill="#1F2937" font-size="12" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="end"><tspan x="-55.800000000000004" dy="12">Inverting</tspan><tspan x="-55.800000000000004" dy="12">input</tspan></text><text x="-55.800000000000004" y="8.099999999999994" dominant-baseline="central" fill="#1F2937" font-size="12" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="end"><tspan x="-55.800000000000004" dy="12">Noninverting</tspan><tspan x="-55.800000000000004" dy="12">input</tspan></text><text x="-16.2" y="-45.3" dominant-baseline="central" fill="#1F2937" font-size="12" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-16.2" dy="12">2</tspan></text><text x="-16.2" y="-0.3000000000000007" dominant-baseline="central" fill="#1F2937" font-size="12" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-16.2" dy="12">3</tspan></text><text x="140.94228634059948" y="-29.28" dominant-baseline="central" fill="#1F2937" font-size="12" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="140.94228634059948" dy="12">6</tspan></text><text x="44.88076211353316" y="-82.84" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="44.88076211353316" dy="13">+V<tspan dy="4" font-size="11">CC</tspan></tspan></text><text x="35.880762113533166" y="-59.52" dominant-baseline="central" fill="#1F2937" font-size="12" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="35.880762113533166" dy="12">7</tspan></text><text x="58.560762113533166" y="32.64" dominant-baseline="central" fill="#1F2937" font-size="12" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="58.560762113533166" dy="12">4</tspan></text><text x="59.280762113533164" y="60.8" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="start"><tspan x="59.280762113533164" dy="13">−V<tspan dy="4" font-size="11">EE</tspan></tspan></text><text x="25.200000000000003" y="56.400000000000006" dominant-baseline="central" fill="#1F2937" font-size="12" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="25.200000000000003" dy="12">1</tspan></text><text x="85.98152422706633" y="18.24" dominant-baseline="central" fill="#1F2937" font-size="12" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="85.98152422706633" dy="12">5</tspan></text><text x="48.6" y="120.19999999999999" dominant-baseline="hanging" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="48.6" dy="13">10 kΩ</tspan></text><circle cx="-32.4" cy="-22.5" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="-32.4" cy="22.5" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="158.942" cy="-0" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><text x="165.24228634059946" y="-13.0" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="start"><tspan x="165.24228634059946" dy="13">v<tspan dy="4" font-size="11">o</tspan></tspan></text></g></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Offset null connection for the 741 (8-pin package). Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Fig. 4-2.</p>
+</div>
+
+<p>Op-amps without null pins use an external <strong>offset voltage-compensating network</strong> — a potentiometer between +V<sub>CC</sub> and −V<sub>EE</sub> that feeds a small adjustable voltage, through a resistor divider, into one input of the op-amp (the noninverting input of an inverting amplifier, or the inverting input of a non-inverting amplifier). It does the same job and works with any op-amp.</p>
+
+<h2>Input Bias Current</h2>
+<p>The two inputs of an op-amp are the bases of the input transistors, so each draws a small dc current: I<sub>B1</sub> into the noninverting input and I<sub>B2</sub> into the inverting input. The <strong>input bias current I<sub>B</sub></strong> is their average:</p>
+<div class="box box-eg">
+<pre>I<sub>B</sub> = (I<sub>B1</sub> + I<sub>B2</sub>) / 2</pre>
+</div>
+<p>I<sub>B</sub> ranges from a few to a few hundred nanoamperes (a textbook value for the 741 is 500 nA maximum). Tiny as it is, it flows through the feedback network. With the input at zero, I<sub>B2</sub> flows through R<sub>1</sub> and R<sub>F</sub> in parallel, and the resulting output offset is</p>
+<div class="box box-eg">
+<pre>V<sub>oIb</sub> = R<sub>F</sub> I<sub>B</sub></pre>
+</div>
+<p>So large feedback resistors give large current-generated offsets; small R<sub>F</sub> is preferred.</p>
+
+<h3>The offset minimizing resistor R<sub>OM</sub></h3>
+<p>The cure is to make I<sub>B1</sub> produce the same voltage at the noninverting input that I<sub>B2</sub> produces at the inverting input. A resistor in series with the noninverting input does this when it equals the resistance seen from the inverting input:</p>
+<div class="box box-eg">
+<pre>R<sub>OM</sub> = R<sub>1</sub> ‖ R<sub>F</sub> = R<sub>1</sub>R<sub>F</sub> / (R<sub>1</sub> + R<sub>F</sub>)</pre>
+</div>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 337 240" role="img" aria-label="Inverting or noninverting amplifier with its input reduced to zero: R1 goes from the inverting input to ground, RF from the output back to the inverting input, and the offset minimizing resistor ROM from the noninverting input to ground. Bias current IB2 flows into the inverting input and IB1 into the noninverting input; the output offset voltage is Vo." style="width:100%;height:auto;max-width:337px;display:block;margin:0 auto;min-width:337px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Inverting or noninverting amplifier with its input reduced to zero: R1 goes from the inverting input to ground, RF from the output back to the inverting input, and the offset minimizing resistor ROM from the noninverting input to ground. Bias current IB2 flows into the inverting input and IB1 into the noninverting input; the output offset voltage is Vo.</title><g transform="translate(128.8 118.22)"><path d="M 22.5,-0.0 L 22.5,-45 L 100.442,-0 L 22.5,45 L 22.5,-0 M 100.442,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,-22.5 L 35.843,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,22.5 L 35.843,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 32.242785792574935,26.099999999999998 L 32.243,18.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L 22.5,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L 22.5,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 100.44228634059947,-0.0 L 122.942,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L -9,-22.5 L -18,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -18.0,-22.5 L -48.6,-22.5 L -51.6,-13.5 L -57.6,-31.5 L -63.6,-13.5 L -69.6,-31.5 L -75.6,-13.5 L -81.6,-31.5 L -84.6,-22.5 L -115.2,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -115.2,-22.5 L -115.2,-6.3 L -115.2,9.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -115.2,9.9 L -115.2,24.3 L -124.2,24.3 L -106.2,24.3 M -121.5,28.62 L -108.9,28.62 M -117,32.94 L -113.4,32.94" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -18.0,-22.5 L -18,-54.9 L -18,-87.3" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -18.0,-87.3 L 45.271,-87.3 L 48.271,-96.3 L 54.271,-78.3 L 60.271,-96.3 L 66.271,-78.3 L 72.271,-96.3 L 78.271,-78.3 L 81.271,-87.3 L 144.542,-87.3" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.54228634059945,-87.3 L 144.542,-43.65 L 144.542,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.94228634059947,-0.0 L 148.142,-0 L 173.342,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L -25.2,22.5 L -50.4,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -50.4,22.5 L -50.4,40.5 L -41.4,43.5 L -59.4,49.5 L -41.4,55.5 L -59.4,61.5 L -41.4,67.5 L -59.4,73.5 L -50.4,76.5 L -50.4,94.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -50.4,94.5 L -50.4,108.9 L -59.4,108.9 L -41.4,108.9 M -56.7,113.22 L -44.1,113.22 M -52.2,117.54 L -48.6,117.54" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -13.68,-32.58 L -1.44,-32.58 L 1.8,-32.58" style="stroke:#E07A00;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 8.8 -32.58 L 1.8 -29.88 L 1.8 -35.28 Z" style="stroke:#E07A00;fill:#e07a00;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M -36.0,32.58 L -12.6,32.58 L 1.8,32.58" style="stroke:#E07A00;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 8.8 32.58 L 1.8 35.28 L 1.8 29.88 Z" style="stroke:#E07A00;fill:#e07a00;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="-66.60000000000001" y="-48.82000000000001" dominant-baseline="ideographic" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-66.60000000000001" dy="13">R<tspan dy="4" font-size="11">1</tspan></tspan></text><text x="63.27114317029973" y="-113.62" dominant-baseline="ideographic" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="63.27114317029973" dy="13">R<tspan dy="4" font-size="11">F</tspan></tspan></text><text x="-63.72" y="45.5" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="end"><tspan x="-63.72" dy="13">R<tspan dy="4" font-size="11">OM</tspan></tspan></text><text x="1.8" y="-64.30000000000001" dominant-baseline="central" fill="#E07A00" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="1.8" dy="13">I<tspan dy="4" font-size="11">B2</tspan></tspan></text><text x="-10.8" y="31.099999999999994" dominant-baseline="central" fill="#E07A00" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-10.8" dy="13">I<tspan dy="4" font-size="11">B1</tspan></tspan></text><circle cx="-18" cy="-22.5" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="144.542" cy="-0" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="173.342" cy="-0" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><text x="179.64228634059944" y="-13.0" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="start"><tspan x="179.64228634059944" dy="13">V<tspan dy="4" font-size="11">o</tspan></tspan></text></g></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Bias currents in an amplifier with its input reduced to zero, with the offset minimizing resistor R<sub>OM</sub> in the noninverting lead. Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Figs. 4-16 and 4-17.</p>
+</div>
+
+<p>If I<sub>B1</sub> and I<sub>B2</sub> were exactly equal, the two input voltages would cancel and V<sub>oIb</sub> would vanish. In a differential amplifier the resistors at the two inputs already play this role, so no separate R<sub>OM</sub> is needed there.</p>
+
+<h2>Input Offset Current</h2>
+<p>In practice I<sub>B1</sub> and I<sub>B2</sub> are not equal. The <strong>input offset current I<sub>io</sub></strong> measures the mismatch:</p>
+<div class="box box-eg">
+<pre>I<sub>io</sub> = |I<sub>B1</sub> − I<sub>B2</sub>|</pre>
+</div>
+<p>With R<sub>OM</sub> in place, what remains of the current-generated offset depends only on this difference:</p>
+<div class="box box-eg">
+<pre>V<sub>oIio</sub> = R<sub>F</sub> I<sub>io</sub></pre>
+</div>
+<p>Since I<sub>io</sub> is much smaller than I<sub>B</sub> (textbook value for the 741: 200 nA maximum), adding R<sub>OM</sub> always reduces the current-generated offset, even though it cannot remove it completely.</p>
+
+<h2>Total Output Offset Voltage</h2>
+<p>The offsets caused by V<sub>io</sub> and by the input currents can each be positive or negative. In the worst case they have the same polarity and add:</p>
+<div class="box box-eg">
+<pre>Without R<sub>OM</sub>:  V<sub>ooT</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>) V<sub>io</sub> + R<sub>F</sub> I<sub>B</sub>
+With R<sub>OM</sub>:     V<sub>ooT</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>) V<sub>io</sub> + R<sub>F</sub> I<sub>io</sub></pre>
+</div>
+
+<div class="box box-eg">
+  <p><strong>Example — worst-case offset of an inverting amplifier.</strong> R<sub>1</sub> = 2.2 kΩ, R<sub>F</sub> = 100 kΩ, using the textbook 741 values V<sub>io</sub> = 6 mV, I<sub>B</sub> = 500 nA, I<sub>io</sub> = 200 nA (all maximum).</p>
+<pre>Gain factor:   1 + R<sub>F</sub>/R<sub>1</sub> = 1 + 100/2.2 = 46.45
+V<sub>oo</sub>   = 46.45 × 6 mV             = 278.7 mV
+V<sub>oIb</sub>  = 100 kΩ × 500 nA          =  50.0 mV
+V<sub>ooT</sub>  (no R<sub>OM</sub>) = 278.7 + 50.0  = 328.7 mV
+
+R<sub>OM</sub>   = 2.2 kΩ ‖ 100 kΩ           = 2.15 kΩ  (use 2.2 kΩ)
+V<sub>oIio</sub> = 100 kΩ × 200 nA          =  20.0 mV
+V<sub>ooT</sub>  (with R<sub>OM</sub>) = 278.7 + 20.0 = 298.7 mV</pre>
+  <p>With no input at all, the output may sit up to about 0.3 V above or below ground. Most of it comes from V<sub>io</sub>, which is why nulling the input offset voltage matters most.</p>
+</div>
+
+<h2>Thermal Drift</h2>
+<p>Once an amplifier has been nulled, its output is zero only at the temperature where it was nulled. V<sub>io</sub>, I<sub>B</sub> and I<sub>io</sub> all change with temperature (and, more slowly, with supply voltage and time). The average rate of change per degree is the <strong>thermal drift</strong>: ΔV<sub>io</sub>/ΔT in µV/°C and ΔI<sub>io</sub>/ΔT in nA/°C (or pA/°C). Data sheets give these as average temperature coefficients over the operating range; the change in I<sub>B</sub> is less important once R<sub>OM</sub> is used.</p>
+<p>The worst-case change in total output offset over a temperature change ΔT is the <strong>error voltage E<sub>v</sub></strong>:</p>
+<div class="box box-eg">
+<pre>E<sub>v</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>)(ΔV<sub>io</sub>/ΔT)ΔT + R<sub>F</sub>(ΔI<sub>io</sub>/ΔT)ΔT</pre>
+</div>
+<div class="box box-eg">
+  <p><strong>Example.</strong> The amplifier above is nulled at 25 °C and then runs at 45 °C. Take drifts of 10 µV/°C and 0.2 nA/°C.</p>
+<pre>ΔT  = 45 − 25 = 20 °C
+E<sub>v</sub>  = 46.45 × 10 µV/°C × 20 °C + 100 kΩ × 0.2 nA/°C × 20 °C
+    = 9.29 mV + 0.40 mV = 9.69 mV</pre>
+  <p>For an input of 10 mV dc the ideal output is −(100/2.2)(10 mV) = −454.5 mV; the error of ±9.69 mV is about 2 % of it. With a 1 mV input the same error would be about 21 % — drift matters most when small dc signals are amplified. Precision op-amps with very low drift are used in such cases.</p>
+</div>
+<p>In an ac amplifier, the error voltage appears as a dc level under the ac output, shifting the waveform up or down; a large shift can clip one peak.</p>
+
+<h2>Supply-Voltage Sensitivity</h2>
+<p>A poorly regulated or poorly filtered supply also changes V<sub>io</sub>. The <strong>supply voltage rejection ratio (SVRR)</strong> — also called power supply rejection ratio or input offset voltage sensitivity — is the change in V<sub>io</sub> per volt of change in the supplies, ΔV<sub>io</sub>/ΔV, given in µV/V or in decibels as 20 log(ΔV/ΔV<sub>io</sub>). Lower µV/V (higher dB) is better. A textbook value for the 741 is 150 µV/V maximum, which is</p>
+<div class="box box-eg">
+<pre>20 log(1 / 150 × 10<sup>−6</sup>) = 76.5 dB</pre>
+</div>
+<p>The resulting change in output offset is ΔV<sub>oo</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>)(ΔV<sub>io</sub>/ΔV)ΔV. For the amplifier above, a 1 V supply change gives at most 46.45 × 150 µV/V × 1 V ≈ 7.0 mV. Regulated supplies keep this small.</p>
+
+<h2>Common-Mode Rejection Ratio</h2>
+<p>When the same voltage v<sub>cm</sub> is applied to both inputs, the op-amp is in the <strong>common-mode</strong> configuration. An ideal op-amp amplifies only the difference between its inputs, so its output would be zero; a real one gives a small output common-mode voltage v<sub>ocm</sub>. The <strong>common-mode gain</strong> is A<sub>cm</sub> = v<sub>ocm</sub>/v<sub>cm</sub>, ideally zero and in practice much less than 1. The <strong>common-mode rejection ratio</strong> compares the differential gain A<sub>D</sub> with it:</p>
+<div class="box box-eg">
+<pre>CMRR = A<sub>D</sub> / A<sub>cm</sub>        CMRR (dB) = 20 log (A<sub>D</sub> / A<sub>cm</sub>)
+v<sub>ocm</sub> = A<sub>D</sub> v<sub>cm</sub> / CMRR</pre>
+</div>
+<p>The larger the CMRR, the better the two inputs are matched and the better the op-amp rejects signals common to both inputs — such as mains hum picked up equally by two input wires. A textbook value for the 741C is 90 dB, a ratio of 10<sup>90/20</sup> ≈ 31 623. CMRR falls as frequency rises.</p>
+<div class="box box-eg">
+  <p><strong>Example.</strong> A differential amplifier with A<sub>D</sub> = 50 and CMRR = 80 dB has 10 mV of 50 Hz hum on both inputs.</p>
+<pre>CMRR  = 10<sup>80/20</sup> = 10 000
+v<sub>ocm</sub> = (50)(10 mV) / 10 000 = 50 µV</pre>
+  <p>The hum at the output is only 50 µV, while a 10 mV <em>difference</em> signal would give 500 mV.</p>
+</div>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>V<sub>oo</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>)V<sub>io</sub>; null it with the 741's offset null pins (10 kΩ pot across pins 1 and 5, wiper to pin 4).</li>
+    <li>Bias current gives V<sub>oIb</sub> = R<sub>F</sub>I<sub>B</sub>; R<sub>OM</sub> = R<sub>1</sub> ‖ R<sub>F</sub> reduces it to V<sub>oIio</sub> = R<sub>F</sub>I<sub>io</sub>.</li>
+    <li>Worst case: V<sub>ooT</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>)V<sub>io</sub> + R<sub>F</sub>I<sub>B</sub> (or R<sub>F</sub>I<sub>io</sub> with R<sub>OM</sub>).</li>
+    <li>Drift with temperature and supply changes brings offsets back after nulling.</li>
+    <li>CMRR = A<sub>D</sub>/A<sub>cm</sub>, usually quoted in dB.</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="ideal-op-amp.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">The Ideal Op-Amp</div>
+    </a>
+    <a href="op-amp-ac-characteristics.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Op-Amp Frequency Response and Slew Rate</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ldica';
+  const TOPIC_ID  = 'op-amp-dc-characteristics';
+  const QUIZ = [
+    { q:"An amplifier has R<sub>1</sub> = 1 kΩ and R<sub>F</sub> = 99 kΩ, and the op-amp's input offset voltage is 2 mV. What is the largest output offset voltage it causes?", options:["198 mV", "2 mV", "200 mV", "20 mV"], answer:2, explanation:"V<sub>oo</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>)V<sub>io</sub> = (1 + 99)(2 mV) = 200 mV — for the inverting amplifier too." },
+    { q:"What value of offset minimizing resistor R<sub>OM</sub> should be used with R<sub>1</sub> = 10 kΩ and R<sub>F</sub> = 40 kΩ?", options:["8 kΩ", "50 kΩ", "10 kΩ", "30 kΩ"], answer:0, explanation:"R<sub>OM</sub> = R<sub>1</sub> ‖ R<sub>F</sub> = (10 × 40)/(10 + 40) = 8 kΩ." },
+    { q:"Why does adding R<sub>OM</sub> reduce the current-generated output offset?", options:["It reduces the gain of the amplifier", "The remaining offset then depends on the input offset current, which is much smaller than the bias current", "It removes the input offset voltage", "It increases the input bias current"], answer:1, explanation:"With R<sub>OM</sub>, the bias currents produce nearly equal voltages at both inputs, leaving V<sub>oIio</sub> = R<sub>F</sub>I<sub>io</sub> instead of R<sub>F</sub>I<sub>B</sub>." },
+    { q:"A data sheet gives CMRR = 100 dB. What is this as a ratio?", options:["1 000", "10 000", "10<sup>10</sup>", "100 000"], answer:3, explanation:"CMRR = 10<sup>100/20</sup> = 10<sup>5</sup> = 100 000." },
+    { q:"What is the input offset voltage of an op-amp?", options:["The differential input voltage that must be applied to make the output zero", "The output voltage when both inputs are at the supply voltage", "The largest input voltage the op-amp can accept", "The voltage across the feedback resistor"], answer:0, explanation:"V<sub>io</sub> is the voltage needed between the inputs to force the output to zero; it arises from mismatch in the input stage." },
+  ];
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

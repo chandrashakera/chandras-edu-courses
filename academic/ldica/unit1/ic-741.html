@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>The 741 Op-Amp: Internal Stages and Features | CHANDRAS EDU</title>
+  <meta name="description" content="The 741 op-amp at block level: its four internal stages, main features, 8-pin connections, offset-null wiring and key values from a current data sheet.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ldica/unit1/ic-741">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="The 741 Op-Amp: Internal Stages and Features | CHANDRAS EDU">
+  <meta property="og:description" content="The 741 op-amp at block level: its four internal stages, main features, 8-pin connections, offset-null wiring and key values from a current data sheet.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ldica/unit1/ic-741">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linear and Digital IC Applications — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The 741 Op-Amp: Internal Stages and Features | CHANDRAS EDU">
+  <meta name="twitter:description" content="The 741 op-amp at block level: its four internal stages, main features, 8-pin connections, offset-null wiring and key values from a current data sheet.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"LDICA","item":"https://chandrashaker.com/courses/academic/ldica/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ldica/unit1/"},{"@type":"ListItem","position":4,"name":"The 741 Op-Amp: Internal Stages and Features"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The 741 Op-Amp: Internal Stages and Features","description":"The 741 op-amp at block level: its four internal stages, main features, 8-pin connections, offset-null wiring and key values from a current data sheet.","url":"https://chandrashaker.com/courses/academic/ldica/unit1/ic-741","image":"https://chandrashaker.com/courses/images/og/ldica-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Linear and Digital IC Applications"},"isPartOf":{"@type":"Course","name":"Linear and Digital IC Applications","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Linear and Digital IC Applications</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Op-Amp Characteristics</span><span class="sep">/</span>
+    <span class="cur">The 741 Op-Amp: Internal Stages and Features</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">LDICA › Unit 1: Operational Amplifiers › Topic 4</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">The 741 Op-Amp: Internal Stages and Features</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 15 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>The <strong>741</strong> is the best-known op-amp of all: a general-purpose, internally compensated op-amp that has been made by many manufacturers for decades and is still used in laboratories everywhere. This topic looks at its internal stages at block level, its features, its pin connections, and the main values on a current manufacturer's data sheet.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>Inside the 741 are four stages: a differential input stage, a gain stage, a level shifter and a push-pull output stage. It comes in an 8-pin package with two inputs, one output, two supply pins and two pins for cancelling its offset. Its data sheet tells you how close it gets to the ideal op-amp — and how far from it.</p>
+</div>
+
+<h2>Internal Stages</h2>
+<p>The 741 follows the general op-amp structure: a chain of direct-coupled stages between the two inputs and the output. Its complete circuit has about twenty transistors, but at block level it has four stages.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 470" role="img" aria-label="Block diagram of the 741 op-amp stages: the inverting input (pin 2) and noninverting input (pin 3) feed a differential input stage with an active load, which also has the offset null pins 1 and 5; then a high-gain stage with the 30 pF internal compensation capacitor; then a level-shifting and bias stage; then a class-AB complementary push-pull output stage with short-circuit protection, which drives the output, pin 6." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Block diagram of the 741 op-amp stages: the inverting input (pin 2) and noninverting input (pin 3) feed a differential input stage with an active load, which also has the offset null pins 1 and 5; then a high-gain stage with the 30 pF internal compensation capacitor; then a level-shifting and bias stage; then a class-AB complementary push-pull output stage with short-circuit protection, which drives the output, pin 6.</title><defs><marker id="m41ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m41sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m41ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m41so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="30" y="72" width="160" height="52" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="110.0" y="94.4" text-anchor="middle" font-size="13" fill="#1F2937">Differential</text><text x="110.0" y="110.7" text-anchor="middle" font-size="13" fill="#1F2937">input stage</text><text x="202" y="86.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">Sets the input resistance</text><text x="202" y="100.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">and gives gain; offset</text><text x="202" y="114.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">null pins 1 and 5</text><path d="M110.0,124 L110.0,170" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m41ak)"/><rect x="30" y="170" width="160" height="52" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="110.0" y="200.6" text-anchor="middle" font-size="13" fill="#1F2937">Gain stage</text><text x="202" y="184.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">Adds high voltage gain;</text><text x="202" y="198.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">30 pF capacitor sets the</text><text x="202" y="212.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">20 dB/decade roll-off</text><path d="M110.0,222 L110.0,268" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m41ak)"/><rect x="30" y="268" width="160" height="52" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="110.0" y="290.4" text-anchor="middle" font-size="13" fill="#1F2937">Level shifter</text><text x="110.0" y="306.7" text-anchor="middle" font-size="13" fill="#1F2937">and bias</text><text x="202" y="282.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">Shifts the dc level so the</text><text x="202" y="296.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">output is 0 V for 0 V in;</text><text x="202" y="310.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">biases the output pair</text><path d="M110.0,320 L110.0,366" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m41ak)"/><rect x="30" y="366" width="160" height="52" rx="6" fill="#E3F0FB" stroke="#1565C0" stroke-width="1.6"/><text x="110.0" y="388.4" text-anchor="middle" font-size="13" fill="#1F2937">Class-AB</text><text x="110.0" y="404.7" text-anchor="middle" font-size="13" fill="#1F2937">output stage</text><text x="202" y="380.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">Complementary push-pull</text><text x="202" y="394.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">pair: low output resistance;</text><text x="202" y="408.0" text-anchor="start" font-size="11" font-weight="normal" fill="#6B7280">short-circuit protection</text><text x="70" y="16" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Inverting</text><text x="70" y="30" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">(pin 2)</text><circle cx="70" cy="42" r="3.5" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><path d="M70,45.5 L70,72" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m41ak)"/><text x="150" y="16" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">Noninverting</text><text x="150" y="30" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#1F2937">(pin 3)</text><circle cx="150" cy="42" r="3.5" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><path d="M150,45.5 L150,72" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m41ak)"/><path d="M110.0,418 L110.0,462" fill="none" stroke="#1F2937" stroke-width="1.6" marker-end="url(#m41ak)"/><text x="120.0" y="452" text-anchor="start" font-size="12" font-weight="normal" fill="#1F2937">Output (pin 6)</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Internal stages of the 741 at block level. Adapted from D. Roy Choudhury and S. B. Jain, <em>Linear Integrated Circuits</em>, 2nd ed., Fig. 2.10, with the 741 details described in the same chapter.</p>
+</div>
+
+<ul>
+  <li><strong>Differential input stage.</strong> A differential pair, biased by current mirrors and loaded by an active (transistor) load, amplifies the difference between the inputs and rejects signals common to both. It sets the input resistance. The offset null pins 1 and 5 connect into this stage, so an external potentiometer can rebalance its two halves.</li>
+  <li><strong>Gain stage.</strong> A high-gain transistor stage provides further voltage gain. The internal 30 pF compensation capacitor sits around this stage; it makes the open-loop gain fall at 20 dB/decade (6 dB/octave), which keeps feedback circuits stable without external parts.</li>
+  <li><strong>Level shifter and bias.</strong> Because all stages are direct-coupled, the dc level rises from stage to stage. This stage shifts it back so that the output is 0 V when the inputs are 0 V, and holds the output transistors at the edge of conduction.</li>
+  <li><strong>Class-AB output stage.</strong> A complementary push-pull pair: one transistor sources current for positive outputs, the other sinks current for negative outputs. Holding both at the edge of conduction (class AB) keeps crossover distortion small while drawing little current when there is no signal. This stage gives the low output resistance, and extra transistors limit the output current if the output is short-circuited.</li>
+</ul>
+
+<h2>Features of the 741</h2>
+<ul>
+  <li><strong>Internal frequency compensation</strong> — no external compensating components are needed.</li>
+  <li><strong>Short-circuit protection</strong> — the data sheet rates the output short-circuit duration as infinite.</li>
+  <li><strong>Offset null capability</strong> — two pins for nulling the input offset voltage with one potentiometer.</li>
+  <li><strong>Large common-mode and differential input voltage ranges.</strong></li>
+  <li><strong>No latch-up</strong> — unlike some older op-amps, its output does not get stuck at a supply level when the input voltage range is exceeded, which makes it a safe choice for voltage followers.</li>
+  <li><strong>High gain</strong> and a wide range of supply voltages.</li>
+</ul>
+<p>The 741 comes in several grades. The 741C is the commercial grade (0 °C to 70 °C) with the widest tolerances and lowest price; other grades have tighter limits or wider temperature ranges.</p>
+
+<h2>Pin Connections</h2>
+<p>The usual package is an 8-pin DIP (or its surface-mount SO-8 version). Pins are counted anticlockwise from pin 1, viewed from the top, starting at the notch or dot.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 250" role="img" aria-label="Pin connections of the 741 in an 8-pin package, top view. Left side from the top: pin 1 offset null 1, pin 2 inverting input, pin 3 noninverting input, pin 4 negative supply VCC−. Right side from the bottom: pin 5 offset null 2, pin 6 output, pin 7 positive supply VCC+, pin 8 no connection. A notch marks the pin 1 end." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto;min-width:380px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Pin connections of the 741 in an 8-pin package, top view. Left side from the top: pin 1 offset null 1, pin 2 inverting input, pin 3 noninverting input, pin 4 negative supply VCC−. Right side from the bottom: pin 5 offset null 2, pin 6 output, pin 7 positive supply VCC+, pin 8 no connection. A notch marks the pin 1 end.</title><defs><marker id="m42ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m42sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="m42ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker><marker id="m42so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E07A00"/></marker></defs><rect x="150" y="30" width="80" height="190" rx="4" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.6"/><path d="M178.0,30 A12,12 0 0 0 202.0,30" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/><circle cx="164" cy="46" r="4" fill="#1F2937"/><text x="190.0" y="130.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2937">741</text><rect x="136" y="54" width="14" height="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><text x="162" y="64" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">1</text><text x="128" y="64" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">Offset null 1</text><rect x="136" y="97" width="14" height="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><text x="162" y="107" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">2</text><text x="128" y="107" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">Inverting input (−)</text><rect x="136" y="140" width="14" height="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><text x="162" y="150" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">3</text><text x="128" y="150" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">Noninverting input (+)</text><rect x="136" y="183" width="14" height="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><text x="162" y="193" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">4</text><text x="128" y="193" text-anchor="end" font-size="12" fill="#1F2937">V<tspan dy="4" font-size="11">CC</tspan><tspan dy="-4">− (negative</tspan></text><text x="128" y="207" text-anchor="end" font-size="12" font-weight="normal" fill="#1F2937">supply)</text><rect x="230" y="183" width="14" height="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><text x="218" y="193" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">5</text><text x="252" y="193" text-anchor="start" font-size="12" font-weight="normal" fill="#1F2937">Offset null 2</text><rect x="230" y="140" width="14" height="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><text x="218" y="150" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">6</text><text x="252" y="150" text-anchor="start" font-size="12" font-weight="normal" fill="#1F2937">Output</text><rect x="230" y="97" width="14" height="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><text x="218" y="107" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">7</text><text x="252" y="107" text-anchor="start" font-size="12" fill="#1F2937">V<tspan dy="4" font-size="11">CC</tspan><tspan dy="-4">+ (positive</tspan></text><text x="252" y="121" text-anchor="start" font-size="12" font-weight="normal" fill="#1F2937">supply)</text><rect x="230" y="54" width="14" height="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><text x="218" y="64" text-anchor="middle" font-size="12" font-weight="normal" fill="#1F2937">8</text><text x="252" y="64" text-anchor="start" font-size="12" font-weight="normal" fill="#1F2937">N.C. (no connection)</text><text x="190.0" y="238" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#6B7280">Top view</text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Pin connections of the 741, 8-pin package, top view. Based on the pin connection drawing in the STMicroelectronics UA741 data sheet.</p>
+</div>
+
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Pin</th><th>Function</th><th>Pin</th><th>Function</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Offset null 1</td><td>5</td><td>Offset null 2</td></tr>
+    <tr><td>2</td><td>Inverting input (−)</td><td>6</td><td>Output</td></tr>
+    <tr><td>3</td><td>Noninverting input (+)</td><td>7</td><td>Positive supply V<sub>CC</sub>+</td></tr>
+    <tr><td>4</td><td>Negative supply V<sub>CC</sub>−</td><td>8</td><td>No connection</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Offset-Null Connection</h2>
+<p>A 10 kΩ potentiometer is connected between pins 1 and 5, and its wiper is taken to the negative supply, pin 4. With no input signal, the wiper is turned until the output reads 0 V. This removes the effect of the input offset voltage at the temperature where it is adjusted (the circuit and the reasons are covered in <a href="op-amp-dc-characteristics.html">Practical Op-Amp: Offset, Bias and Drift</a>).</p>
+<p>Some current parts sold as "741" differ. For example, Texas Instruments' µA741 data sheet (SLOS094H, revised February 2026) lists pins 1 and 5 of its D (SOIC) and P (PDIP) packages as having no internal connection, so those versions cannot be nulled this way. Always check the data sheet of the exact part you use.</p>
+
+<h2>Key Data-Sheet Values</h2>
+<p>The table gives the main electrical characteristics from the STMicroelectronics UA741 data sheet, at V<sub>CC</sub> = ±15 V and T<sub>amb</sub> = 25 °C. "Typ" is a typical value; "Min" and "Max" are guaranteed limits.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Parameter</th><th>Min</th><th>Typ</th><th>Max</th><th>Unit</th><th>Condition</th></tr></thead>
+  <tbody>
+    <tr><td>Input offset voltage V<sub>io</sub></td><td>—</td><td>1</td><td>5</td><td>mV</td><td>R<sub>S</sub> ≤ 10 kΩ</td></tr>
+    <tr><td>Input offset current I<sub>io</sub></td><td>—</td><td>2</td><td>30</td><td>nA</td><td></td></tr>
+    <tr><td>Input bias current I<sub>B</sub></td><td>—</td><td>10</td><td>100</td><td>nA</td><td></td></tr>
+    <tr><td>Large-signal voltage gain A</td><td>50</td><td>200</td><td>—</td><td>V/mV</td><td>V<sub>o</sub> = ±10 V, R<sub>L</sub> = 2 kΩ</td></tr>
+    <tr><td>Input resistance R<sub>i</sub></td><td>0.3</td><td>2</td><td>—</td><td>MΩ</td><td></td></tr>
+    <tr><td>Common-mode rejection ratio</td><td>70</td><td>90</td><td>—</td><td>dB</td><td>R<sub>S</sub> ≤ 10 kΩ</td></tr>
+    <tr><td>Supply voltage rejection ratio</td><td>77</td><td>90</td><td>—</td><td>dB</td><td>R<sub>S</sub> ≤ 10 kΩ</td></tr>
+    <tr><td>Input common-mode voltage range</td><td>±12</td><td>—</td><td>—</td><td>V</td><td></td></tr>
+    <tr><td>Output voltage swing</td><td>±10</td><td>±13</td><td>—</td><td>V</td><td>R<sub>L</sub> = 2 kΩ</td></tr>
+    <tr><td>Output short-circuit current</td><td>10</td><td>25</td><td>40</td><td>mA</td><td></td></tr>
+    <tr><td>Slew rate SR</td><td>0.25</td><td>0.5</td><td>—</td><td>V/µs</td><td>Unity gain, R<sub>L</sub> = 2 kΩ, C<sub>L</sub> = 100 pF</td></tr>
+    <tr><td>Gain–bandwidth product</td><td>0.7</td><td>1</td><td>—</td><td>MHz</td><td>f = 100 kHz</td></tr>
+    <tr><td>Supply current (no load)</td><td>—</td><td>1.7</td><td>2.8</td><td>mA</td><td></td></tr>
+  </tbody>
+</table>
+</div>
+<p>The absolute maximum ratings in the same data sheet are a supply voltage of ±22 V, a differential input voltage of ±30 V and an input voltage of ±15 V; these must never be exceeded.</p>
+
+<h3>Reading the values</h3>
+<ul>
+  <li>A typical gain of 200 V/mV is 2 × 10<sup>5</sup>, the "textbook" value used in earlier topics. The guaranteed minimum, 50 V/mV, is four times lower — one reason circuits are designed with feedback so that the gain does not depend on A.</li>
+  <li>Input resistance of about 2 MΩ, bias current of about 10 nA and offset voltage of about 1 mV (5 mV maximum) show how far a real op-amp is from the ideal (infinite R<sub>i</sub>, zero bias and offset).</li>
+  <li>A typical slew rate of 0.5 V/µs and gain–bandwidth product of 1 MHz set the ac limits worked out in the frequency-response topic.</li>
+  <li>The output cannot reach the supply rails: with a 2 kΩ load and ±15 V supplies it typically swings ±13 V.</li>
+</ul>
+<p>Textbooks often quote older 741C data (for example a maximum offset of 6 mV and a maximum bias current of 500 nA). These differ slightly from the current data sheet above; for design work, use the data sheet of the part in hand.</p>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>741 stages: differential input → gain stage (30 pF compensation) → level shifter → class-AB push-pull output.</li>
+    <li>Features: internal compensation, short-circuit protection, offset null, wide input ranges, no latch-up.</li>
+    <li>Pins: 2 (−), 3 (+), 6 output, 7 V<sub>CC</sub>+, 4 V<sub>CC</sub>−, 1 and 5 offset null, 8 no connection.</li>
+    <li>Typical values (ST UA741, ±15 V): A = 200 V/mV, R<sub>i</sub> = 2 MΩ, V<sub>io</sub> = 1 mV, SR = 0.5 V/µs, GBP = 1 MHz.</li>
+  </ul>
+</div>
+
+<h2>Sources and Dates</h2>
+<ul>
+  <li>STMicroelectronics, "UA741 — General-purpose single operational amplifier", data sheet DocID5304 Rev 3, September 2013: features, pin connections, absolute maximum ratings and electrical characteristics (V<sub>CC</sub> = ±15 V, 25 °C) — st.com/resource/en/datasheet/ua741.pdf.</li>
+  <li>Texas Instruments, "µA741 General-Purpose Operational Amplifiers", data sheet SLOS094H, revised February 2026: pins 1 and 5 of the D and P packages listed as no internal connection — ti.com/lit/gpn/UA741.</li>
+</ul>
+<p><strong>Last checked:</strong> December 2026.</p>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="op-amp-ac-characteristics.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Op-Amp Frequency Response and Slew Rate</div>
+    </a>
+    <a href="non-inverting-amplifier.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Non-Inverting Amplifier and Voltage Follower</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ldica';
+  const TOPIC_ID  = 'ic-741';
+  const QUIZ = [
+    { q:"In the 8-pin 741, which pin is the output?", options:["Pin 2", "Pin 3", "Pin 6", "Pin 7"], answer:2, explanation:"Pin 6 is the output; pins 2 and 3 are the inverting and noninverting inputs, and pin 7 is the positive supply." },
+    { q:"What are pins 1 and 5 of the 741 used for?", options:["Offset null: a potentiometer between them cancels the input offset voltage", "Frequency compensation capacitor", "Positive and negative supplies", "A second output"], answer:0, explanation:"A 10 kΩ potentiometer across pins 1 and 5, with its wiper to pin 4, nulls the input offset voltage." },
+    { q:"What does the internal 30 pF capacitor of the 741 do?", options:["It sets the input resistance", "It blocks dc at the output", "It filters the supply voltage", "It makes the gain roll off at 20 dB/decade so that feedback circuits stay stable"], answer:3, explanation:"It is the internal compensating capacitor, so the 741 needs no external compensation components." },
+    { q:"Why does the 741 need a level-shifting stage?", options:["To increase the slew rate", "Because its stages are direct-coupled, the dc level must be brought back so the output is 0 V for 0 V input", "To provide the offset null pins", "To protect the output from short circuits"], answer:1, explanation:"Direct coupling raises the dc level from stage to stage; the level shifter moves it back to 0 V at the output." },
+    { q:"A data sheet gives a typical large-signal voltage gain of 200 V/mV. What is this as a plain number?", options:["200", "2 000", "20 000", "200 000"], answer:3, explanation:"200 V/mV = 200 V per 0.001 V = 200 000, the gain value usually quoted for the 741." },
+  ];
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

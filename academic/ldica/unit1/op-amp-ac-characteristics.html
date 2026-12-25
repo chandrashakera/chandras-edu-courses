@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>Op-Amp Frequency Response and Slew Rate | CHANDRAS EDU</title>
+  <meta name="description" content="Open-loop frequency response of an internally compensated op-amp, gain-bandwidth product, closed-loop bandwidth, slew rate and full-power bandwidth.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ldica/unit1/op-amp-ac-characteristics">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="Op-Amp Frequency Response and Slew Rate | CHANDRAS EDU">
+  <meta property="og:description" content="Open-loop frequency response of an internally compensated op-amp, gain-bandwidth product, closed-loop bandwidth, slew rate and full-power bandwidth.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ldica/unit1/op-amp-ac-characteristics">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linear and Digital IC Applications — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Op-Amp Frequency Response and Slew Rate | CHANDRAS EDU">
+  <meta name="twitter:description" content="Open-loop frequency response of an internally compensated op-amp, gain-bandwidth product, closed-loop bandwidth, slew rate and full-power bandwidth.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"LDICA","item":"https://chandrashaker.com/courses/academic/ldica/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ldica/unit1/"},{"@type":"ListItem","position":4,"name":"Op-Amp Frequency Response and Slew Rate"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Op-Amp Frequency Response and Slew Rate","description":"Open-loop frequency response of an internally compensated op-amp, gain-bandwidth product, closed-loop bandwidth, slew rate and full-power bandwidth.","url":"https://chandrashaker.com/courses/academic/ldica/unit1/op-amp-ac-characteristics","image":"https://chandrashaker.com/courses/images/og/ldica-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Linear and Digital IC Applications"},"isPartOf":{"@type":"Course","name":"Linear and Digital IC Applications","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Linear and Digital IC Applications</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Op-Amp Characteristics</span><span class="sep">/</span>
+    <span class="cur">Op-Amp Frequency Response and Slew Rate</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">LDICA › Unit 1: Operational Amplifiers › Topic 3</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">Op-Amp Frequency Response and Slew Rate</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 14 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>So far the op-amp's gain A has been treated as a fixed number. In fact it falls as the signal frequency rises, and the output voltage can change only at a limited speed. These two ac limits — <strong>frequency response</strong> and <strong>slew rate</strong> — decide how fast a signal an op-amp circuit can handle. This topic covers both, and the simple rule that links gain and bandwidth.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>An op-amp has enormous gain only at very low frequencies; as frequency goes up, its gain goes down in a steady way. If you lower the gain with feedback, you get more bandwidth: gain × bandwidth stays about the same. Separately, the output can only rise or fall at a certain number of volts per microsecond, so big, fast signals get distorted even when the gain is fine.</p>
+</div>
+
+<h2>Open-Loop Frequency Response</h2>
+<p>The open-loop gain of an op-amp is really a complex number that depends on frequency: at each frequency it has a magnitude and a phase angle. As frequency rises, the magnitude falls and the phase shift between output and input grows. The cause is capacitance inside the op-amp — the junction capacitances of its transistors and the stray capacitance between conducting paths on the chip.</p>
+<p>The way the gain varies with frequency is the <strong>frequency response</strong>. It is usually plotted with gain in decibels against frequency on a logarithmic scale; a plot of both magnitude and phase in this form is a <strong>Bode plot</strong>.</p>
+
+<h3>Compensation</h3>
+<p>A network of resistors and capacitors that controls how fast the gain falls and how much phase shift builds up is a <strong>compensating network</strong>; its purpose is to keep op-amp circuits stable. Early op-amps such as the 709 need external compensating components. Later ones such as the 741 are <strong>internally compensated</strong>: a small capacitor on the chip (30 pF in the 741) makes the gain fall at a steady 20 dB/decade, whatever resistive feedback is used.</p>
+
+<h3>Gain as a function of frequency</h3>
+<p>For an op-amp with a single break frequency, all the capacitive effects can be lumped into one capacitor at the output of the equivalent circuit. Solving that circuit gives</p>
+<div class="box box-eg">
+<pre>A<sub>OL</sub>(f) = A / (1 + j f/f<sub>o</sub>)
+
+|A<sub>OL</sub>(f)| = A / √(1 + (f/f<sub>o</sub>)<sup>2</sup>)        φ(f) = −tan<sup>−1</sup>(f/f<sub>o</sub>)</pre>
+</div>
+<p>where A is the gain at 0 Hz and f<sub>o</sub> is the <strong>break frequency</strong>. Reading these equations:</p>
+<ul>
+  <li>Below f<sub>o</sub> the gain is almost constant at A.</li>
+  <li>At f = f<sub>o</sub> the gain is 3 dB below A (0.707 A) and the phase is −45°; f<sub>o</sub> is also called the −3 dB or corner frequency. The band from 0 Hz to f<sub>o</sub> is the open-loop bandwidth.</li>
+  <li>Above f<sub>o</sub> the gain falls by 20 dB for every tenfold rise in frequency (20 dB/decade, or 6 dB/octave), and the phase approaches −90°.</li>
+  <li>The gain reaches 0 dB (a gain of 1) at the <strong>unity gain-bandwidth (UGB)</strong>.</li>
+</ul>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 290" role="img" aria-label="Open-loop gain in decibels against frequency on a log scale for an internally compensated op-amp with dc gain 200 000 (106 dB) and a single break frequency fo of 5 Hz: the gain is flat up to 5 Hz, where it is 3 dB down, then falls at 20 dB per decade and reaches 0 dB at the unity gain-bandwidth of 1 MHz. A dashed line at a closed-loop gain of 20 (26 dB) meets the curve at 50 kHz, the closed-loop bandwidth." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Open-loop gain in decibels against frequency on a log scale for an internally compensated op-amp with dc gain 200 000 (106 dB) and a single break frequency fo of 5 Hz: the gain is flat up to 5 Hz, where it is 3 dB down, then falls at 20 dB per decade and reaches 0 dB at the unity gain-bandwidth of 1 MHz. A dashed line at a closed-loop gain of 20 (26 dB) meets the curve at 50 kHz, the closed-loop bandwidth.</title>
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p31-figure_1">
+  <g id="p31-patch_1">
+   <path d="M 0 290 
+L 400 290 
+L 400 0 
+L 0 0 
+L 0 290 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p31-axes_1">
+   <g id="p31-patch_2">
+    <path d="M 47.076875 250.57375 
+L 384.214375 250.57375 
+L 384.214375 8.925 
+L 47.076875 8.925 
+L 47.076875 250.57375 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p31-matplotlib.axis_1">
+    <g id="p31-xtick_1">
+     <g id="p31-line2d_1">
+      <path d="M 47.076875 250.57375 
+L 47.076875 8.925 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_2">
+      <defs>
+       <path id="p31-m6637224606" d="M 0 0 
+L 0 3.5 
+" style="stroke: #1f2937; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p31-m6637224606" x="47.076875" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_1">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="47.076875" y="265.82375" transform="rotate(-0 47.076875 265.82375)">1</text>
+     </g>
+    </g>
+    <g id="p31-xtick_2">
+     <g id="p31-line2d_3">
+      <path d="M 95.239375 250.57375 
+L 95.239375 8.925 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_4">
+      <g>
+       <use xlink:href="#p31-m6637224606" x="95.239375" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_2">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="95.239375" y="265.82375" transform="rotate(-0 95.239375 265.82375)">10</text>
+     </g>
+    </g>
+    <g id="p31-xtick_3">
+     <g id="p31-line2d_5">
+      <path d="M 143.401875 250.57375 
+L 143.401875 8.925 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_6">
+      <g>
+       <use xlink:href="#p31-m6637224606" x="143.401875" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_3">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="143.401875" y="265.82375" transform="rotate(-0 143.401875 265.82375)">100</text>
+     </g>
+    </g>
+    <g id="p31-xtick_4">
+     <g id="p31-line2d_7">
+      <path d="M 191.564375 250.57375 
+L 191.564375 8.925 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_8">
+      <g>
+       <use xlink:href="#p31-m6637224606" x="191.564375" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_4">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="191.564375" y="265.82375" transform="rotate(-0 191.564375 265.82375)">1k</text>
+     </g>
+    </g>
+    <g id="p31-xtick_5">
+     <g id="p31-line2d_9">
+      <path d="M 239.726875 250.57375 
+L 239.726875 8.925 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_10">
+      <g>
+       <use xlink:href="#p31-m6637224606" x="239.726875" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_5">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="239.726875" y="265.82375" transform="rotate(-0 239.726875 265.82375)">10k</text>
+     </g>
+    </g>
+    <g id="p31-xtick_6">
+     <g id="p31-line2d_11">
+      <path d="M 287.889375 250.57375 
+L 287.889375 8.925 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_12">
+      <g>
+       <use xlink:href="#p31-m6637224606" x="287.889375" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_6">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="287.889375" y="265.82375" transform="rotate(-0 287.889375 265.82375)">100k</text>
+     </g>
+    </g>
+    <g id="p31-xtick_7">
+     <g id="p31-line2d_13">
+      <path d="M 336.051875 250.57375 
+L 336.051875 8.925 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_14">
+      <g>
+       <use xlink:href="#p31-m6637224606" x="336.051875" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_7">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="336.051875" y="265.82375" transform="rotate(-0 336.051875 265.82375)">1M</text>
+     </g>
+    </g>
+    <g id="p31-xtick_8">
+     <g id="p31-line2d_15">
+      <path d="M 384.214375 250.57375 
+L 384.214375 8.925 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_16">
+      <g>
+       <use xlink:href="#p31-m6637224606" x="384.214375" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_8">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="384.214375" y="265.82375" transform="rotate(-0 384.214375 265.82375)">10M</text>
+     </g>
+    </g>
+    <g id="p31-xtick_9">
+     <g id="p31-line2d_17">
+      <defs>
+       <path id="p31-m7bedb3ac2d" d="M 0 0 
+L 0 2 
+" style="stroke: #1f2937; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="61.575232" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_10">
+     <g id="p31-line2d_18">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="70.056227" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_11">
+     <g id="p31-line2d_19">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="76.073589" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_12">
+     <g id="p31-line2d_20">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="80.741018" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_13">
+     <g id="p31-line2d_21">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="84.554585" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_14">
+     <g id="p31-line2d_22">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="87.778909" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_15">
+     <g id="p31-line2d_23">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="90.571946" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_16">
+     <g id="p31-line2d_24">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="93.03558" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_17">
+     <g id="p31-line2d_25">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="109.737732" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_18">
+     <g id="p31-line2d_26">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="118.218727" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_19">
+     <g id="p31-line2d_27">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="124.236089" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_20">
+     <g id="p31-line2d_28">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="128.903518" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_21">
+     <g id="p31-line2d_29">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="132.717085" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_22">
+     <g id="p31-line2d_30">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="135.941409" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_23">
+     <g id="p31-line2d_31">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="138.734446" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_24">
+     <g id="p31-line2d_32">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="141.19808" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_25">
+     <g id="p31-line2d_33">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="157.900232" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_26">
+     <g id="p31-line2d_34">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="166.381227" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_27">
+     <g id="p31-line2d_35">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="172.398589" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_28">
+     <g id="p31-line2d_36">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="177.066018" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_29">
+     <g id="p31-line2d_37">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="180.879585" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_30">
+     <g id="p31-line2d_38">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="184.103909" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_31">
+     <g id="p31-line2d_39">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="186.896946" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_32">
+     <g id="p31-line2d_40">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="189.36058" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_33">
+     <g id="p31-line2d_41">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="206.062732" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_34">
+     <g id="p31-line2d_42">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="214.543727" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_35">
+     <g id="p31-line2d_43">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="220.561089" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_36">
+     <g id="p31-line2d_44">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="225.228518" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_37">
+     <g id="p31-line2d_45">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="229.042085" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_38">
+     <g id="p31-line2d_46">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="232.266409" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_39">
+     <g id="p31-line2d_47">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="235.059446" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_40">
+     <g id="p31-line2d_48">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="237.52308" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_41">
+     <g id="p31-line2d_49">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="254.225232" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_42">
+     <g id="p31-line2d_50">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="262.706227" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_43">
+     <g id="p31-line2d_51">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="268.723589" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_44">
+     <g id="p31-line2d_52">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="273.391018" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_45">
+     <g id="p31-line2d_53">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="277.204585" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_46">
+     <g id="p31-line2d_54">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="280.428909" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_47">
+     <g id="p31-line2d_55">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="283.221946" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_48">
+     <g id="p31-line2d_56">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="285.68558" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_49">
+     <g id="p31-line2d_57">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="302.387732" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_50">
+     <g id="p31-line2d_58">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="310.868727" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_51">
+     <g id="p31-line2d_59">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="316.886089" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_52">
+     <g id="p31-line2d_60">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="321.553518" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_53">
+     <g id="p31-line2d_61">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="325.367085" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_54">
+     <g id="p31-line2d_62">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="328.591409" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_55">
+     <g id="p31-line2d_63">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="331.384446" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_56">
+     <g id="p31-line2d_64">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="333.84808" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_57">
+     <g id="p31-line2d_65">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="350.550232" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_58">
+     <g id="p31-line2d_66">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="359.031227" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_59">
+     <g id="p31-line2d_67">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="365.048589" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_60">
+     <g id="p31-line2d_68">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="369.716018" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_61">
+     <g id="p31-line2d_69">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="373.529585" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_62">
+     <g id="p31-line2d_70">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="376.753909" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_63">
+     <g id="p31-line2d_71">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="379.546946" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-xtick_64">
+     <g id="p31-line2d_72">
+      <g>
+       <use xlink:href="#p31-m7bedb3ac2d" x="382.01058" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="p31-text_9">
+     <text style="font-size: 12px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="215.645625" y="282.2" transform="rotate(-0 215.645625 282.2)">Frequency f (Hz)</text>
+    </g>
+   </g>
+   <g id="p31-matplotlib.axis_2">
+    <g id="p31-ytick_1">
+     <g id="p31-line2d_73">
+      <path d="M 47.076875 250.57375 
+L 384.214375 250.57375 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_74">
+      <defs>
+       <path id="p31-m1779f57092" d="M 0 0 
+L -3.5 0 
+" style="stroke: #1f2937; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p31-m1779f57092" x="47.076875" y="250.57375" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_10">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="254.69875" transform="rotate(-0 40.076875 254.69875)">−20</text>
+     </g>
+    </g>
+    <g id="p31-ytick_2">
+     <g id="p31-line2d_75">
+      <path d="M 47.076875 216.0525 
+L 384.214375 216.0525 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_76">
+      <g>
+       <use xlink:href="#p31-m1779f57092" x="47.076875" y="216.0525" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_11">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="220.1775" transform="rotate(-0 40.076875 220.1775)">0</text>
+     </g>
+    </g>
+    <g id="p31-ytick_3">
+     <g id="p31-line2d_77">
+      <path d="M 47.076875 181.53125 
+L 384.214375 181.53125 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_78">
+      <g>
+       <use xlink:href="#p31-m1779f57092" x="47.076875" y="181.53125" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_12">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="185.65625" transform="rotate(-0 40.076875 185.65625)">20</text>
+     </g>
+    </g>
+    <g id="p31-ytick_4">
+     <g id="p31-line2d_79">
+      <path d="M 47.076875 147.01 
+L 384.214375 147.01 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_80">
+      <g>
+       <use xlink:href="#p31-m1779f57092" x="47.076875" y="147.01" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_13">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="151.135" transform="rotate(-0 40.076875 151.135)">40</text>
+     </g>
+    </g>
+    <g id="p31-ytick_5">
+     <g id="p31-line2d_81">
+      <path d="M 47.076875 112.48875 
+L 384.214375 112.48875 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_82">
+      <g>
+       <use xlink:href="#p31-m1779f57092" x="47.076875" y="112.48875" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_14">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="116.61375" transform="rotate(-0 40.076875 116.61375)">60</text>
+     </g>
+    </g>
+    <g id="p31-ytick_6">
+     <g id="p31-line2d_83">
+      <path d="M 47.076875 77.9675 
+L 384.214375 77.9675 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_84">
+      <g>
+       <use xlink:href="#p31-m1779f57092" x="47.076875" y="77.9675" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_15">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="82.0925" transform="rotate(-0 40.076875 82.0925)">80</text>
+     </g>
+    </g>
+    <g id="p31-ytick_7">
+     <g id="p31-line2d_85">
+      <path d="M 47.076875 43.44625 
+L 384.214375 43.44625 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_86">
+      <g>
+       <use xlink:href="#p31-m1779f57092" x="47.076875" y="43.44625" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_16">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="47.57125" transform="rotate(-0 40.076875 47.57125)">100</text>
+     </g>
+    </g>
+    <g id="p31-ytick_8">
+     <g id="p31-line2d_87">
+      <path d="M 47.076875 8.925 
+L 384.214375 8.925 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p31-line2d_88">
+      <g>
+       <use xlink:href="#p31-m1779f57092" x="47.076875" y="8.925" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p31-text_17">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="13.05" transform="rotate(-0 40.076875 13.05)">120</text>
+     </g>
+    </g>
+    <g id="p31-text_18">
+     <text style="font-size: 12px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="14.423281" y="129.749375" transform="rotate(-90 14.423281 129.749375)">Open-loop gain (dB)</text>
+    </g>
+   </g>
+   <g id="p31-line2d_89">
+    <path d="M 47.076875 33.348324 
+L 55.526436 33.698465 
+L 61.441129 34.153719 
+L 66.510866 34.76589 
+L 70.735647 35.491301 
+L 74.960428 36.461312 
+L 78.340252 37.439159 
+L 81.720077 38.609371 
+L 85.099901 39.97404 
+L 89.324682 41.940768 
+L 93.549463 44.166124 
+L 98.6192 47.115636 
+L 104.533893 50.841737 
+L 112.138498 55.922428 
+L 123.122928 63.5614 
+L 143.401875 77.986217 
+L 233.812182 142.770552 
+L 384.214375 250.57375 
+L 384.214375 250.57375 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #1565c0; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p31-line2d_90">
+    <path d="M 47.076875 171.139318 
+L 273.391018 171.139318 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #e07a00; stroke-width: 1.4"/>
+   </g>
+   <g id="p31-line2d_91">
+    <path d="M 273.391018 250.57375 
+L 273.391018 171.139318 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #e07a00; stroke-width: 1.4"/>
+   </g>
+   <g id="p31-line2d_92">
+    <path d="M 273.391018 171.139318 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #e07a00; stroke-width: 1.8; stroke-linecap: square"/>
+    <defs>
+     <path id="p31-m0992497822" d="M -3 3 
+L 3 3 
+L 3 -3 
+L -3 -3 
+z
+" style="stroke: #e07a00; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p31-pe6f7d42617)">
+     <use xlink:href="#p31-m0992497822" x="273.391018" y="171.139318" style="fill: #e07a00; stroke: #e07a00; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="p31-line2d_93">
+    <path d="M 80.741018 38.250284 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #2e7d32; stroke-width: 1.8; stroke-linecap: square"/>
+    <defs>
+     <path id="p31-m03e714754d" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #2e7d32"/>
+    </defs>
+    <g clip-path="url(#p31-pe6f7d42617)">
+     <use xlink:href="#p31-m03e714754d" x="80.741018" y="38.250284" style="fill: #2e7d32; stroke: #2e7d32"/>
+    </g>
+   </g>
+   <g id="p31-line2d_94">
+    <path d="M 336.051875 216.0525 
+" clip-path="url(#p31-pe6f7d42617)" style="fill: none; stroke: #6b7280; stroke-width: 1.8; stroke-linecap: square"/>
+    <defs>
+     <path id="p31-m4a8143eb97" d="M 0 -3.5 
+L -3.5 3.5 
+L 3.5 3.5 
+z
+" style="stroke: #6b7280; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p31-pe6f7d42617)">
+     <use xlink:href="#p31-m4a8143eb97" x="336.051875" y="216.0525" style="fill: #6b7280; stroke: #6b7280; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="p31-patch_3">
+    <path d="M 47.076875 250.57375 
+L 47.076875 8.925 
+" style="fill: none; stroke: #1f2937; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p31-patch_4">
+    <path d="M 47.076875 250.57375 
+L 384.214375 250.57375 
+" style="fill: none; stroke: #1f2937; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p31-text_19">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #e07a00" x="54.114767" y="165.961131" transform="rotate(-0 54.114767 165.961131)">closed-loop gain 20 (26 dB)</text>
+   </g>
+   <g id="p31-text_20">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #e07a00" x="278.058446" y="240.217375" transform="rotate(-0 278.058446 240.217375)">f<tspan dy="4" style="font-size:11px">F</tspan><tspan dy="-4"></tspan> = 50 kHz</text>
+   </g>
+   <g id="p31-text_21">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #2e7d32" x="90.571946" y="29.63775" transform="rotate(-0 90.571946 29.63775)">f<tspan dy="4" style="font-size:11px">o</tspan><tspan dy="-4"></tspan> = 5 Hz (−3 dB)</text>
+   </g>
+   <g id="p31-patch_5">
+    <path d="M 325.677957 150.279153 
+Q 330.700607 180.452682 335.539677 209.523351 
+" style="fill: none; stroke: #6b7280; stroke-linecap: round"/>
+    <path d="M 336.987339 204.821833 
+L 335.539677 209.523351 
+L 332.64706 205.544311 
+" style="fill: none; stroke: #6b7280; stroke-linecap: round"/>
+   </g>
+   <g id="p31-text_22">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #6b7280" x="291.702942" y="143.557875" transform="rotate(-0 291.702942 143.557875)">UGB = 1 MHz</text>
+   </g>
+   <g id="p31-text_23">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; fill: #1f2937" transform="translate(167.878985 72.197151) rotate(-327)">−20 dB/decade</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p31-pe6f7d42617">
+   <rect x="47.076875" y="8.925" width="337.1375" height="241.64875"/>
+  </clipPath>
+ </defs>
+</svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Open-loop gain against frequency for A = 2 × 10<sup>5</sup> and f<sub>o</sub> = 5 Hz, with a closed-loop gain of 20 marked. Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Fig. 5-3(a).</p>
+</div>
+
+<div class="box box-eg">
+  <p><strong>Example — reading the plot.</strong> Textbook values for the 741C: A = 2 × 10<sup>5</sup>, f<sub>o</sub> = 5 Hz.</p>
+<pre>At 0 Hz:     20 log(2 × 10<sup>5</sup>) = 106.0 dB
+At 5 Hz:     106.0 − 3.0  = 103.0 dB     phase −45°
+At 20 Hz:    106.0 − 12.3 =  93.7 dB     phase −76.0°
+At 2 kHz:    106.0 − 52.0 =  54.0 dB     phase −89.9°
+At 200 kHz:  106.0 − 92.0 =  14.0 dB
+At 1 MHz:    0 dB  →  UGB = 1 MHz</pre>
+  <p>The open-loop bandwidth is only 5 Hz — another reason the op-amp is never used open-loop as a linear amplifier.</p>
+</div>
+
+<h2>Gain–Bandwidth Product</h2>
+<p>Above f<sub>o</sub>, each tenfold increase in frequency divides the gain by ten. So for every point on the sloping part of the curve, <strong>gain × frequency is constant</strong>, and that constant equals the unity gain-bandwidth:</p>
+<div class="box box-eg">
+<pre>UGB = A × f<sub>o</sub>         e.g.  2 × 10<sup>5</sup> × 5 Hz = 1 MHz</pre>
+</div>
+<p>This product is called the <strong>gain–bandwidth product (GBW)</strong>. It equals the UGB only for op-amps, like the 741, that have a single break frequency below the unity-gain point; data sheets usually quote the UGB rather than f<sub>o</sub>, and f<sub>o</sub> can then be found as UGB/A.</p>
+
+<h2>Closed-Loop Bandwidth</h2>
+<p>Negative feedback lowers the gain from A to a closed-loop gain A<sub>F</sub>. Because gain × bandwidth is constant, the bandwidth rises in the same proportion. For a single-break-frequency op-amp,</p>
+<div class="box box-eg">
+<pre>UGB = A × f<sub>o</sub> = A<sub>F</sub> × f<sub>F</sub>       so      f<sub>F</sub> = UGB / A<sub>F</sub></pre>
+</div>
+<p>where f<sub>F</sub> is the bandwidth with feedback. Graphically, draw a horizontal line at the closed-loop gain; where it meets the open-loop curve, read off the bandwidth (the dashed line in the figure above). This exact form applies to the non-inverting amplifier; the inverting amplifier topic gives the small correction for that circuit.</p>
+<div class="box box-eg">
+  <p><strong>Example.</strong> A 741 (UGB = 1 MHz) is wired as a non-inverting amplifier with A<sub>F</sub> = 20.</p>
+<pre>f<sub>F</sub> = 1 MHz / 20 = 50 kHz</pre>
+  <p>Raising the gain to 100 would cut the bandwidth to 10 kHz; a voltage follower (A<sub>F</sub> = 1) gets the full 1 MHz.</p>
+</div>
+
+<h2>Slew Rate</h2>
+<p>The <strong>slew rate (SR)</strong> is the maximum rate of change of the output voltage with time, usually given in V/µs. A slew rate of 1 V/µs means the output can rise or fall no faster than 1 V every microsecond. Ideally SR would be infinite; practical op-amps range from about 0.1 V/µs to well over 1000 V/µs. A textbook value for the 741C is 0.5 V/µs. Data sheets usually specify SR at unity gain, measured with a step input.</p>
+<p>Slew rate is a <strong>large-signal</strong> effect. When a fast, large signal arrives, the internal stages saturate and only a limited current is available to charge the compensating capacitor. Since a capacitor's voltage changes at a rate I/C, the output — which follows that capacitor voltage — cannot change faster than this limit.</p>
+
+<h3>Full-power bandwidth</h3>
+<p>For a sine-wave output v<sub>o</sub> = V<sub>p</sub> sin ωt, the rate of change is largest at the zero crossings, where it equals ωV<sub>p</sub> = 2πfV<sub>p</sub>. The output stays undistorted only if this is no more than the slew rate:</p>
+<div class="box box-eg">
+<pre>SR ≥ 2πfV<sub>p</sub>      →      f<sub>max</sub> = SR / (2πV<sub>p</sub>)</pre>
+</div>
+<p>(with SR in V/s; divide 2πfV<sub>p</sub> by 10<sup>6</sup> to compare with a value in V/µs). For a given output amplitude this gives the highest undistorted frequency, f<sub>max</sub>, often called the <strong>full-power bandwidth</strong>; for a given frequency it gives the largest undistorted peak output.</p>
+<div class="box box-eg">
+  <p><strong>Example.</strong> SR = 0.5 V/µs = 0.5 × 10<sup>6</sup> V/s.</p>
+<pre>(a) Output 10 V peak:
+    f<sub>max</sub> = 0.5 × 10<sup>6</sup> / (2π × 10) = 7.96 kHz
+
+(b) Signal at 25 kHz:
+    V<sub>p</sub>(max) = 0.5 × 10<sup>6</sup> / (2π × 25 × 10<sup>3</sup>) = 3.18 V peak</pre>
+</div>
+<p>If the limit is exceeded, the sine wave comes out as a triangle wave whose sides have slope equal to the slew rate. In the figure below, a 10 V peak, 20 kHz output would need 2π(20 × 10<sup>3</sup>)(10) = 1.26 V/µs, but only 0.5 V/µs is available: in each 25 µs half-cycle the output can swing only 12.5 V, so it becomes a ±6.25 V triangle.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 270" role="img" aria-label="Slew-rate limiting: a 20 kHz sine wave of 10 V peak is wanted at the output, shown dashed. An op-amp with a slew rate of 0.5 volt per microsecond cannot change its output that fast, so the actual output, shown solid, becomes a triangular wave whose sides rise and fall at 0.5 volt per microsecond and whose peaks are only about 6 V." style="width:100%;height:auto;max-width:400px;display:block;margin:0 auto;min-width:400px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Slew-rate limiting: a 20 kHz sine wave of 10 V peak is wanted at the output, shown dashed. An op-amp with a slew rate of 0.5 volt per microsecond cannot change its output that fast, so the actual output, shown solid, becomes a triangular wave whose sides rise and fall at 0.5 volt per microsecond and whose peaks are only about 6 V.</title>
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="p32-figure_1">
+  <g id="p32-patch_1">
+   <path d="M 0 270 
+L 400 270 
+L 400 0 
+L 0 0 
+L 0 270 
+z
+" style="fill: none"/>
+  </g>
+  <g id="p32-axes_1">
+   <g id="p32-patch_2">
+    <path d="M 47.076875 230.575625 
+L 385.927187 230.575625 
+L 385.927187 4.8 
+L 47.076875 4.8 
+L 47.076875 230.575625 
+z
+" style="fill: none"/>
+   </g>
+   <g id="p32-matplotlib.axis_1">
+    <g id="p32-xtick_1">
+     <g id="p32-line2d_1">
+      <path d="M 47.076875 230.575625 
+L 47.076875 4.8 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_2">
+      <defs>
+       <path id="p32-m6637224606" d="M 0 0 
+L 0 3.5 
+" style="stroke: #1f2937; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p32-m6637224606" x="47.076875" y="230.575625" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_1">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="47.076875" y="245.825625" transform="rotate(-0 47.076875 245.825625)">0</text>
+     </g>
+    </g>
+    <g id="p32-xtick_2">
+     <g id="p32-line2d_3">
+      <path d="M 114.846937 230.575625 
+L 114.846937 4.8 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_4">
+      <g>
+       <use xlink:href="#p32-m6637224606" x="114.846937" y="230.575625" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_2">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="114.846937" y="245.825625" transform="rotate(-0 114.846937 245.825625)">20</text>
+     </g>
+    </g>
+    <g id="p32-xtick_3">
+     <g id="p32-line2d_5">
+      <path d="M 182.617 230.575625 
+L 182.617 4.8 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_6">
+      <g>
+       <use xlink:href="#p32-m6637224606" x="182.617" y="230.575625" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_3">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="182.617" y="245.825625" transform="rotate(-0 182.617 245.825625)">40</text>
+     </g>
+    </g>
+    <g id="p32-xtick_4">
+     <g id="p32-line2d_7">
+      <path d="M 250.387062 230.575625 
+L 250.387062 4.8 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_8">
+      <g>
+       <use xlink:href="#p32-m6637224606" x="250.387062" y="230.575625" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_4">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="250.387062" y="245.825625" transform="rotate(-0 250.387062 245.825625)">60</text>
+     </g>
+    </g>
+    <g id="p32-xtick_5">
+     <g id="p32-line2d_9">
+      <path d="M 318.157125 230.575625 
+L 318.157125 4.8 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_10">
+      <g>
+       <use xlink:href="#p32-m6637224606" x="318.157125" y="230.575625" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_5">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="318.157125" y="245.825625" transform="rotate(-0 318.157125 245.825625)">80</text>
+     </g>
+    </g>
+    <g id="p32-xtick_6">
+     <g id="p32-line2d_11">
+      <path d="M 385.927187 230.575625 
+L 385.927187 4.8 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_12">
+      <g>
+       <use xlink:href="#p32-m6637224606" x="385.927187" y="230.575625" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_6">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="385.927187" y="245.825625" transform="rotate(-0 385.927187 245.825625)">100</text>
+     </g>
+    </g>
+    <g id="p32-text_7">
+     <text style="font-size: 12px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="216.502031" y="262.201875" transform="rotate(-0 216.502031 262.201875)">Time (µs)</text>
+    </g>
+   </g>
+   <g id="p32-matplotlib.axis_2">
+    <g id="p32-ytick_1">
+     <g id="p32-line2d_13">
+      <path d="M 47.076875 201.443286 
+L 385.927187 201.443286 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_14">
+      <defs>
+       <path id="p32-m1779f57092" d="M 0 0 
+L -3.5 0 
+" style="stroke: #1f2937; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#p32-m1779f57092" x="47.076875" y="201.443286" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_8">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="205.568286" transform="rotate(-0 40.076875 205.568286)">−10</text>
+     </g>
+    </g>
+    <g id="p32-ytick_2">
+     <g id="p32-line2d_15">
+      <path d="M 47.076875 165.027863 
+L 385.927187 165.027863 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_16">
+      <g>
+       <use xlink:href="#p32-m1779f57092" x="47.076875" y="165.027863" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_9">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="169.152863" transform="rotate(-0 40.076875 169.152863)">−5</text>
+     </g>
+    </g>
+    <g id="p32-ytick_3">
+     <g id="p32-line2d_17">
+      <path d="M 47.076875 128.61244 
+L 385.927187 128.61244 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_18">
+      <g>
+       <use xlink:href="#p32-m1779f57092" x="47.076875" y="128.61244" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_10">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="132.73744" transform="rotate(-0 40.076875 132.73744)">0</text>
+     </g>
+    </g>
+    <g id="p32-ytick_4">
+     <g id="p32-line2d_19">
+      <path d="M 47.076875 92.197016 
+L 385.927187 92.197016 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_20">
+      <g>
+       <use xlink:href="#p32-m1779f57092" x="47.076875" y="92.197016" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_11">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="96.322016" transform="rotate(-0 40.076875 96.322016)">5</text>
+     </g>
+    </g>
+    <g id="p32-ytick_5">
+     <g id="p32-line2d_21">
+      <path d="M 47.076875 55.781593 
+L 385.927187 55.781593 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="p32-line2d_22">
+      <g>
+       <use xlink:href="#p32-m1779f57092" x="47.076875" y="55.781593" style="fill: #1f2937; stroke: #1f2937; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="p32-text_12">
+      <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: end; fill: #1f2937" x="40.076875" y="59.906593" transform="rotate(-0 40.076875 59.906593)">10</text>
+     </g>
+    </g>
+    <g id="p32-text_13">
+     <text style="font-size: 12px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2937" x="14.423281" y="117.687813" transform="rotate(-90 14.423281 117.687813)">Output voltage (V)</text>
+    </g>
+   </g>
+   <g id="p32-line2d_23">
+    <path d="M 47.076875 128.61244 
+L 55.107627 107.240976 
+L 59.343256 96.612398 
+L 62.833415 88.435604 
+L 65.90001 81.801569 
+L 68.66164 76.342549 
+L 71.186075 71.8303 
+L 73.524142 68.093966 
+L 75.692784 65.034305 
+L 77.725886 62.538817 
+L 79.64039 60.531906 
+L 81.453239 58.947623 
+L 83.164433 57.740851 
+L 84.790915 56.85824 
+L 86.366569 56.252065 
+L 87.891395 55.90061 
+L 89.382337 55.781722 
+L 90.873278 55.885436 
+L 92.364219 56.211436 
+L 93.889046 56.773722 
+L 95.4647 57.595995 
+L 97.091181 58.699026 
+L 98.802375 60.133921 
+L 100.598282 61.936226 
+L 102.495844 64.161592 
+L 104.512003 66.875338 
+L 106.663702 70.151659 
+L 108.984827 74.102437 
+L 111.492319 78.82305 
+L 114.220064 84.445441 
+L 117.235832 91.184621 
+L 120.65822 99.394122 
+L 124.741367 109.791899 
+L 130.467937 125.044512 
+L 140.057401 150.595519 
+L 144.242202 161.063893 
+L 147.698475 169.132145 
+L 150.748128 175.703174 
+L 153.492816 181.104888 
+L 156.01725 185.594625 
+L 158.338375 189.283239 
+L 160.507017 192.324055 
+L 162.540119 194.80109 
+L 164.454623 196.790025 
+L 166.25053 198.343641 
+L 167.961724 199.536392 
+L 169.588205 200.405482 
+L 171.163859 200.998422 
+L 172.688686 201.336986 
+L 174.179627 201.443229 
+L 175.670569 201.32687 
+L 177.178452 200.983143 
+L 178.703279 200.405482 
+L 180.278933 199.567475 
+L 181.922357 198.435422 
+L 183.633551 196.981221 
+L 185.4464 195.140523 
+L 187.360904 192.870457 
+L 189.394006 190.105557 
+L 191.562648 186.771619 
+L 193.883773 182.78731 
+L 196.408208 177.999646 
+L 199.152895 172.30495 
+L 202.202548 165.449764 
+L 205.675764 157.074399 
+L 209.843623 146.414297 
+L 215.875158 130.305443 
+L 224.583611 107.109775 
+L 228.802298 96.530209 
+L 232.292456 88.359299 
+L 235.359051 81.731492 
+L 238.120681 76.278858 
+L 240.645116 71.773032 
+L 242.983183 68.043095 
+L 245.151825 64.989711 
+L 247.184927 62.50037 
+L 249.099431 60.499447 
+L 250.895338 58.934291 
+L 252.606532 57.730322 
+L 254.233014 56.850414 
+L 255.808668 56.246886 
+L 257.333494 55.898009 
+L 258.824435 55.78165 
+L 260.315377 55.887893 
+L 261.823261 56.221421 
+L 263.348087 56.788833 
+L 264.923741 57.616353 
+L 266.550222 58.724726 
+L 268.261416 60.165139 
+L 270.057323 61.9731 
+L 271.954885 64.204265 
+L 273.971044 66.92394 
+L 276.122744 70.206288 
+L 278.443868 74.163177 
+L 280.951361 78.889885 
+L 283.679106 84.518248 
+L 286.711816 91.302456 
+L 290.151147 99.561882 
+L 294.251235 110.013025 
+L 300.045576 125.455922 
+L 309.431729 150.4646 
+L 313.616531 160.940933 
+L 317.089747 169.056064 
+L 320.139399 175.633319 
+L 322.884087 181.041403 
+L 325.408522 185.537581 
+L 327.746589 189.257911 
+L 329.915231 192.301871 
+L 331.948333 194.781984 
+L 333.862837 196.773917 
+L 335.658744 198.330419 
+L 337.369938 199.525976 
+L 338.996419 200.39777 
+L 340.572073 200.993357 
+L 342.0969 201.3345 
+L 343.587841 201.443272 
+L 345.078782 201.329442 
+L 346.586666 200.988264 
+L 348.111493 200.413165 
+L 349.687147 199.57778 
+L 351.330571 198.448423 
+L 353.041765 196.996979 
+L 354.837671 195.177713 
+L 356.752176 192.913486 
+L 358.785277 190.154549 
+L 360.953919 186.826663 
+L 363.275044 182.848436 
+L 365.782536 178.100456 
+L 368.527224 172.414707 
+L 371.576877 165.568126 
+L 375.03315 157.242796 
+L 379.184066 146.636074 
+L 385.147832 130.717151 
+L 385.927187 128.61244 
+L 385.927187 128.61244 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 1.6"/>
+   </g>
+   <g id="p32-line2d_24">
+    <path d="M 47.076875 154.558587 
+L 113.576249 83.093319 
+L 113.644019 83.165833 
+L 198.288827 174.13156 
+L 198.356597 174.059046 
+L 283.001405 83.093319 
+L 283.069175 83.165833 
+L 367.713983 174.13156 
+L 367.781753 174.059046 
+L 385.927187 154.558587 
+L 385.927187 154.558587 
+" clip-path="url(#p32-p91c0eb25cf)" style="fill: none; stroke: #e07a00; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="p32-patch_3">
+    <path d="M 47.076875 230.575625 
+L 47.076875 4.8 
+" style="fill: none; stroke: #1f2937; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p32-patch_4">
+    <path d="M 47.076875 230.575625 
+L 385.927187 230.575625 
+" style="fill: none; stroke: #1f2937; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="p32-text_14">
+    <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #e07a00" x="240.221553" y="221.107615" transform="rotate(-0 240.221553 221.107615)">slope = SR = 0.5 V/µs</text>
+   </g>
+   <g id="p32-legend_1">
+    <g id="p32-line2d_25">
+     <path d="M 56.976875 19.674063 
+L 67.976875 19.674063 
+L 78.976875 19.674063 
+" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #6b7280; stroke-width: 1.6"/>
+    </g>
+    <g id="p32-text_15">
+     <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f2937" x="87.776875" y="23.524063" transform="rotate(-0 87.776875 23.524063)">Ideal output (10 V peak)</text>
+    </g>
+    <g id="p32-line2d_26">
+     <path d="M 56.976875 36.748125 
+L 67.976875 36.748125 
+L 78.976875 36.748125 
+" style="fill: none; stroke: #e07a00; stroke-width: 2.2; stroke-linecap: square"/>
+    </g>
+    <g id="p32-text_16">
+     <text style="font-size: 11px; font-family: Segoe UI, Roboto, Helvetica, Arial, sans-serif; text-anchor: start; fill: #1f2937" x="87.776875" y="40.598125" transform="rotate(-0 87.776875 40.598125)">Actual output (slew-limited)</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p32-p91c0eb25cf">
+   <rect x="47.076875" y="4.8" width="338.850312" height="225.775625"/>
+  </clipPath>
+ </defs>
+</svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">A sine wave distorted into a triangle wave by slew-rate limiting (SR = 0.5 V/µs, 20 kHz).</p>
+</div>
+
+<h2>Bandwidth versus Slew Rate</h2>
+<p>Bandwidth and slew rate limit a circuit in different ways, and both must be checked:</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th></th><th>Bandwidth (f<sub>F</sub> = UGB/A<sub>F</sub>)</th><th>Slew rate</th></tr></thead>
+  <tbody>
+    <tr><td>Kind of limit</td><td>Small-signal</td><td>Large-signal</td></tr>
+    <tr><td>Depends on</td><td>Frequency and closed-loop gain (and compensation)</td><td>Frequency <em>and</em> output amplitude</td></tr>
+    <tr><td>When exceeded</td><td>Gain falls (output smaller, still a sine wave)</td><td>Output distorted (sine becomes triangle)</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="box box-eg">
+  <p><strong>Example.</strong> A 741 non-inverting amplifier with A<sub>F</sub> = 10 has a small-signal bandwidth of 1 MHz/10 = 100 kHz. But if its output must reach 10 V peak, slew rate limits it to 7.96 kHz. For a 10 V peak output, the usable range is set by slew rate, not bandwidth; for a 50 mV output, bandwidth is the limit.</p>
+</div>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>A<sub>OL</sub>(f) = A/(1 + jf/f<sub>o</sub>): flat to f<sub>o</sub>, then −20 dB/decade; phase from 0° to −90°.</li>
+    <li>Internally compensated op-amps (741: 30 pF) roll off at 20 dB/decade for any resistive feedback.</li>
+    <li>Single break frequency: UGB = A·f<sub>o</sub> = A<sub>F</sub>·f<sub>F</sub>, so f<sub>F</sub> = UGB/A<sub>F</sub>.</li>
+    <li>Slew rate limits large signals: f<sub>max</sub> = SR/(2πV<sub>p</sub>).</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="op-amp-dc-characteristics.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Practical Op-Amp: Offset, Bias and Drift</div>
+    </a>
+    <a href="ic-741.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">The 741 Op-Amp: Internal Stages and Features</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ldica';
+  const TOPIC_ID  = 'op-amp-ac-characteristics';
+  const QUIZ = [
+    { q:"An op-amp with a unity gain-bandwidth of 1 MHz is used as a non-inverting amplifier with a gain of 40. What is its bandwidth?", options:["40 MHz", "25 kHz", "1 MHz", "40 kHz"], answer:1, explanation:"f<sub>F</sub> = UGB/A<sub>F</sub> = 1 MHz / 40 = 25 kHz." },
+    { q:"For an op-amp with a single break frequency f<sub>o</sub>, how much has the open-loop gain fallen at 10f<sub>o</sub> compared with dc?", options:["About 3 dB", "About 6 dB", "About 20 dB", "About 40 dB"], answer:2, explanation:"Above f<sub>o</sub> the gain falls at 20 dB/decade, so one decade above f<sub>o</sub> it is about 20 dB down (20.04 dB exactly)." },
+    { q:"An op-amp has a slew rate of 0.5 V/µs. What is the highest frequency at which it can give an undistorted 5 V peak sine wave?", options:["15.9 kHz", "100 kHz", "7.96 kHz", "1 MHz"], answer:0, explanation:"f<sub>max</sub> = SR/(2πV<sub>p</sub>) = 0.5 × 10<sup>6</sup> / (2π × 5) ≈ 15.9 kHz." },
+    { q:"What happens to a large sine-wave output when the slew rate is exceeded?", options:["It becomes larger than the input", "It is distorted towards a triangular wave", "Its frequency doubles", "It stays a perfect sine wave but is delayed"], answer:1, explanation:"The output cannot change faster than the slew rate, so its sides become straight lines of slope SR and the wave turns triangular." },
+    { q:"Which of these is a large-signal limitation of an op-amp?", options:["Open-loop bandwidth", "Unity gain-bandwidth", "Break frequency", "Slew rate"], answer:3, explanation:"Slew rate depends on output amplitude as well as frequency; bandwidth limits are small-signal effects." },
+  ];
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

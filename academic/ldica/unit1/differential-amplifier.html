@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>The Differential Amplifier | CHANDRAS EDU</title>
+  <meta name="description" content="Differential amplifiers with one and two op-amps: gain by superposition, the resistor-matching condition, common-mode gain and CMRR with resistor mismatch.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ldica/unit1/differential-amplifier">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="The Differential Amplifier | CHANDRAS EDU">
+  <meta property="og:description" content="Differential amplifiers with one and two op-amps: gain by superposition, the resistor-matching condition, common-mode gain and CMRR with resistor mismatch.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ldica/unit1/differential-amplifier">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linear and Digital IC Applications — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Differential Amplifier | CHANDRAS EDU">
+  <meta name="twitter:description" content="Differential amplifiers with one and two op-amps: gain by superposition, the resistor-matching condition, common-mode gain and CMRR with resistor mismatch.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"LDICA","item":"https://chandrashaker.com/courses/academic/ldica/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ldica/unit1/"},{"@type":"ListItem","position":4,"name":"The Differential Amplifier"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The Differential Amplifier","description":"Differential amplifiers with one and two op-amps: gain by superposition, the resistor-matching condition, common-mode gain and CMRR with resistor mismatch.","url":"https://chandrashaker.com/courses/academic/ldica/unit1/differential-amplifier","image":"https://chandrashaker.com/courses/images/og/ldica-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Linear and Digital IC Applications"},"isPartOf":{"@type":"Course","name":"Linear and Digital IC Applications","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Linear and Digital IC Applications</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Basic Op-Amp Configurations</span><span class="sep">/</span>
+    <span class="cur">The Differential Amplifier</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">LDICA › Unit 1: Operational Amplifiers › Topic 7</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">The Differential Amplifier</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 14 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>The third basic configuration amplifies the <strong>difference</strong> between two input voltages while ignoring what they have in common. Such <strong>differential amplifiers</strong> are used in instrumentation and industrial circuits — for example, to amplify the small output of a Wheatstone bridge — because they reject noise picked up equally on both inputs far better than single-input amplifiers. This topic covers the one-op-amp and two-op-amp versions.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>A differential amplifier is an inverting amplifier and a non-inverting amplifier sharing one op-amp. With matched resistors, the two paths give equal and opposite outputs for any voltage common to both inputs, so only the difference is amplified. If the resistors are slightly mismatched, a little of the common voltage leaks through.</p>
+</div>
+
+<h2>Differential Amplifier with One Op-Amp</h2>
+<p>Input v<sub>x</sub> drives the inverting input through R<sub>1</sub>, with feedback resistor R<sub>F</sub>. Input v<sub>y</sub> drives the noninverting input through a divider made of R<sub>2</sub> and R<sub>3</sub>. The resistors are chosen so that <strong>R<sub>1</sub> = R<sub>2</sub> and R<sub>F</sub> = R<sub>3</sub></strong>.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 239" role="img" aria-label="Differential amplifier with one op-amp: input vx drives the inverting input through R1, and RF runs from the output vo back to the inverting input; input vy drives the noninverting input through R2, and R3 runs from the noninverting input, at voltage v1, to ground. For correct operation R1 equals R2 and RF equals R3." style="width:100%;height:auto;max-width:360px;display:block;margin:0 auto;min-width:360px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Differential amplifier with one op-amp: input vx drives the inverting input through R1, and RF runs from the output vo back to the inverting input; input vy drives the noninverting input through R2, and R3 runs from the noninverting input, at voltage v1, to ground. For correct operation R1 equals R2 and RF equals R3.</title><g transform="translate(150.73 123.9)"><path d="M 22.5,-0.0 L 22.5,-45 L 100.442,-0 L 22.5,45 L 22.5,-0 M 100.442,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,-22.5 L 35.843,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,22.5 L 35.843,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 32.242785792574935,26.099999999999998 L 32.243,18.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L 22.5,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L 22.5,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 100.44228634059947,-0.0 L 122.942,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -122.39999999999999,-22.5 L -79.2,-22.5 L -76.2,-31.5 L -70.2,-13.5 L -64.2,-31.5 L -58.2,-13.5 L -52.2,-31.5 L -46.2,-13.5 L -43.2,-22.5 L 0,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L 0,-56.7 L 0,-90.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-90.89999999999999 L 54.271,-90.9 L 57.271,-99.9 L 63.271,-81.9 L 69.271,-99.9 L 75.271,-81.9 L 81.271,-99.9 L 87.271,-81.9 L 90.271,-90.9 L 144.542,-90.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.54228634059945,-90.89999999999999 L 144.542,-45.45 L 144.542,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.94228634059947,-0.0 L 148.142,-0 L 173.342,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -122.39999999999999,22.5 L -95.4,22.5 L -92.4,13.5 L -86.4,31.5 L -80.4,13.5 L -74.4,31.5 L -68.4,13.5 L -62.4,31.5 L -59.4,22.5 L -32.4,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -32.4,22.5 L -16.2,22.5 L 0,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -32.4,22.5 L -32.4,36.9 L -23.4,39.9 L -41.4,45.9 L -23.4,51.9 L -41.4,57.9 L -23.4,63.9 L -41.4,69.9 L -32.4,72.9 L -32.4,87.3" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -32.4,87.3 L -32.4,101.7 L -41.4,101.7 L -23.4,101.7 M -38.7,106.02 L -26.1,106.02 M -34.2,110.34 L -30.6,110.34" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-61.19999999999999" y="-50.9" dominant-baseline="ideographic" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-61.19999999999999" dy="14">R<tspan dy="4" font-size="11">1</tspan></tspan></text><text x="-135.0" y="-40.099999999999994" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-135.0" dy="14">v<tspan dy="4" font-size="11">x</tspan></tspan></text><text x="72.27114317029972" y="-119.3" dominant-baseline="ideographic" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="72.27114317029972" dy="14">R<tspan dy="4" font-size="11">F</tspan></tspan></text><text x="193.14228634059947" y="-17.6" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="193.14228634059947" dy="14">v<tspan dy="4" font-size="11">o</tspan></tspan></text><text x="-77.39999999999999" y="22.9" dominant-baseline="hanging" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-77.39999999999999" dy="14">R<tspan dy="4" font-size="11">2</tspan></tspan></text><text x="-135.0" y="4.900000000000002" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-135.0" dy="14">v<tspan dy="4" font-size="11">y</tspan></tspan></text><text x="-19.08000000000001" y="40.9" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="start"><tspan x="-19.08000000000001" dy="14">R<tspan dy="4" font-size="11">3</tspan></tspan></text><text x="-12.600000000000001" y="-1.299999999999999" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-12.600000000000001" dy="13">v<tspan dy="4" font-size="11">1</tspan></tspan></text><circle cx="-122.4" cy="-22.5" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="0" cy="-22.5" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="144.542" cy="-0" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="173.342" cy="-0" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="-122.4" cy="22.5" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="-32.4" cy="22.5" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /></g></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Differential amplifier with one op-amp (R<sub>1</sub> = R<sub>2</sub>, R<sub>F</sub> = R<sub>3</sub>). Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Fig. 3-14.</p>
+</div>
+
+<h3>Voltage gain by superposition</h3>
+<p>The circuit has two inputs, so find the output due to each with the other set to zero, and add.</p>
+<ul>
+  <li><strong>v<sub>y</sub> = 0:</strong> the noninverting input is grounded through R<sub>2</sub> and R<sub>3</sub>, so the circuit is an inverting amplifier:
+  <div class="box box-eg"><pre>v<sub>ox</sub> = −(R<sub>F</sub>/R<sub>1</sub>) v<sub>x</sub></pre></div></li>
+  <li><strong>v<sub>x</sub> = 0:</strong> the circuit is a non-inverting amplifier whose input is the divided voltage v<sub>1</sub> = R<sub>3</sub>v<sub>y</sub>/(R<sub>2</sub> + R<sub>3</sub>):
+  <div class="box box-eg"><pre>v<sub>oy</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>) v<sub>1</sub> = [R<sub>3</sub>/(R<sub>2</sub> + R<sub>3</sub>)] [(R<sub>1</sub> + R<sub>F</sub>)/R<sub>1</sub>] v<sub>y</sub></pre></div>
+  With R<sub>1</sub> = R<sub>2</sub> and R<sub>F</sub> = R<sub>3</sub>, the two bracketed factors reduce to R<sub>F</sub>/R<sub>1</sub>, so v<sub>oy</sub> = (R<sub>F</sub>/R<sub>1</sub>) v<sub>y</sub>.</li>
+</ul>
+<p>Adding the two parts:</p>
+<div class="box box-eg">
+<pre>v<sub>o</sub> = v<sub>ox</sub> + v<sub>oy</sub> = −(R<sub>F</sub>/R<sub>1</sub>)(v<sub>x</sub> − v<sub>y</sub>) = −(R<sub>F</sub>/R<sub>1</sub>) v<sub>xy</sub>
+
+A<sub>D</sub> = v<sub>o</sub>/v<sub>xy</sub> = −R<sub>F</sub>/R<sub>1</sub></pre>
+</div>
+<p>where v<sub>xy</sub> = v<sub>x</sub> − v<sub>y</sub> is the difference input. The gain of the one-op-amp differential amplifier is the same as that of the inverting amplifier.</p>
+
+<h3>Input resistance</h3>
+<p>The input resistance is measured at one input with the other grounded. From v<sub>x</sub>, the circuit is an inverting amplifier, so R<sub>iFx</sub> = R<sub>1</sub>. From v<sub>y</sub>, the source sees the divider, R<sub>iFy</sub> = R<sub>2</sub> + R<sub>3</sub>. The two are <em>not</em> equal, so both must be made much larger than the source resistances to avoid loading the sources unequally.</p>
+
+<div class="box box-eg">
+  <p><strong>Example.</strong> R<sub>1</sub> = R<sub>2</sub> = 2.2 kΩ and R<sub>F</sub> = R<sub>3</sub> = 22 kΩ. The inputs are v<sub>x</sub> = 1.250 V and v<sub>y</sub> = 1.300 V dc.</p>
+<pre>A<sub>D</sub>  = −22/2.2 = −10
+v<sub>xy</sub> = 1.250 − 1.300 = −0.050 V
+v<sub>o</sub>  = (−10)(−0.050) = +0.50 V
+
+R<sub>iFx</sub> = 2.2 kΩ      R<sub>iFy</sub> = 2.2 + 22 = 24.2 kΩ</pre>
+  <p>The 1.25 V shared by both inputs does not appear at the output; only the 50 mV difference is amplified.</p>
+</div>
+
+<h2>The Gain Condition and Resistor Mismatch</h2>
+<p>The cancellation depends on matching. In general, with v<sub>x</sub> and v<sub>y</sub> both applied,</p>
+<div class="box box-eg">
+<pre>v<sub>o</sub> = −(R<sub>F</sub>/R<sub>1</sub>) v<sub>x</sub> + [R<sub>3</sub>/(R<sub>2</sub> + R<sub>3</sub>)] (1 + R<sub>F</sub>/R<sub>1</sub>) v<sub>y</sub></pre>
+</div>
+<p>A common-mode voltage v<sub>cm</sub> (the same on both inputs) gives zero output only if the two coefficients are equal in size, which happens when</p>
+<div class="box box-eg">
+<pre>R<sub>F</sub>/R<sub>1</sub> = R<sub>3</sub>/R<sub>2</sub></pre>
+</div>
+<p>(R<sub>1</sub> = R<sub>2</sub>, R<sub>F</sub> = R<sub>3</sub> is the usual way to meet it). Real resistors have tolerances, so the ratios are never exactly equal. Then part of v<sub>cm</sub> reaches the output: the circuit has a <strong>common-mode gain</strong> A<sub>cm</sub>, and its <strong>CMRR = |A<sub>D</sub>/A<sub>cm</sub>|</strong> is limited by the resistors, even with an ideal op-amp. To find both gains, write the inputs as v<sub>x</sub> = v<sub>cm</sub> + v<sub>d</sub>/2 and v<sub>y</sub> = v<sub>cm</sub> − v<sub>d</sub>/2 and collect terms.</p>
+
+<div class="box box-eg">
+  <p><strong>Example — a 1 % mismatch.</strong> The amplifier above, but R<sub>3</sub> is 1 % high: R<sub>3</sub> = 22.22 kΩ.</p>
+<pre>Coefficient of v<sub>x</sub>:  −22/2.2                              = −10.000
+Coefficient of v<sub>y</sub>:  [22.22/(2.2 + 22.22)] × (1 + 22/2.2)   = +10.009
+
+Differential gain:  |A<sub>D</sub>| = (10.000 + 10.009)/2 = 10.0045
+Common-mode gain:   A<sub>cm</sub>  = −10.000 + 10.009      = 0.00901
+CMRR = 10.0045 / 0.00901 = 1110  →  20 log 1110 = 60.9 dB</pre>
+  <p>A single 1 % resistor error limits the CMRR to about 61 dB — far below the 90 dB of the op-amp itself. Precision (0.1 %) or trimmed resistors, or a variable resistor in one arm, are used when high CMRR is needed.</p>
+</div>
+<p>When a compensating network is used to null the offset, it must keep the ratios matched, or it will spoil the CMRR.</p>
+
+<h2>Differential Amplifier with Two Op-Amps</h2>
+<p>The one-op-amp circuit has a modest, unequal input resistance. Using two op-amps raises both input resistances and the gain. The first op-amp A1 is a non-inverting amplifier on v<sub>y</sub>; its output v<sub>z</sub> feeds the second op-amp A2 through R<sub>1</sub>, while v<sub>x</sub> goes straight to A2's noninverting input. The resistors are chosen with <strong>R<sub>3</sub> = R<sub>1</sub> and R<sub>2</sub> = R<sub>F</sub></strong>.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 222" role="img" aria-label="Differential amplifier with two op-amps: input vy drives the noninverting input of op-amp A1, which is a noninverting amplifier with R3, equal to R1, from its output vz to its inverting input and R2, equal to RF, from that input to ground. The output vz feeds op-amp A2 through R1 to its inverting input, with RF from the output vo back to that input; input vx drives the noninverting input of A2." style="width:100%;height:auto;max-width:380px;display:block;margin:0 auto" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Differential amplifier with two op-amps: input vy drives the noninverting input of op-amp A1, which is a noninverting amplifier with R3, equal to R1, from its output vz to its inverting input and R2, equal to RF, from that input to ground. The output vz feeds op-amp A2 through R1 to its inverting input, with RF from the output vo back to that input; input vx drives the noninverting input of A2.</title><path d="M 250,46 L 250,118 L 314,82 Z" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 62,64 L 62,136 L 126,100 Z" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="30" cy="30" r="3" style="stroke:#1F2937;fill:white;stroke-width:1.6"/><path d="M 33,30 L 236,30 L 236,64 L 250,64" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><text x="12" y="30" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">v<tspan dy="4" font-size="12">x</tspan></text><circle cx="30" cy="82" r="3" style="stroke:#1F2937;fill:white;stroke-width:1.6"/><path d="M 33,82 L 62,82" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><text x="12" y="82" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">v<tspan dy="4" font-size="12">y</tspan></text><path d="M 62,118 L 40,118 L 40,160" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="40" cy="160" r="2.9" style="stroke:#1F2937;fill:#1F2937;stroke-width:1.6"/><path d="M 40,160 L 52,160" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 52,160 L 63.4,160 L 67.8,152 L 76.7,168 L 85.6,152 L 94.4,168 L 103.3,152 L 112.2,168 L 116.6,160 L 128,160" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 128,160 L 148,160 L 148,100" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="148" cy="100" r="2.9" style="stroke:#1F2937;fill:#1F2937;stroke-width:1.6"/><path d="M 40,160 L 40,166.9 L 32,169.6 L 48,175.0 L 32,180.3 L 48,185.7 L 32,191.1 L 48,196.4 L 40,199.10000000000002 L 40,206" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 29,206 L 51,206 M 33,211 L 47,211 M 37,216 L 43,216" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 126,100 L 148,100" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 148,100 L 157.0,100 L 160.5,92 L 167.5,108 L 174.5,92 L 181.5,108 L 188.5,92 L 195.5,108 L 199.0,100 L 208,100" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 208,100 L 222,100 L 250,100" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="222" cy="100" r="2.9" style="stroke:#1F2937;fill:#1F2937;stroke-width:1.6"/><path d="M 222,100 L 222,146 L 238,146" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 238,146 L 248.5,146 L 252.6,138 L 260.8,154 L 268.9,138 L 277.1,154 L 285.2,138 L 293.4,154 L 297.5,146 L 308,146" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M 308,146 L 330,146 L 330,82" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="330" cy="82" r="2.9" style="stroke:#1F2937;fill:#1F2937;stroke-width:1.6"/><path d="M 314,82 L 343,82" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><circle cx="346" cy="82" r="3" style="stroke:#1F2937;fill:white;stroke-width:1.6"/><text x="366" y="82" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">v<tspan dy="4" font-size="12">o</tspan></text><text x="71" y="82" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">+</text><text x="71" y="118" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">−</text><text x="259" y="64" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">+</text><text x="259" y="100" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">−</text><text x="90" y="100" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">A1</text><text x="278" y="82" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">A2</text><text x="148" y="84" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">v<tspan dy="4" font-size="12">z</tspan></text><text x="178" y="84" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">R<tspan dy="4" font-size="12">1</tspan></text><text x="273" y="168" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">R<tspan dy="4" font-size="12">F</tspan></text><text x="90" y="178" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">R<tspan dy="4" font-size="12">3</tspan><tspan dy="-4"> = R</tspan><tspan dy="4" font-size="12">1</tspan></text><text x="62" y="198" dominant-baseline="central" fill="#1F2937" font-size="15" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="start">R<tspan dy="4" font-size="12">2</tspan><tspan dy="-4"> = R</tspan><tspan dy="4" font-size="12">F</tspan></text></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Differential amplifier with two op-amps (R<sub>3</sub> = R<sub>1</sub>, R<sub>2</sub> = R<sub>F</sub>). Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Fig. 3-16.</p>
+</div>
+
+<p>The first stage gives</p>
+<div class="box box-eg">
+<pre>v<sub>z</sub> = (1 + R<sub>3</sub>/R<sub>2</sub>) v<sub>y</sub></pre>
+</div>
+<p>By superposition, the second stage gives v<sub>o</sub> = −(R<sub>F</sub>/R<sub>1</sub>)v<sub>z</sub> + (1 + R<sub>F</sub>/R<sub>1</sub>)v<sub>x</sub>. Substituting v<sub>z</sub> and using R<sub>3</sub> = R<sub>1</sub>, R<sub>2</sub> = R<sub>F</sub> (so that (R<sub>F</sub>/R<sub>1</sub>)(1 + R<sub>1</sub>/R<sub>F</sub>) = 1 + R<sub>F</sub>/R<sub>1</sub>):</p>
+<div class="box box-eg">
+<pre>v<sub>o</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>)(v<sub>x</sub> − v<sub>y</sub>) = (1 + R<sub>F</sub>/R<sub>1</sub>) v<sub>xy</sub>
+
+A<sub>D</sub> = 1 + R<sub>F</sub>/R<sub>1</sub></pre>
+</div>
+<p>The gain is that of a non-inverting amplifier, and positive. Each input drives an op-amp's noninverting input, so each input resistance is R<sub>i</sub>(1 + AB): for v<sub>y</sub>, B = R<sub>2</sub>/(R<sub>2</sub> + R<sub>3</sub>) (stage A1); for v<sub>x</sub>, B = R<sub>1</sub>/(R<sub>1</sub> + R<sub>F</sub>) (stage A2). Both are very high, though still unequal, so loading of the sources is rarely a problem.</p>
+<div class="box box-eg">
+  <p><strong>Example.</strong> R<sub>1</sub> = R<sub>3</sub> = 1 kΩ and R<sub>2</sub> = R<sub>F</sub> = 4.7 kΩ; v<sub>x</sub> = 1.20 V, v<sub>y</sub> = 1.15 V.</p>
+<pre>A<sub>D</sub> = 1 + 4.7/1 = 5.7
+v<sub>o</sub> = 5.7 × (1.20 − 1.15) = 0.285 V
+
+Check by stages:  v<sub>z</sub> = (1 + 1/4.7)(1.15) = 1.3947 V
+                  v<sub>o</sub> = −4.7(1.3947) + 5.7(1.20) = 0.285 V</pre>
+</div>
+
+<h2>Output Resistance and Bandwidth</h2>
+<p>All three closed-loop configurations — non-inverting, inverting and differential — use the same kind of negative feedback at the output, so the differential amplifier's output resistance and bandwidth follow the same pattern, with the feedback gain taken as B = 1/A<sub>D</sub>:</p>
+<div class="box box-eg">
+<pre>R<sub>oF</sub> = R<sub>o</sub> / (1 + A/|A<sub>D</sub>|)        f<sub>F</sub> = UGB / |A<sub>D</sub>| = A·f<sub>o</sub> / |A<sub>D</sub>|</pre>
+</div>
+<p>Here A<sub>D</sub> is the closed-loop gain of the configuration used: −R<sub>F</sub>/R<sub>1</sub> for one op-amp, 1 + R<sub>F</sub>/R<sub>1</sub> for two. For example, the gain-10 amplifier above built with a 741 (UGB = 1 MHz) has a bandwidth of about 100 kHz.</p>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>One op-amp: v<sub>o</sub> = −(R<sub>F</sub>/R<sub>1</sub>)(v<sub>x</sub> − v<sub>y</sub>) when R<sub>1</sub> = R<sub>2</sub> and R<sub>F</sub> = R<sub>3</sub>; input resistances R<sub>1</sub> and R<sub>2</sub> + R<sub>3</sub>.</li>
+    <li>Common-mode rejection needs R<sub>F</sub>/R<sub>1</sub> = R<sub>3</sub>/R<sub>2</sub>; a 1 % mismatch limits CMRR to about 61 dB at a gain of 10.</li>
+    <li>Two op-amps: v<sub>o</sub> = (1 + R<sub>F</sub>/R<sub>1</sub>)(v<sub>x</sub> − v<sub>y</sub>) with R<sub>3</sub> = R<sub>1</sub>, R<sub>2</sub> = R<sub>F</sub>; both input resistances very high.</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="inverting-amplifier.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">The Inverting Amplifier</div>
+    </a>
+    <a href="index.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">Unit 1: Operational Amplifiers</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ldica';
+  const TOPIC_ID  = 'differential-amplifier';
+  const QUIZ = [
+    { q:"A one-op-amp differential amplifier has R<sub>1</sub> = R<sub>2</sub> = 1 kΩ and R<sub>F</sub> = R<sub>3</sub> = 5 kΩ. With v<sub>x</sub> = 2.00 V and v<sub>y</sub> = 2.10 V, what is v<sub>o</sub>?", options:["−0.5 V", "+0.5 V", "+10.5 V", "−10 V"], answer:1, explanation:"v<sub>o</sub> = −(R<sub>F</sub>/R<sub>1</sub>)(v<sub>x</sub> − v<sub>y</sub>) = −5 × (−0.10 V) = +0.5 V." },
+    { q:"Which resistor condition must a one-op-amp differential amplifier meet so that a voltage common to both inputs gives no output?", options:["R<sub>1</sub> = R<sub>F</sub>", "R<sub>2</sub> = R<sub>3</sub>", "R<sub>F</sub>/R<sub>1</sub> = R<sub>3</sub>/R<sub>2</sub>", "R<sub>1</sub> + R<sub>F</sub> = R<sub>2</sub> + R<sub>3</sub>"], answer:2, explanation:"The v<sub>x</sub> and v<sub>y</sub> coefficients are equal in size only when R<sub>F</sub>/R<sub>1</sub> = R<sub>3</sub>/R<sub>2</sub>, usually met with R<sub>1</sub> = R<sub>2</sub> and R<sub>F</sub> = R<sub>3</sub>." },
+    { q:"What happens if one resistor of a differential amplifier is 1 % off its intended value, even with an ideal op-amp?", options:["Part of the common-mode voltage reaches the output, limiting the CMRR", "The differential gain becomes zero", "The output saturates", "Nothing — only the op-amp sets the CMRR"], answer:0, explanation:"The mismatch makes the common-mode gain non-zero; at a gain of 10 a 1 % error limits the CMRR to about 61 dB." },
+    { q:"In the one-op-amp differential amplifier, what are the input resistances seen by v<sub>x</sub> and v<sub>y</sub>?", options:["Both equal R<sub>F</sub>", "Both very high", "R<sub>1</sub> and R<sub>2</sub> + R<sub>3</sub>, which are unequal", "Both zero"], answer:2, explanation:"From v<sub>x</sub> the circuit is an inverting amplifier (R<sub>1</sub>); from v<sub>y</sub> the source sees the divider R<sub>2</sub> + R<sub>3</sub>." },
+    { q:"A two-op-amp differential amplifier uses R<sub>3</sub> = R<sub>1</sub> = 2 kΩ and R<sub>2</sub> = R<sub>F</sub> = 8 kΩ. What is its differential gain?", options:["−4", "4", "5", "10"], answer:2, explanation:"A<sub>D</sub> = 1 + R<sub>F</sub>/R<sub>1</sub> = 1 + 8/2 = 5." },
+  ];
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>

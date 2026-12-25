@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030765874336294" crossorigin="anonymous"></script>
+  <title>The Inverting Amplifier | CHANDRAS EDU</title>
+  <meta name="description" content="The inverting amplifier with voltage-shunt feedback: gain −RF/R1, virtual ground, input and output resistance, bandwidth, I-to-V converter and inverter.">
+  <link rel="canonical" href="https://chandrashaker.com/courses/academic/ldica/unit1/inverting-amplifier">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CHANDRAS EDU">
+  <meta property="og:title" content="The Inverting Amplifier | CHANDRAS EDU">
+  <meta property="og:description" content="The inverting amplifier with voltage-shunt feedback: gain −RF/R1, virtual ground, input and output resistance, bandwidth, I-to-V converter and inverter.">
+  <meta property="og:url" content="https://chandrashaker.com/courses/academic/ldica/unit1/inverting-amplifier">
+  <meta property="og:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linear and Digital IC Applications — CHANDRAS EDU free course">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Inverting Amplifier | CHANDRAS EDU">
+  <meta name="twitter:description" content="The inverting amplifier with voltage-shunt feedback: gain −RF/R1, virtual ground, input and output resistance, bandwidth, I-to-V converter and inverter.">
+  <meta name="twitter:image" content="https://chandrashaker.com/courses/images/og/ldica-v7.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Courses","item":"https://chandrashaker.com/courses/"},{"@type":"ListItem","position":2,"name":"LDICA","item":"https://chandrashaker.com/courses/academic/ldica/"},{"@type":"ListItem","position":3,"name":"Unit 1","item":"https://chandrashaker.com/courses/academic/ldica/unit1/"},{"@type":"ListItem","position":4,"name":"The Inverting Amplifier"}]}
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The Inverting Amplifier","description":"The inverting amplifier with voltage-shunt feedback: gain −RF/R1, virtual ground, input and output resistance, bandwidth, I-to-V converter and inverter.","url":"https://chandrashaker.com/courses/academic/ldica/unit1/inverting-amplifier","image":"https://chandrashaker.com/courses/images/og/ldica-v7.png","learningResourceType":"Lesson","educationalLevel":"Undergraduate","about":{"@type":"Thing","name":"Linear and Digital IC Applications"},"isPartOf":{"@type":"Course","name":"Linear and Digital IC Applications","provider":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}},"publisher":{"@type":"Organization","name":"CHANDRAS EDU","url":"https://chandrashaker.com"}}
+  </script>
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div id="main-nav"></div>
+<div class="page-narrow" role="main">
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Courses</a><span class="sep">/</span>
+    <a href="../index.html">Linear and Digital IC Applications</a><span class="sep">/</span>
+    <a href="index.html">Unit 1</a><span class="sep">/</span>
+    <span>Basic Op-Amp Configurations</span><span class="sep">/</span>
+    <span class="cur">The Inverting Amplifier</span>
+  </nav>
+
+  <div style="background:var(--primary);border-radius:var(--radius-lg);padding:1.1rem 1.4rem;margin-bottom:1.5rem;color:#fff">
+    <div style="font-size:.75rem;opacity:.75;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em">LDICA › Unit 1: Operational Amplifiers › Topic 6</div>
+    <h1 style="font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.5rem">The Inverting Amplifier</h1>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">⏱ 14 min read</span>
+      <span style="background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:20px;font-size:.77rem">📝 Quiz inside</span>
+    </div>
+  </div>
+
+  <div class="lesson">
+<p>The second basic feedback circuit is the <strong>inverting amplifier</strong>. Here the input and the fed-back signal both go to the inverting input, so the output is an amplified, upside-down copy of the input. It is the most widely used op-amp configuration, because its gain can be set to any value — even less than 1 — by the ratio of two resistors.</p>
+
+<div class="box box-tip">
+  <p><strong>In simple terms</strong></p>
+  <p>The input drives a current through R<sub>1</sub> into the inverting input. Almost none of it enters the op-amp, so it all flows on through R<sub>F</sub>, and the op-amp sets its output to make this happen while keeping its inverting input at about 0 V. The result is v<sub>o</sub> = −(R<sub>F</sub>/R<sub>1</sub>)v<sub>in</sub>.</p>
+</div>
+
+<h2>Voltage-Shunt Feedback</h2>
+<p>In the inverting amplifier the noninverting input is grounded and the input v<sub>in</sub> is applied to the inverting input through a resistor R<sub>1</sub>. The feedback resistor R<sub>F</sub> returns part of the output to the same inverting input. Because the feedback samples the output <em>voltage</em> and returns a <em>current</em> that joins the input current at the inverting input (in shunt), this is <strong>voltage-shunt feedback</strong>. It is negative feedback: any rise in the output feeds back a signal that reduces the op-amp's input.</p>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 349 174" role="img" aria-label="Inverting amplifier: the input vin drives a current iin through R1 into the inverting input, at voltage v2; the feedback resistor RF runs from the output vo back to the inverting input; the noninverting input is grounded." style="width:100%;height:auto;max-width:349px;display:block;margin:0 auto;min-width:349px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Inverting amplifier: the input vin drives a current iin through R1 into the inverting input, at voltage v2; the feedback resistor RF runs from the output vo back to the inverting input; the noninverting input is grounded.</title><g transform="translate(140.104 123.9)"><path d="M 22.5,-0.0 L 22.5,-45 L 100.442,-0 L 22.5,45 L 22.5,-0 M 100.442,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,-22.5 L 35.843,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,22.5 L 35.843,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 32.242785792574935,26.099999999999998 L 32.243,18.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L 22.5,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L 22.5,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 100.44228634059947,-0.0 L 122.942,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -108.0,-22.5 L -72,-22.5 L -69,-31.5 L -63,-13.5 L -57,-31.5 L -51,-13.5 L -45,-31.5 L -39,-13.5 L -36,-22.5 L 0,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -99.0,-37.62 L -84.6,-37.62 L -79.2,-37.62" style="stroke:#E07A00;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -72.2 -37.62 L -79.2 -34.92 L -79.2 -40.32 Z" style="stroke:#E07A00;fill:#e07a00;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-22.5 L 0,-56.7 L 0,-90.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-90.89999999999999 L 54.271,-90.9 L 57.271,-99.9 L 63.271,-81.9 L 69.271,-99.9 L 75.271,-81.9 L 81.271,-99.9 L 87.271,-81.9 L 90.271,-90.9 L 144.542,-90.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.54228634059945,-90.89999999999999 L 144.542,-45.45 L 144.542,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.94228634059947,-0.0 L 148.142,-0 L 173.342,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L -14.4,22.5 L -28.8,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -28.8,22.499999999999996 L -28.8,36.9 L -37.8,36.9 L -19.8,36.9 M -35.1,41.22 L -22.5,41.22 M -30.6,45.54 L -27,45.54" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-54.0" y="-22.1" dominant-baseline="hanging" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-54.0" dy="14">R<tspan dy="4" font-size="11">1</tspan></tspan></text><text x="-122.39999999999999" y="-40.099999999999994" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-122.39999999999999" dy="14">v<tspan dy="4" font-size="11">in</tspan></tspan></text><text x="-81.0" y="-67.9" dominant-baseline="central" fill="#E07A00" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="-81.0" dy="13">i<tspan dy="4" font-size="11">in</tspan></tspan></text><text x="72.27114317029972" y="-119.3" dominant-baseline="ideographic" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="72.27114317029972" dy="14">R<tspan dy="4" font-size="11">F</tspan></tspan></text><text x="193.14228634059947" y="-17.6" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="193.14228634059947" dy="14">v<tspan dy="4" font-size="11">o</tspan></tspan></text><text x="11.519999999999998" y="-49.9" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="11.519999999999998" dy="13">v<tspan dy="4" font-size="11">2</tspan></tspan></text><circle cx="-108" cy="-22.5" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="0" cy="-22.5" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="144.542" cy="-0" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="173.342" cy="-0" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /></g></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Inverting amplifier with feedback. Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Fig. 3-8.</p>
+</div>
+
+<h2>Closed-Loop Voltage Gain</h2>
+<p>Write Kirchhoff's current law at the inverting input. The op-amp's input resistance R<sub>i</sub> is very large, so the bias current into it is negligible and the current through R<sub>1</sub> equals the current through R<sub>F</sub>:</p>
+<div class="box box-eg">
+<pre>(v<sub>in</sub> − v<sub>2</sub>) / R<sub>1</sub> = (v<sub>2</sub> − v<sub>o</sub>) / R<sub>F</sub>         with  v<sub>2</sub> = −v<sub>o</sub>/A  (since v<sub>1</sub> = 0)</pre>
+</div>
+<p>Solving for A<sub>F</sub> = v<sub>o</sub>/v<sub>in</sub>:</p>
+<div class="box box-eg">
+<pre>A<sub>F</sub> = −AR<sub>F</sub> / (R<sub>1</sub> + R<sub>F</sub> + AR<sub>1</sub>)       (exact)
+
+A<sub>F</sub> = −R<sub>F</sub>/R<sub>1</sub>                         (ideal, AR<sub>1</sub> ≫ R<sub>1</sub> + R<sub>F</sub>)</pre>
+</div>
+<p>The minus sign means the output is 180° out of phase with the input (opposite polarity) — hence "inverting". The gain magnitude R<sub>F</sub>/R<sub>1</sub> can be any value, greater or less than 1, which is why this configuration suits most applications.</p>
+
+<h3>Feedback form</h3>
+<p>Dividing the exact result through by (R<sub>1</sub> + R<sub>F</sub>) puts it in the same form as the non-inverting amplifier:</p>
+<div class="box box-eg">
+<pre>A<sub>F</sub> = −AK / (1 + AB)       K = R<sub>F</sub>/(R<sub>1</sub> + R<sub>F</sub>),   B = R<sub>1</sub>/(R<sub>1</sub> + R<sub>F</sub>)</pre>
+</div>
+<p>B is the same feedback gain as in the non-inverting amplifier, and K (less than 1) is a voltage attenuation factor. So, apart from the sign, the inverting amplifier's gain is K times that of a non-inverting amplifier with the same resistors: with AB ≫ 1, A<sub>F</sub> ≈ −K/B = −R<sub>F</sub>/R<sub>1</sub>. Here the summing junction actually adds currents; the feedback form models it as a voltage sum so that both amplifiers can be analysed the same way.</p>
+
+<div class="box box-eg">
+  <p><strong>Example — how much does A matter?</strong> R<sub>1</sub> = 1 kΩ, R<sub>F</sub> = 10 kΩ, so the ideal gain is −10.</p>
+<pre>A = 10<sup>4</sup>:       A<sub>F</sub> = −10<sup>4</sup>(10 kΩ) / (1 kΩ + 10 kΩ + 10<sup>4</sup> × 1 kΩ) = −9.98901
+A = 2 × 10<sup>5</sup>:   A<sub>F</sub> = −2 × 10<sup>5</sup>(10 kΩ) / (11 kΩ + 2 × 10<sup>8</sup> Ω)  = −9.99945</pre>
+  <p>As with the non-inverting amplifier, the gain is set by the resistors to within about 0.1 % for any reasonable A.</p>
+</div>
+
+<h2>Virtual Ground</h2>
+<p>With negative feedback, the difference input voltage is ideally zero, so the inverting input sits at the same voltage as the noninverting input — and that input is grounded. The inverting input is therefore at (almost) 0 V without being connected to ground; it is called a <strong>virtual ground</strong>. No current flows into it, yet its voltage stays at ground potential.</p>
+<p>Virtual ground gives the gain in one line. With v<sub>2</sub> = 0, the current i<sub>in</sub> through R<sub>1</sub> is v<sub>in</sub>/R<sub>1</sub>, and the same current flows through R<sub>F</sub>, so</p>
+<div class="box box-eg">
+<pre>i<sub>in</sub> = v<sub>in</sub>/R<sub>1</sub> = −v<sub>o</sub>/R<sub>F</sub>      →      v<sub>o</sub>/v<sub>in</sub> = −R<sub>F</sub>/R<sub>1</sub></pre>
+</div>
+
+<h2>Input and Output Resistance</h2>
+<p><strong>Input resistance.</strong> The source sees R<sub>1</sub> in series with the virtual ground. Splitting R<sub>F</sub> into its Miller components shows the exact result:</p>
+<div class="box box-eg">
+<pre>R<sub>iF</sub> = R<sub>1</sub> + (R<sub>F</sub>/(1 + A) ‖ R<sub>i</sub>) ≈ R<sub>1</sub></pre>
+</div>
+<p>The second term is a fraction of an ohm, so the input resistance is simply R<sub>1</sub> — much lower than for the non-inverting amplifier. R<sub>1</sub> must therefore be chosen large compared with the source resistance.</p>
+<p><strong>Output resistance.</strong> With the input reduced to zero, the inverting and non-inverting circuits are identical, so the output resistance is the same as before:</p>
+<div class="box box-eg">
+<pre>R<sub>oF</sub> = R<sub>o</sub> / (1 + AB)</pre>
+</div>
+
+<h2>Bandwidth with Feedback</h2>
+<p>For a single-break-frequency op-amp the gain–bandwidth product is constant, so the bandwidth again grows by the factor 1 + AB:</p>
+<div class="box box-eg">
+<pre>f<sub>F</sub> = f<sub>o</sub>(1 + AB) = UGB·K / |A<sub>F</sub>|</pre>
+</div>
+<p>For the same closed-loop gain, the inverting amplifier's bandwidth is K times (slightly less than) that of the non-inverting amplifier. The difference matters only at low gains; as the gain grows, K approaches 1 and the two bandwidths become nearly equal.</p>
+
+<div class="box box-eg">
+  <p><strong>Example — all the closed-loop values.</strong> R<sub>1</sub> = 1 kΩ, R<sub>F</sub> = 20 kΩ, with textbook 741 values A = 2 × 10<sup>5</sup>, R<sub>o</sub> = 75 Ω, f<sub>o</sub> = 5 Hz, UGB = 1 MHz.</p>
+<pre>K = 20/21 = 0.952       B = 1/21 = 0.0476
+1 + AB = 1 + (2 × 10<sup>5</sup>)/21 = 9525
+
+A<sub>F</sub>  = −(2 × 10<sup>5</sup>)(0.952) / 9525  = −19.998   (ideal −20)
+R<sub>iF</sub> ≈ R<sub>1</sub>                        = 1 kΩ
+R<sub>oF</sub> = 75 Ω / 9525                 = 7.87 mΩ
+f<sub>F</sub>  = 5 Hz × 9525                 = 47.6 kHz  (= 1 MHz × 0.952 / 20)</pre>
+  <p>A non-inverting amplifier with gain 20 would have 50 kHz of bandwidth; the inverting one gives 47.6 kHz.</p>
+</div>
+
+<h2>Current-to-Voltage Converter</h2>
+<p>Since the input current is i<sub>in</sub> = v<sub>in</sub>/R<sub>1</sub>, the ideal output can be written v<sub>o</sub> = −i<sub>in</sub>R<sub>F</sub>. Replacing v<sub>in</sub> and R<sub>1</sub> by a current source driving the virtual ground gives a circuit whose output voltage is proportional to its input current:</p>
+<div class="box box-eg">
+<pre>v<sub>o</sub> = −i<sub>in</sub>R<sub>F</sub></pre>
+</div>
+
+<div style="text-align:center;margin:1.25rem 0">
+  <div style="overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 346 208" role="img" aria-label="Current-to-voltage converter: a current source iin feeds the inverting input directly; the feedback resistor RF runs from the output vo to the inverting input; the noninverting input is grounded." style="width:100%;height:auto;max-width:346px;display:block;margin:0 auto;min-width:346px" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Current-to-voltage converter: a current source iin feeds the inverting input directly; the feedback resistor RF runs from the output vo to the inverting input; the noninverting input is grounded.</title><g transform="translate(136.576 123.9)"><circle cx="-86.4" cy="17.1" r="18" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;" /><path d="M 22.5,-0.0 L 22.5,-45 L 100.442,-0 L 22.5,45 L 22.5,-0 M 100.442,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,-22.5 L 35.843,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 28.642785792574934,22.5 L 35.843,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 32.242785792574935,26.099999999999998 L 32.243,18.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L 22.5,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L 22.5,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 100.44228634059947,-0.0 L 122.942,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L -43.2,-22.5 L -86.4,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -86.39999999999999,56.7 L -86.4,35.1 L -86.4,35.1 M -86.4,-0.9 L -86.4,-0.9 L -86.4,-22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -86.39999999999999,26.1 L -86.4,17.1" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -86.4 10.1 L -83.7 17.1 L -89.1 17.1 Z" style="stroke:#1F2937;fill:#1f2937;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M -86.39999999999999,56.7 L -86.4,71.1 L -95.4,71.1 L -77.4,71.1 M -92.7,75.42 L -80.1,75.42 M -88.2,79.74 L -84.6,79.74" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-22.5 L 0,-56.7 L 0,-90.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-90.89999999999999 L 54.271,-90.9 L 57.271,-99.9 L 63.271,-81.9 L 69.271,-99.9 L 75.271,-81.9 L 81.271,-99.9 L 87.271,-81.9 L 90.271,-90.9 L 144.542,-90.9" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.54228634059945,-90.89999999999999 L 144.542,-45.45 L 144.542,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.94228634059947,-0.0 L 148.142,-0 L 173.342,-0" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,22.5 L -14.4,22.5 L -28.8,22.5" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -28.8,22.499999999999996 L -28.8,36.9 L -37.8,36.9 L -19.8,36.9 M -35.1,41.22 L -22.5,41.22 M -30.6,45.54 L -27,45.54" style="stroke:#1F2937;fill:none;stroke-width:1.6;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-109.8" y="3.1000000000000014" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="end"><tspan x="-109.8" dy="14">i<tspan dy="4" font-size="11">in</tspan></tspan></text><text x="72.27114317029972" y="-119.3" dominant-baseline="ideographic" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="72.27114317029972" dy="14">R<tspan dy="4" font-size="11">F</tspan></tspan></text><text x="193.14228634059947" y="-17.6" dominant-baseline="central" fill="#1F2937" font-size="14" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="193.14228634059947" dy="14">v<tspan dy="4" font-size="11">o</tspan></tspan></text><text x="11.519999999999998" y="-49.9" dominant-baseline="central" fill="#1F2937" font-size="13" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle"><tspan x="11.519999999999998" dy="13">v<tspan dy="4" font-size="11">2</tspan></tspan></text><circle cx="0" cy="-22.5" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="144.542" cy="-0" r="2.7" style="stroke:#1F2937;fill:#1f2937;stroke-width:1.6;stroke-dasharray:-;" /><circle cx="173.342" cy="-0" r="2.7" style="stroke:#1F2937;fill:white;stroke-width:1.6;stroke-dasharray:-;" /></g></svg>
+  </div>
+  <p style="font-size:.8rem;color:var(--text-2);margin-top:.4rem">Current-to-voltage converter. Adapted from R. A. Gayakwad, <em>Op-Amps and Linear Integrated Circuits</em>, 4th ed., Fig. 3-12.</p>
+</div>
+
+<p>Because the input sits at virtual ground, the current source sees almost no voltage, which suits sensors that produce a current, such as photodiodes and photodetectors. The same idea is used at the output of digital-to-analog converters.</p>
+<div class="box box-eg">
+  <p><strong>Example.</strong> A photodiode gives 50 µA in bright light. With R<sub>F</sub> = 47 kΩ, v<sub>o</sub> = −(50 µA)(47 kΩ) = −2.35 V.</p>
+</div>
+
+<h2>Inverter</h2>
+<p>If R<sub>F</sub> = R<sub>1</sub>, the gain is exactly −1: the output equals the input in size but has the opposite polarity. This special case is the <strong>inverter</strong> (sign changer). All the inverting-amplifier equations apply with B = 1/2, so 1 + AB becomes about A/2; for example, its bandwidth is UGB/2, half that of a voltage follower.</p>
+
+<h2>Non-Inverting and Inverting Amplifiers Compared</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Quantity</th><th>Non-inverting</th><th>Inverting</th></tr></thead>
+  <tbody>
+    <tr><td>Feedback type</td><td>Voltage-series</td><td>Voltage-shunt</td></tr>
+    <tr><td>Exact gain</td><td>A/(1 + AB)</td><td>−AK/(1 + AB)</td></tr>
+    <tr><td>Ideal gain</td><td>1 + R<sub>F</sub>/R<sub>1</sub> (≥ 1)</td><td>−R<sub>F</sub>/R<sub>1</sub> (any size)</td></tr>
+    <tr><td>Input resistance</td><td>R<sub>i</sub>(1 + AB) — very high</td><td>≈ R<sub>1</sub></td></tr>
+    <tr><td>Output resistance</td><td>R<sub>o</sub>/(1 + AB)</td><td>R<sub>o</sub>/(1 + AB)</td></tr>
+    <tr><td>Bandwidth</td><td>UGB/A<sub>F</sub></td><td>UGB·K/|A<sub>F</sub>|</td></tr>
+    <tr><td>Special cases</td><td>Voltage follower</td><td>Current-to-voltage converter, inverter</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Here B = R<sub>1</sub>/(R<sub>1</sub> + R<sub>F</sub>) and K = R<sub>F</sub>/(R<sub>1</sub> + R<sub>F</sub>) in both columns.</p>
+
+<div class="box box-tip">
+  <p><strong>Key points</strong></p>
+  <ul>
+    <li>Inverting amplifier: voltage-shunt feedback; A<sub>F</sub> = −R<sub>F</sub>/R<sub>1</sub> (exact −AK/(1 + AB)).</li>
+    <li>The inverting input is a virtual ground: about 0 V, with no current into it.</li>
+    <li>R<sub>iF</sub> ≈ R<sub>1</sub>; R<sub>oF</sub> = R<sub>o</sub>/(1 + AB); f<sub>F</sub> = UGB·K/|A<sub>F</sub>|.</li>
+    <li>Special cases: current-to-voltage converter (v<sub>o</sub> = −i<sub>in</sub>R<sub>F</sub>) and inverter (R<sub>F</sub> = R<sub>1</sub>).</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div id="gate-section">
+    <div class="gate">
+      <div class="gate-blur"><div class="quiz"><div class="quiz-title">📝 Quick Quiz — 5 Questions</div></div></div>
+      <div class="gate-overlay">
+        <div class="gate-box">
+          <div class="lock">🔒</div>
+          <h3>Login to take the quiz</h3>
+          <p>Create a free account to take the quiz and track your progress across all topics.</p>
+          <div class="gate-btns">
+            <a href="../../../login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="../../../login.html" class="btn btn-outline btn-sm">Register Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz-section" style="display:none">
+    <div class="quiz-title">📝 Quick Quiz — 5 Questions · Pass mark 3/5</div>
+    <div id="quiz-body"></div>
+    <button class="btn btn-primary" id="submit-btn" disabled>Submit Quiz</button>
+    <div class="quiz-result" id="quiz-result" style="display:none"></div>
+    <button class="btn btn-outline btn-sm" id="retry-btn" style="display:none;margin-top:.75rem">Try again</button>
+  </div>
+
+  <div class="topic-nav">
+    <a href="non-inverting-amplifier.html">
+      <div class="nav-dir">← Previous</div>
+      <div class="nav-title">Non-Inverting Amplifier and Voltage Follower</div>
+    </a>
+    <a href="differential-amplifier.html" class="next">
+      <div class="nav-dir">Next →</div>
+      <div class="nav-title">The Differential Amplifier</div>
+    </a>
+  </div>
+
+</div>
+<footer id="main-footer"></footer>
+<script type="module">
+  import { initNav } from '../../../js/nav.js';
+  import { initTopicQuiz } from '../../../js/quiz-submit.js';
+  import { initSidebar } from '../../../js/sidebar.js';
+  initNav(3);
+  initSidebar();
+
+  const COURSE_ID = 'ldica';
+  const TOPIC_ID  = 'inverting-amplifier';
+  const QUIZ = [
+    { q:"An inverting amplifier has R<sub>1</sub> = 2 kΩ and R<sub>F</sub> = 30 kΩ. The input is +0.2 V dc. What is the output?", options:["+3 V", "−3 V", "−3.2 V", "−0.013 V"], answer:1, explanation:"A<sub>F</sub> = −R<sub>F</sub>/R<sub>1</sub> = −15, so v<sub>o</sub> = −15 × 0.2 V = −3 V." },
+    { q:"Why is the inverting input of an inverting amplifier called a virtual ground?", options:["It is connected to ground through R<sub>1</sub>", "It is connected directly to the ground pin", "Negative feedback keeps it at almost 0 V although it is not connected to ground", "Its voltage always equals the output voltage"], answer:2, explanation:"With negative feedback v<sub>id</sub> ≈ 0, so the inverting input follows the grounded noninverting input to about 0 V, while no current flows into it." },
+    { q:"What is the approximate input resistance of an inverting amplifier with R<sub>1</sub> = 10 kΩ and R<sub>F</sub> = 100 kΩ?", options:["10 kΩ", "110 kΩ", "100 kΩ", "Very high, like R<sub>i</sub>(1 + AB)"], answer:0, explanation:"The source sees R<sub>1</sub> in series with the virtual ground, so R<sub>iF</sub> ≈ R<sub>1</sub> = 10 kΩ." },
+    { q:"A current-to-voltage converter has R<sub>F</sub> = 22 kΩ. What output does an input current of 100 µA give?", options:["+2.2 V", "−0.22 V", "−22 V", "−2.2 V"], answer:3, explanation:"v<sub>o</sub> = −i<sub>in</sub>R<sub>F</sub> = −(100 µA)(22 kΩ) = −2.2 V." },
+    { q:"An op-amp with UGB = 1 MHz is used as an inverter (R<sub>F</sub> = R<sub>1</sub>). What is its bandwidth?", options:["1 MHz", "500 kHz", "2 MHz", "250 kHz"], answer:1, explanation:"f<sub>F</sub> = UGB·K/|A<sub>F</sub>| with K = 1/2 and |A<sub>F</sub>| = 1, so f<sub>F</sub> = 500 kHz — half that of a voltage follower." },
+  ];
+  initTopicQuiz({ courseId: COURSE_ID, topicId: TOPIC_ID, questions: QUIZ, passPct: 60, noun: 'topic' });
+</script>
+</body>
+</html>
