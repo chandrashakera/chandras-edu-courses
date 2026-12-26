@@ -51,11 +51,20 @@
       <div class="cta">Start Learning →</div>
     </a>
     <a href="dld/index.html" class="course-card academic">
-      <div style="font-size:2.2rem">🔢</div>
+      <div style="font-size:2.2rem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 64" width="1.25em" height="1.25em" role="img" aria-label="AND gate symbol" style="vertical-align:-0.26em"><path d="M12 8H30C46 8 56 19 56 32S46 56 30 56H12Z" fill="#1565C0"/><path d="M3 22H12M3 42H12M56 32H64" stroke="#1565C0" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
       <h2>Digital Logic Design</h2>
       <p>Number systems and codes, Boolean algebra, K-map minimization, and combinational and sequential circuits.</p>
       <div style="display:flex;gap:1rem;font-size:.8rem;color:var(--primary);margin-bottom:1rem">
         <span>📚 5 Units</span><span>📄 20+ Topics</span><span>📝 Quizzes</span>
+      </div>
+      <div class="cta">Start Learning →</div>
+    </a>
+    <a href="paiml/index.html" class="course-card academic">
+      <div style="font-size:2.2rem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 64" width="1.25em" height="1.25em" role="img" aria-label="Neural network" style="vertical-align:-0.26em"><path d="M12 14L33 22M12 14L33 42M12 32L33 22M12 32L33 42M12 50L33 22M12 50L33 42M33 22L54 32M33 42L54 32" stroke="#1565C0" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="12" cy="14" r="6.5" fill="#1565C0"/><circle cx="12" cy="32" r="6.5" fill="#1565C0"/><circle cx="12" cy="50" r="6.5" fill="#1565C0"/><circle cx="33" cy="22" r="6.5" fill="#1565C0"/><circle cx="33" cy="42" r="6.5" fill="#1565C0"/><circle cx="54" cy="32" r="8" fill="#FF8F00"/></svg></div>
+      <h2>Principles of Artificial Intelligence and Machine Learning</h2>
+      <p>Intelligent agents and the foundations of AI, with notes, diagrams and quizzes. More units coming soon.</p>
+      <div style="display:flex;gap:1rem;font-size:.8rem;color:var(--primary);margin-bottom:1rem">
+        <span id="paiml-topics">📄 Topics</span><span>📝 Quizzes</span>
       </div>
       <div class="cta">Start Learning →</div>
     </a>
@@ -69,7 +78,7 @@
       <div class="cta">Start Learning →</div>
     </a>
     <a href="fes/index.html" class="course-card academic">
-      <div style="font-size:2.2rem">🔌</div>
+      <div style="font-size:2.2rem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 64" width="1.25em" height="1.25em" role="img" aria-label="Microcontroller chip" style="vertical-align:-0.26em"><rect x="18" y="17" width="30" height="30" rx="4" fill="#1565C0"/><path d="M26 6V17M33 6V17M40 6V17M26 47V58M33 47V58M40 47V58M7 24H18M7 32H18M7 40H18M48 24H59M48 32H59M48 40H59" stroke="#1565C0" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="25" cy="24" r="2.5" fill="#fff"/><rect x="28" y="27" width="10" height="10" rx="2" fill="#FF8F00"/></svg></div>
       <h2>Foundations of Embedded Systems</h2>
       <p>8086 and 8051 architecture, then the ARM Cortex-M3: registers, exceptions, reset and assembly.</p>
       <div style="display:flex;gap:1rem;font-size:.8rem;color:var(--primary);margin-bottom:1rem">
@@ -78,7 +87,7 @@
       <div class="cta">Start Learning →</div>
     </a>
     <a href="ldica/index.html" class="course-card academic">
-      <div style="font-size:2.2rem">🔺</div>
+      <div style="font-size:2.2rem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 64" width="1.25em" height="1.25em" role="img" aria-label="Op-amp symbol" style="vertical-align:-0.26em"><path d="M16 6V58L56 32Z" fill="#1565C0"/><path d="M3 20H16M3 44H16M56 32H64" stroke="#1565C0" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M21 20H29M21 44H29M25 40V48" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
       <h2>Linear and Digital IC Applications</h2>
       <p>Ideal and practical op-amps, the 741, and the basic amplifier circuits built with feedback.</p>
       <div style="display:flex;gap:1rem;font-size:.8rem;color:var(--primary);margin-bottom:1rem">
@@ -88,13 +97,6 @@
     </a>
   </div>
 
-  <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem 1.25rem;margin-top:.75rem;opacity:.6;display:flex;align-items:center;justify-content:space-between">
-    <div style="display:flex;align-items:center;gap:.75rem">
-      <span class="badge badge-blue">Coming soon</span>
-      <span style="font-weight:600;font-size:.93rem">Programming for AI and Machine Learning (PAIML)</span>
-    </div>
-    <span style="font-size:.78rem;background:var(--bg-3);color:var(--text-3);padding:.2rem .6rem;border-radius:20px">Coming soon</span>
-  </div>
 </div>
 
 <footer id="main-footer"></footer>
@@ -102,6 +104,11 @@
 <script type="module">
   import { initNav } from '../js/nav.js';
   initNav(1);
+</script>
+<script type="module">
+  import { GROUPS } from '../js/curriculum/paiml-unit1.js';
+  const live = Object.values(GROUPS).flat().filter(t => t.status === 'active').length;
+  document.getElementById('paiml-topics').textContent = `📄 ${live} Topics`;
 </script>
 </body>
 </html>
